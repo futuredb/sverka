@@ -1,0 +1,1986 @@
+{
+  "reference": {
+    "home": {
+      "brand": {
+        "x": 123.328125,
+        "y": 12,
+        "width": 146.34375,
+        "height": 22
+      },
+      "address": {
+        "x": 123.328125,
+        "y": 34,
+        "width": 146.34375,
+        "height": 18
+      },
+      "orders-box": {
+        "x": 16,
+        "y": 72,
+        "width": 361,
+        "height": 60
+      },
+      "orders": {
+        "x": 60,
+        "y": 90,
+        "width": 285,
+        "height": 24
+      },
+      "hero": {
+        "x": 0,
+        "y": 140,
+        "width": 393,
+        "height": 260
+      },
+      "tabs": {
+        "x": 16,
+        "y": 416,
+        "width": 361,
+        "height": 38
+      },
+      "tab-0": {
+        "x": 16,
+        "y": 416,
+        "width": 71.53125,
+        "height": 38
+      },
+      "tab-1": {
+        "x": 95.53125,
+        "y": 416,
+        "width": 86.359375,
+        "height": 38
+      },
+      "tab-2": {
+        "x": 189.890625,
+        "y": 416,
+        "width": 56.734375,
+        "height": 38
+      },
+      "tab-3": {
+        "x": 254.625,
+        "y": 416,
+        "width": 47.15625,
+        "height": 38
+      },
+      "home-card-0": {
+        "x": 16,
+        "y": 474,
+        "width": 172.5,
+        "height": 156
+      },
+      "home-photo-0": {
+        "x": 16,
+        "y": 474,
+        "width": 172.5,
+        "height": 112
+      },
+      "home-title-0": {
+        "x": 28,
+        "y": 586,
+        "width": 148.5,
+        "height": 22
+      },
+      "home-price-0": {
+        "x": 28,
+        "y": 608,
+        "width": 148.5,
+        "height": 22
+      },
+      "home-card-1": {
+        "x": 204.5,
+        "y": 474,
+        "width": 172.5,
+        "height": 156
+      },
+      "home-photo-1": {
+        "x": 204.5,
+        "y": 474,
+        "width": 172.5,
+        "height": 112
+      },
+      "home-title-1": {
+        "x": 216.5,
+        "y": 586,
+        "width": 148.5,
+        "height": 22
+      },
+      "home-price-1": {
+        "x": 216.5,
+        "y": 608,
+        "width": 148.5,
+        "height": 22
+      },
+      "search": {
+        "x": 130,
+        "y": 692,
+        "width": 133,
+        "height": 48
+      }
+    },
+    "search": {
+      "search-field": {
+        "x": 16,
+        "y": 7.5,
+        "width": 289,
+        "height": 41
+      },
+      "cancel": {
+        "x": 317,
+        "y": 16.796875,
+        "width": 57.40625,
+        "height": 22.390625
+      },
+      "recommendation": {
+        "x": 16,
+        "y": 72,
+        "width": 361,
+        "height": 28
+      },
+      "card-0": {
+        "x": 16,
+        "y": 120,
+        "width": 115,
+        "height": 200
+      },
+      "photo-0": {
+        "x": 16,
+        "y": 120,
+        "width": 115,
+        "height": 115
+      },
+      "price-0": {
+        "x": 16,
+        "y": 243,
+        "width": 115,
+        "height": 21
+      },
+      "title-0": {
+        "x": 16,
+        "y": 266,
+        "width": 115,
+        "height": 36
+      },
+      "volume-0": {
+        "x": 16,
+        "y": 302,
+        "width": 115,
+        "height": 18
+      },
+      "card-1": {
+        "x": 139,
+        "y": 120,
+        "width": 115,
+        "height": 200
+      },
+      "photo-1": {
+        "x": 139,
+        "y": 120,
+        "width": 115,
+        "height": 115
+      },
+      "price-1": {
+        "x": 139,
+        "y": 243,
+        "width": 115,
+        "height": 21
+      },
+      "title-1": {
+        "x": 139,
+        "y": 266,
+        "width": 115,
+        "height": 36
+      },
+      "volume-1": {
+        "x": 139,
+        "y": 302,
+        "width": 115,
+        "height": 18
+      },
+      "card-2": {
+        "x": 262,
+        "y": 120,
+        "width": 115,
+        "height": 200
+      },
+      "photo-2": {
+        "x": 262,
+        "y": 120,
+        "width": 115,
+        "height": 115
+      },
+      "price-2": {
+        "x": 262,
+        "y": 243,
+        "width": 115,
+        "height": 21
+      },
+      "title-2": {
+        "x": 262,
+        "y": 266,
+        "width": 115,
+        "height": 36
+      },
+      "volume-2": {
+        "x": 262,
+        "y": 302,
+        "width": 115,
+        "height": 18
+      },
+      "card-3": {
+        "x": 16,
+        "y": 344,
+        "width": 115,
+        "height": 200
+      },
+      "photo-3": {
+        "x": 16,
+        "y": 344,
+        "width": 115,
+        "height": 115
+      },
+      "price-3": {
+        "x": 16,
+        "y": 467,
+        "width": 115,
+        "height": 21
+      },
+      "title-3": {
+        "x": 16,
+        "y": 490,
+        "width": 115,
+        "height": 36
+      },
+      "volume-3": {
+        "x": 16,
+        "y": 526,
+        "width": 115,
+        "height": 18
+      },
+      "card-4": {
+        "x": 139,
+        "y": 344,
+        "width": 115,
+        "height": 200
+      },
+      "photo-4": {
+        "x": 139,
+        "y": 344,
+        "width": 115,
+        "height": 115
+      },
+      "price-4": {
+        "x": 139,
+        "y": 467,
+        "width": 115,
+        "height": 21
+      },
+      "title-4": {
+        "x": 139,
+        "y": 490,
+        "width": 115,
+        "height": 36
+      },
+      "volume-4": {
+        "x": 139,
+        "y": 526,
+        "width": 115,
+        "height": 18
+      },
+      "card-5": {
+        "x": 262,
+        "y": 344,
+        "width": 115,
+        "height": 200
+      },
+      "photo-5": {
+        "x": 262,
+        "y": 344,
+        "width": 115,
+        "height": 115
+      },
+      "price-5": {
+        "x": 262,
+        "y": 467,
+        "width": 115,
+        "height": 21
+      },
+      "title-5": {
+        "x": 262,
+        "y": 490,
+        "width": 115,
+        "height": 36
+      },
+      "volume-5": {
+        "x": 262,
+        "y": 526,
+        "width": 115,
+        "height": 18
+      }
+    },
+    "product": {
+      "brand": {
+        "x": 123.328125,
+        "y": 12,
+        "width": 146.34375,
+        "height": 22
+      },
+      "address": {
+        "x": 123.328125,
+        "y": 34,
+        "width": 146.34375,
+        "height": 18
+      },
+      "product-image": {
+        "x": 16,
+        "y": 108,
+        "width": 361,
+        "height": 240
+      },
+      "product-title": {
+        "x": 16,
+        "y": 364,
+        "width": 361,
+        "height": 30
+      },
+      "product-volume": {
+        "x": 16,
+        "y": 396,
+        "width": 361,
+        "height": 18
+      },
+      "description": {
+        "x": 16,
+        "y": 426,
+        "width": 110,
+        "height": 48
+      },
+      "composition-title": {
+        "x": 16,
+        "y": 486,
+        "width": 361,
+        "height": 20
+      },
+      "composition": {
+        "x": 16,
+        "y": 506,
+        "width": 361,
+        "height": 22
+      },
+      "nutrition-title": {
+        "x": 32,
+        "y": 562,
+        "width": 82.609375,
+        "height": 15
+      },
+      "calories": {
+        "x": 32,
+        "y": 587.1875,
+        "width": 47.984375,
+        "height": 19.59375
+      },
+      "protein": {
+        "x": 109.984375,
+        "y": 587.1875,
+        "width": 59.296875,
+        "height": 19.59375
+      },
+      "total": {
+        "x": 16,
+        "y": 708.59375,
+        "width": 53.71875,
+        "height": 30.796875
+      },
+      "buy": {
+        "x": 221,
+        "y": 700,
+        "width": 156,
+        "height": 48
+      }
+    }
+  },
+  "capture": {
+    "10": {
+      "search-field": {
+        "x": 16,
+        "y": 7.5,
+        "width": 289,
+        "height": 41
+      },
+      "cancel": {
+        "x": 317,
+        "y": 16.796875,
+        "width": 57.40625,
+        "height": 22.390625
+      },
+      "recommendation": {
+        "x": 16,
+        "y": 72,
+        "width": 361,
+        "height": 28
+      },
+      "card-0": {
+        "x": 16,
+        "y": 120,
+        "width": 115,
+        "height": 200
+      },
+      "photo-0": {
+        "x": 16,
+        "y": 120,
+        "width": 115,
+        "height": 115
+      },
+      "price-0": {
+        "x": 16,
+        "y": 243,
+        "width": 115,
+        "height": 21
+      },
+      "title-0": {
+        "x": 16,
+        "y": 266,
+        "width": 115,
+        "height": 36
+      },
+      "volume-0": {
+        "x": 16,
+        "y": 302,
+        "width": 115,
+        "height": 18
+      },
+      "card-1": {
+        "x": 139,
+        "y": 120,
+        "width": 115,
+        "height": 200
+      },
+      "photo-1": {
+        "x": 139,
+        "y": 120,
+        "width": 115,
+        "height": 115
+      },
+      "price-1": {
+        "x": 139,
+        "y": 243,
+        "width": 115,
+        "height": 21
+      },
+      "title-1": {
+        "x": 139,
+        "y": 266,
+        "width": 115,
+        "height": 36
+      },
+      "volume-1": {
+        "x": 139,
+        "y": 302,
+        "width": 115,
+        "height": 18
+      },
+      "card-2": {
+        "x": 262,
+        "y": 120,
+        "width": 115,
+        "height": 200
+      },
+      "photo-2": {
+        "x": 262,
+        "y": 120,
+        "width": 115,
+        "height": 115
+      },
+      "price-2": {
+        "x": 262,
+        "y": 243,
+        "width": 115,
+        "height": 21
+      },
+      "title-2": {
+        "x": 262,
+        "y": 266,
+        "width": 115,
+        "height": 36
+      },
+      "volume-2": {
+        "x": 262,
+        "y": 302,
+        "width": 115,
+        "height": 18
+      },
+      "card-3": {
+        "x": 16,
+        "y": 344,
+        "width": 115,
+        "height": 200
+      },
+      "photo-3": {
+        "x": 16,
+        "y": 344,
+        "width": 115,
+        "height": 115
+      },
+      "price-3": {
+        "x": 16,
+        "y": 467,
+        "width": 115,
+        "height": 21
+      },
+      "title-3": {
+        "x": 16,
+        "y": 490,
+        "width": 115,
+        "height": 36
+      },
+      "volume-3": {
+        "x": 16,
+        "y": 526,
+        "width": 115,
+        "height": 18
+      },
+      "card-4": {
+        "x": 139,
+        "y": 344,
+        "width": 115,
+        "height": 200
+      },
+      "photo-4": {
+        "x": 139,
+        "y": 344,
+        "width": 115,
+        "height": 115
+      },
+      "price-4": {
+        "x": 139,
+        "y": 467,
+        "width": 115,
+        "height": 21
+      },
+      "title-4": {
+        "x": 139,
+        "y": 490,
+        "width": 115,
+        "height": 36
+      },
+      "volume-4": {
+        "x": 139,
+        "y": 526,
+        "width": 115,
+        "height": 18
+      },
+      "card-5": {
+        "x": 262,
+        "y": 344,
+        "width": 115,
+        "height": 200
+      },
+      "photo-5": {
+        "x": 262,
+        "y": 344,
+        "width": 115,
+        "height": 115
+      },
+      "price-5": {
+        "x": 262,
+        "y": 467,
+        "width": 115,
+        "height": 21
+      },
+      "title-5": {
+        "x": 262,
+        "y": 490,
+        "width": 115,
+        "height": 36
+      },
+      "volume-5": {
+        "x": 262,
+        "y": 526,
+        "width": 115,
+        "height": 18
+      }
+    },
+    "11": {
+      "brand": {
+        "x": 123.328125,
+        "y": 12,
+        "width": 146.34375,
+        "height": 22
+      },
+      "address": {
+        "x": 123.328125,
+        "y": 34,
+        "width": 146.34375,
+        "height": 18
+      },
+      "orders-box": {
+        "x": 16,
+        "y": 72,
+        "width": 361,
+        "height": 60
+      },
+      "orders": {
+        "x": 60,
+        "y": 90,
+        "width": 285,
+        "height": 24
+      },
+      "hero": {
+        "x": 0,
+        "y": 140,
+        "width": 393,
+        "height": 260
+      },
+      "tabs": {
+        "x": 16,
+        "y": 416,
+        "width": 361,
+        "height": 38
+      },
+      "tab-0": {
+        "x": 16,
+        "y": 416,
+        "width": 71.53125,
+        "height": 38
+      },
+      "tab-1": {
+        "x": 95.53125,
+        "y": 416,
+        "width": 86.359375,
+        "height": 38
+      },
+      "tab-2": {
+        "x": 189.890625,
+        "y": 416,
+        "width": 56.734375,
+        "height": 38
+      },
+      "tab-3": {
+        "x": 254.625,
+        "y": 416,
+        "width": 47.15625,
+        "height": 38
+      },
+      "home-card-0": {
+        "x": 16,
+        "y": 474,
+        "width": 172.5,
+        "height": 156
+      },
+      "home-photo-0": {
+        "x": 16,
+        "y": 474,
+        "width": 172.5,
+        "height": 112
+      },
+      "home-title-0": {
+        "x": 28,
+        "y": 586,
+        "width": 148.5,
+        "height": 22
+      },
+      "home-price-0": {
+        "x": 28,
+        "y": 608,
+        "width": 148.5,
+        "height": 22
+      },
+      "home-card-1": {
+        "x": 204.5,
+        "y": 474,
+        "width": 172.5,
+        "height": 156
+      },
+      "home-photo-1": {
+        "x": 204.5,
+        "y": 474,
+        "width": 172.5,
+        "height": 112
+      },
+      "home-title-1": {
+        "x": 216.5,
+        "y": 586,
+        "width": 148.5,
+        "height": 22
+      },
+      "home-price-1": {
+        "x": 216.5,
+        "y": 608,
+        "width": 148.5,
+        "height": 22
+      },
+      "search": {
+        "x": 130,
+        "y": 692,
+        "width": 133,
+        "height": 48
+      }
+    },
+    "12": {
+      "brand": {
+        "x": 123.328125,
+        "y": 12,
+        "width": 146.34375,
+        "height": 22
+      },
+      "address": {
+        "x": 123.328125,
+        "y": 34,
+        "width": 146.34375,
+        "height": 18
+      },
+      "product-image": {
+        "x": 16,
+        "y": 108,
+        "width": 361,
+        "height": 240
+      },
+      "product-title": {
+        "x": 16,
+        "y": 364,
+        "width": 361,
+        "height": 30
+      },
+      "product-volume": {
+        "x": 16,
+        "y": 396,
+        "width": 361,
+        "height": 18
+      },
+      "description": {
+        "x": 16,
+        "y": 426,
+        "width": 110,
+        "height": 48
+      },
+      "composition-title": {
+        "x": 16,
+        "y": 486,
+        "width": 361,
+        "height": 20
+      },
+      "composition": {
+        "x": 16,
+        "y": 506,
+        "width": 361,
+        "height": 22
+      },
+      "nutrition-title": {
+        "x": 32,
+        "y": 562,
+        "width": 82.609375,
+        "height": 15
+      },
+      "calories": {
+        "x": 32,
+        "y": 587.1875,
+        "width": 47.984375,
+        "height": 19.59375
+      },
+      "protein": {
+        "x": 109.984375,
+        "y": 587.1875,
+        "width": 59.296875,
+        "height": 19.59375
+      },
+      "total": {
+        "x": 16,
+        "y": 708.59375,
+        "width": 53.71875,
+        "height": 30.796875
+      },
+      "buy": {
+        "x": 221,
+        "y": 700,
+        "width": 156,
+        "height": 48
+      }
+    },
+    "01": {
+      "brand": {
+        "x": 123.328125,
+        "y": 12,
+        "width": 146.34375,
+        "height": 22
+      },
+      "address": {
+        "x": 123.328125,
+        "y": 34,
+        "width": 146.34375,
+        "height": 18
+      },
+      "orders-box": {
+        "x": 16,
+        "y": 72,
+        "width": 361,
+        "height": 60
+      },
+      "orders": {
+        "x": 60,
+        "y": 90,
+        "width": 285,
+        "height": 24
+      },
+      "hero": {
+        "x": 0,
+        "y": 140,
+        "width": 393,
+        "height": 260
+      },
+      "tabs": {
+        "x": 16,
+        "y": 416,
+        "width": 361,
+        "height": 38
+      },
+      "tab-0": {
+        "x": 16,
+        "y": 416,
+        "width": 71.53125,
+        "height": 38
+      },
+      "tab-1": {
+        "x": 95.53125,
+        "y": 416,
+        "width": 86.359375,
+        "height": 38
+      },
+      "tab-2": {
+        "x": 189.890625,
+        "y": 416,
+        "width": 56.734375,
+        "height": 38
+      },
+      "tab-3": {
+        "x": 254.625,
+        "y": 416,
+        "width": 47.15625,
+        "height": 38
+      },
+      "home-card-0": {
+        "x": 16,
+        "y": 474,
+        "width": 172.5,
+        "height": 156
+      },
+      "home-photo-0": {
+        "x": 16,
+        "y": 474,
+        "width": 172.5,
+        "height": 112
+      },
+      "home-title-0": {
+        "x": 28,
+        "y": 586,
+        "width": 148.5,
+        "height": 22
+      },
+      "home-price-0": {
+        "x": 28,
+        "y": 608,
+        "width": 148.5,
+        "height": 22
+      },
+      "home-card-1": {
+        "x": 204.5,
+        "y": 474,
+        "width": 172.5,
+        "height": 156
+      },
+      "home-photo-1": {
+        "x": 204.5,
+        "y": 474,
+        "width": 172.5,
+        "height": 112
+      },
+      "home-title-1": {
+        "x": 216.5,
+        "y": 586,
+        "width": 148.5,
+        "height": 22
+      },
+      "home-price-1": {
+        "x": 216.5,
+        "y": 608,
+        "width": 148.5,
+        "height": 22
+      },
+      "search": {
+        "x": 130,
+        "y": 692,
+        "width": 133,
+        "height": 48
+      }
+    },
+    "02": {
+      "search-field": {
+        "x": 16,
+        "y": 7.5,
+        "width": 289,
+        "height": 41
+      },
+      "cancel": {
+        "x": 317,
+        "y": 16.796875,
+        "width": 57.40625,
+        "height": 22.390625
+      },
+      "recommendation": {
+        "x": 16,
+        "y": 72,
+        "width": 361,
+        "height": 28
+      },
+      "card-0": {
+        "x": 16,
+        "y": 120,
+        "width": 115,
+        "height": 200
+      },
+      "photo-0": {
+        "x": 16,
+        "y": 120,
+        "width": 115,
+        "height": 115
+      },
+      "price-0": {
+        "x": 16,
+        "y": 243,
+        "width": 115,
+        "height": 21
+      },
+      "title-0": {
+        "x": 16,
+        "y": 266,
+        "width": 115,
+        "height": 36
+      },
+      "volume-0": {
+        "x": 16,
+        "y": 302,
+        "width": 115,
+        "height": 18
+      },
+      "card-1": {
+        "x": 139,
+        "y": 120,
+        "width": 115,
+        "height": 200
+      },
+      "photo-1": {
+        "x": 139,
+        "y": 120,
+        "width": 115,
+        "height": 115
+      },
+      "price-1": {
+        "x": 139,
+        "y": 243,
+        "width": 115,
+        "height": 21
+      },
+      "title-1": {
+        "x": 139,
+        "y": 266,
+        "width": 115,
+        "height": 36
+      },
+      "volume-1": {
+        "x": 139,
+        "y": 302,
+        "width": 115,
+        "height": 18
+      },
+      "card-2": {
+        "x": 262,
+        "y": 120,
+        "width": 115,
+        "height": 200
+      },
+      "photo-2": {
+        "x": 262,
+        "y": 120,
+        "width": 115,
+        "height": 115
+      },
+      "price-2": {
+        "x": 262,
+        "y": 243,
+        "width": 115,
+        "height": 21
+      },
+      "title-2": {
+        "x": 262,
+        "y": 266,
+        "width": 115,
+        "height": 36
+      },
+      "volume-2": {
+        "x": 262,
+        "y": 302,
+        "width": 115,
+        "height": 18
+      },
+      "card-3": {
+        "x": 16,
+        "y": 344,
+        "width": 115,
+        "height": 200
+      },
+      "photo-3": {
+        "x": 16,
+        "y": 344,
+        "width": 115,
+        "height": 115
+      },
+      "price-3": {
+        "x": 16,
+        "y": 467,
+        "width": 115,
+        "height": 21
+      },
+      "title-3": {
+        "x": 16,
+        "y": 490,
+        "width": 115,
+        "height": 36
+      },
+      "volume-3": {
+        "x": 16,
+        "y": 526,
+        "width": 115,
+        "height": 18
+      },
+      "card-4": {
+        "x": 139,
+        "y": 344,
+        "width": 115,
+        "height": 200
+      },
+      "photo-4": {
+        "x": 139,
+        "y": 344,
+        "width": 115,
+        "height": 115
+      },
+      "price-4": {
+        "x": 139,
+        "y": 467,
+        "width": 115,
+        "height": 21
+      },
+      "title-4": {
+        "x": 139,
+        "y": 490,
+        "width": 115,
+        "height": 36
+      },
+      "volume-4": {
+        "x": 139,
+        "y": 526,
+        "width": 115,
+        "height": 18
+      },
+      "card-5": {
+        "x": 262,
+        "y": 344,
+        "width": 115,
+        "height": 200
+      },
+      "photo-5": {
+        "x": 262,
+        "y": 344,
+        "width": 115,
+        "height": 115
+      },
+      "price-5": {
+        "x": 262,
+        "y": 467,
+        "width": 115,
+        "height": 21
+      },
+      "title-5": {
+        "x": 262,
+        "y": 490,
+        "width": 115,
+        "height": 36
+      },
+      "volume-5": {
+        "x": 262,
+        "y": 526,
+        "width": 115,
+        "height": 18
+      }
+    },
+    "03": {
+      "brand": {
+        "x": 123.328125,
+        "y": 12,
+        "width": 146.34375,
+        "height": 22
+      },
+      "address": {
+        "x": 123.328125,
+        "y": 34,
+        "width": 146.34375,
+        "height": 18
+      },
+      "orders-box": {
+        "x": 16,
+        "y": 72,
+        "width": 361,
+        "height": 60
+      },
+      "orders": {
+        "x": 60,
+        "y": 90,
+        "width": 285,
+        "height": 24
+      },
+      "hero": {
+        "x": 0,
+        "y": 140,
+        "width": 393,
+        "height": 300
+      },
+      "tabs": {
+        "x": 16,
+        "y": 456,
+        "width": 361,
+        "height": 38
+      },
+      "tab-0": {
+        "x": 16,
+        "y": 456,
+        "width": 71.53125,
+        "height": 38
+      },
+      "tab-1": {
+        "x": 95.53125,
+        "y": 456,
+        "width": 86.359375,
+        "height": 38
+      },
+      "tab-2": {
+        "x": 189.890625,
+        "y": 456,
+        "width": 56.734375,
+        "height": 38
+      },
+      "tab-3": {
+        "x": 254.625,
+        "y": 456,
+        "width": 47.15625,
+        "height": 38
+      },
+      "home-card-0": {
+        "x": 16,
+        "y": 514,
+        "width": 172.5,
+        "height": 156
+      },
+      "home-photo-0": {
+        "x": 16,
+        "y": 514,
+        "width": 172.5,
+        "height": 112
+      },
+      "home-title-0": {
+        "x": 28,
+        "y": 626,
+        "width": 148.5,
+        "height": 22
+      },
+      "home-price-0": {
+        "x": 28,
+        "y": 648,
+        "width": 148.5,
+        "height": 22
+      },
+      "home-card-1": {
+        "x": 204.5,
+        "y": 514,
+        "width": 172.5,
+        "height": 156
+      },
+      "home-photo-1": {
+        "x": 204.5,
+        "y": 514,
+        "width": 172.5,
+        "height": 112
+      },
+      "home-title-1": {
+        "x": 216.5,
+        "y": 626,
+        "width": 148.5,
+        "height": 22
+      },
+      "home-price-1": {
+        "x": 216.5,
+        "y": 648,
+        "width": 148.5,
+        "height": 22
+      },
+      "search": {
+        "x": 130,
+        "y": 692,
+        "width": 133,
+        "height": 48
+      }
+    },
+    "04": {
+      "brand": {
+        "x": 123.328125,
+        "y": 12,
+        "width": 146.34375,
+        "height": 22
+      },
+      "address": {
+        "x": 123.328125,
+        "y": 34,
+        "width": 146.34375,
+        "height": 18
+      },
+      "orders-box": {
+        "x": 16,
+        "y": 72,
+        "width": 361,
+        "height": 60
+      },
+      "orders": {
+        "x": 60,
+        "y": 90,
+        "width": 285,
+        "height": 24
+      },
+      "hero": {
+        "x": 0,
+        "y": 140,
+        "width": 393,
+        "height": 260
+      },
+      "tabs": {
+        "x": 16,
+        "y": 416,
+        "width": 361,
+        "height": 38
+      },
+      "tab-0": {
+        "x": 16,
+        "y": 416,
+        "width": 71.53125,
+        "height": 38
+      },
+      "tab-1": {
+        "x": 107.53125,
+        "y": 416,
+        "width": 86.359375,
+        "height": 38
+      },
+      "tab-2": {
+        "x": 213.890625,
+        "y": 416,
+        "width": 56.734375,
+        "height": 38
+      },
+      "tab-3": {
+        "x": 290.625,
+        "y": 416,
+        "width": 47.15625,
+        "height": 38
+      },
+      "home-card-0": {
+        "x": 16,
+        "y": 474,
+        "width": 172.5,
+        "height": 156
+      },
+      "home-photo-0": {
+        "x": 16,
+        "y": 474,
+        "width": 172.5,
+        "height": 112
+      },
+      "home-title-0": {
+        "x": 28,
+        "y": 586,
+        "width": 148.5,
+        "height": 22
+      },
+      "home-price-0": {
+        "x": 28,
+        "y": 608,
+        "width": 148.5,
+        "height": 22
+      },
+      "home-card-1": {
+        "x": 204.5,
+        "y": 474,
+        "width": 172.5,
+        "height": 156
+      },
+      "home-photo-1": {
+        "x": 204.5,
+        "y": 474,
+        "width": 172.5,
+        "height": 112
+      },
+      "home-title-1": {
+        "x": 216.5,
+        "y": 586,
+        "width": 148.5,
+        "height": 22
+      },
+      "home-price-1": {
+        "x": 216.5,
+        "y": 608,
+        "width": 148.5,
+        "height": 22
+      },
+      "search": {
+        "x": 130,
+        "y": 692,
+        "width": 133,
+        "height": 48
+      }
+    },
+    "05": {
+      "search-field": {
+        "x": 16,
+        "y": 7.5,
+        "width": 289,
+        "height": 41
+      },
+      "cancel": {
+        "x": 317,
+        "y": 16.796875,
+        "width": 57.40625,
+        "height": 22.390625
+      },
+      "recommendation": {
+        "x": 16,
+        "y": 84,
+        "width": 361,
+        "height": 28
+      },
+      "card-0": {
+        "x": 16,
+        "y": 120,
+        "width": 115,
+        "height": 200
+      },
+      "photo-0": {
+        "x": 16,
+        "y": 120,
+        "width": 115,
+        "height": 115
+      },
+      "price-0": {
+        "x": 16,
+        "y": 243,
+        "width": 115,
+        "height": 21
+      },
+      "title-0": {
+        "x": 16,
+        "y": 266,
+        "width": 115,
+        "height": 36
+      },
+      "volume-0": {
+        "x": 16,
+        "y": 302,
+        "width": 115,
+        "height": 18
+      },
+      "card-1": {
+        "x": 139,
+        "y": 120,
+        "width": 115,
+        "height": 200
+      },
+      "photo-1": {
+        "x": 139,
+        "y": 120,
+        "width": 115,
+        "height": 115
+      },
+      "price-1": {
+        "x": 139,
+        "y": 243,
+        "width": 115,
+        "height": 21
+      },
+      "title-1": {
+        "x": 139,
+        "y": 266,
+        "width": 115,
+        "height": 36
+      },
+      "volume-1": {
+        "x": 139,
+        "y": 302,
+        "width": 115,
+        "height": 18
+      },
+      "card-2": {
+        "x": 262,
+        "y": 120,
+        "width": 115,
+        "height": 200
+      },
+      "photo-2": {
+        "x": 262,
+        "y": 120,
+        "width": 115,
+        "height": 115
+      },
+      "price-2": {
+        "x": 262,
+        "y": 243,
+        "width": 115,
+        "height": 21
+      },
+      "title-2": {
+        "x": 262,
+        "y": 266,
+        "width": 115,
+        "height": 36
+      },
+      "volume-2": {
+        "x": 262,
+        "y": 302,
+        "width": 115,
+        "height": 18
+      },
+      "card-3": {
+        "x": 16,
+        "y": 344,
+        "width": 115,
+        "height": 200
+      },
+      "photo-3": {
+        "x": 16,
+        "y": 344,
+        "width": 115,
+        "height": 115
+      },
+      "price-3": {
+        "x": 16,
+        "y": 467,
+        "width": 115,
+        "height": 21
+      },
+      "title-3": {
+        "x": 16,
+        "y": 490,
+        "width": 115,
+        "height": 36
+      },
+      "volume-3": {
+        "x": 16,
+        "y": 526,
+        "width": 115,
+        "height": 18
+      },
+      "card-4": {
+        "x": 139,
+        "y": 344,
+        "width": 115,
+        "height": 200
+      },
+      "photo-4": {
+        "x": 139,
+        "y": 344,
+        "width": 115,
+        "height": 115
+      },
+      "price-4": {
+        "x": 139,
+        "y": 467,
+        "width": 115,
+        "height": 21
+      },
+      "title-4": {
+        "x": 139,
+        "y": 490,
+        "width": 115,
+        "height": 36
+      },
+      "volume-4": {
+        "x": 139,
+        "y": 526,
+        "width": 115,
+        "height": 18
+      },
+      "card-5": {
+        "x": 262,
+        "y": 344,
+        "width": 115,
+        "height": 200
+      },
+      "photo-5": {
+        "x": 262,
+        "y": 344,
+        "width": 115,
+        "height": 115
+      },
+      "price-5": {
+        "x": 262,
+        "y": 467,
+        "width": 115,
+        "height": 21
+      },
+      "title-5": {
+        "x": 262,
+        "y": 490,
+        "width": 115,
+        "height": 36
+      },
+      "volume-5": {
+        "x": 262,
+        "y": 526,
+        "width": 115,
+        "height": 18
+      }
+    },
+    "06": {
+      "brand": {
+        "x": 123.328125,
+        "y": 12,
+        "width": 146.34375,
+        "height": 22
+      },
+      "address": {
+        "x": 123.328125,
+        "y": 34,
+        "width": 146.34375,
+        "height": 18
+      },
+      "product-image": {
+        "x": 16,
+        "y": 108,
+        "width": 361,
+        "height": 240
+      },
+      "product-title": {
+        "x": 16,
+        "y": 364,
+        "width": 361,
+        "height": 30
+      },
+      "product-volume": {
+        "x": 16,
+        "y": 396,
+        "width": 361,
+        "height": 18
+      },
+      "description": {
+        "x": 16,
+        "y": 426,
+        "width": 110,
+        "height": 48
+      },
+      "composition-title": {
+        "x": 16,
+        "y": 486,
+        "width": 361,
+        "height": 20
+      },
+      "composition": {
+        "x": 16,
+        "y": 506,
+        "width": 361,
+        "height": 22
+      },
+      "nutrition-title": {
+        "x": 32,
+        "y": 562,
+        "width": 82.609375,
+        "height": 15
+      },
+      "calories": {
+        "x": 32,
+        "y": 587.1875,
+        "width": 47.984375,
+        "height": 19.59375
+      },
+      "protein": {
+        "x": 109.984375,
+        "y": 587.1875,
+        "width": 59.296875,
+        "height": 19.59375
+      },
+      "total": {
+        "x": 16,
+        "y": 708.59375,
+        "width": 53.71875,
+        "height": 30.796875
+      },
+      "buy": {
+        "x": 257,
+        "y": 700,
+        "width": 120,
+        "height": 48
+      }
+    },
+    "07": {
+      "brand": {
+        "x": 123.328125,
+        "y": 12,
+        "width": 146.34375,
+        "height": 22
+      },
+      "address": {
+        "x": 123.328125,
+        "y": 34,
+        "width": 146.34375,
+        "height": 18
+      },
+      "product-image": {
+        "x": 16,
+        "y": 108,
+        "width": 361,
+        "height": 240
+      },
+      "product-title": {
+        "x": 16,
+        "y": 364,
+        "width": 361,
+        "height": 30
+      },
+      "product-volume": {
+        "x": 16,
+        "y": 396,
+        "width": 361,
+        "height": 18
+      },
+      "description": {
+        "x": 16,
+        "y": 426,
+        "width": 110,
+        "height": 48
+      },
+      "composition-title": {
+        "x": 16,
+        "y": 486,
+        "width": 361,
+        "height": 20
+      },
+      "composition": {
+        "x": 16,
+        "y": 506,
+        "width": 361,
+        "height": 22
+      },
+      "nutrition-title": {
+        "x": 32,
+        "y": 562,
+        "width": 82.609375,
+        "height": 15
+      },
+      "calories": {
+        "x": 32,
+        "y": 587.1875,
+        "width": 47.984375,
+        "height": 19.59375
+      },
+      "protein": {
+        "x": 109.984375,
+        "y": 587.1875,
+        "width": 59.296875,
+        "height": 19.59375
+      },
+      "total": {
+        "x": 16,
+        "y": 708.59375,
+        "width": 53.71875,
+        "height": 30.796875
+      },
+      "buy": {
+        "x": 221,
+        "y": 700,
+        "width": 156,
+        "height": 48
+      }
+    },
+    "08": {
+      "brand": {
+        "x": 123.328125,
+        "y": 12,
+        "width": 146.34375,
+        "height": 22
+      },
+      "address": {
+        "x": 123.328125,
+        "y": 34,
+        "width": 146.34375,
+        "height": 18
+      },
+      "product-image": {
+        "x": 16,
+        "y": 108,
+        "width": 361,
+        "height": 240
+      },
+      "product-title": {
+        "x": 16,
+        "y": 364,
+        "width": 361,
+        "height": 30
+      },
+      "product-volume": {
+        "x": 16,
+        "y": 396,
+        "width": 361,
+        "height": 18
+      },
+      "description": {
+        "x": 16,
+        "y": 426,
+        "width": 110,
+        "height": 48
+      },
+      "composition-title": {
+        "x": 16,
+        "y": 486,
+        "width": 361,
+        "height": 20
+      },
+      "composition": {
+        "x": 16,
+        "y": 506,
+        "width": 361,
+        "height": 22
+      },
+      "nutrition-title": {
+        "x": 32,
+        "y": 562,
+        "width": 82.609375,
+        "height": 15
+      },
+      "calories": {
+        "x": 32,
+        "y": 587.1875,
+        "width": 47.984375,
+        "height": 19.59375
+      },
+      "protein": {
+        "x": 109.984375,
+        "y": 587.1875,
+        "width": 59.296875,
+        "height": 19.59375
+      },
+      "total": {
+        "x": 16,
+        "y": 708.59375,
+        "width": 53.71875,
+        "height": 30.796875
+      },
+      "buy": {
+        "x": 221,
+        "y": 700,
+        "width": 156,
+        "height": 48
+      }
+    },
+    "09": {
+      "search-field": {
+        "x": 16,
+        "y": 7.5,
+        "width": 289,
+        "height": 41
+      },
+      "cancel": {
+        "x": 317,
+        "y": 16.796875,
+        "width": 57.40625,
+        "height": 22.390625
+      },
+      "recommendation": {
+        "x": 16,
+        "y": 72,
+        "width": 361,
+        "height": 28
+      },
+      "card-0": {
+        "x": 16,
+        "y": 120,
+        "width": 115,
+        "height": 200
+      },
+      "photo-0": {
+        "x": 16,
+        "y": 120,
+        "width": 115,
+        "height": 115
+      },
+      "price-0": {
+        "x": 16,
+        "y": 243,
+        "width": 115,
+        "height": 21
+      },
+      "title-0": {
+        "x": 16,
+        "y": 266,
+        "width": 115,
+        "height": 36
+      },
+      "volume-0": {
+        "x": 16,
+        "y": 302,
+        "width": 115,
+        "height": 18
+      },
+      "card-1": {
+        "x": 139,
+        "y": 120,
+        "width": 115,
+        "height": 200
+      },
+      "photo-1": {
+        "x": 139,
+        "y": 120,
+        "width": 115,
+        "height": 115
+      },
+      "price-1": {
+        "x": 139,
+        "y": 243,
+        "width": 115,
+        "height": 21
+      },
+      "title-1": {
+        "x": 139,
+        "y": 266,
+        "width": 115,
+        "height": 36
+      },
+      "volume-1": {
+        "x": 139,
+        "y": 302,
+        "width": 115,
+        "height": 18
+      },
+      "card-2": {
+        "x": 262,
+        "y": 120,
+        "width": 115,
+        "height": 200
+      },
+      "photo-2": {
+        "x": 262,
+        "y": 120,
+        "width": 115,
+        "height": 115
+      },
+      "price-2": {
+        "x": 262,
+        "y": 243,
+        "width": 115,
+        "height": 21
+      },
+      "title-2": {
+        "x": 262,
+        "y": 266,
+        "width": 115,
+        "height": 36
+      },
+      "volume-2": {
+        "x": 262,
+        "y": 302,
+        "width": 115,
+        "height": 18
+      },
+      "card-3": {
+        "x": 16,
+        "y": 344,
+        "width": 115,
+        "height": 200
+      },
+      "photo-3": {
+        "x": 16,
+        "y": 344,
+        "width": 115,
+        "height": 115
+      },
+      "price-3": {
+        "x": 16,
+        "y": 467,
+        "width": 115,
+        "height": 21
+      },
+      "title-3": {
+        "x": 16,
+        "y": 490,
+        "width": 115,
+        "height": 36
+      },
+      "volume-3": {
+        "x": 16,
+        "y": 526,
+        "width": 115,
+        "height": 18
+      },
+      "card-4": {
+        "x": 139,
+        "y": 344,
+        "width": 115,
+        "height": 200
+      },
+      "photo-4": {
+        "x": 139,
+        "y": 344,
+        "width": 115,
+        "height": 115
+      },
+      "price-4": {
+        "x": 139,
+        "y": 467,
+        "width": 115,
+        "height": 21
+      },
+      "title-4": {
+        "x": 139,
+        "y": 490,
+        "width": 115,
+        "height": 36
+      },
+      "volume-4": {
+        "x": 139,
+        "y": 526,
+        "width": 115,
+        "height": 18
+      },
+      "card-5": {
+        "x": 262,
+        "y": 344,
+        "width": 115,
+        "height": 200
+      },
+      "photo-5": {
+        "x": 262,
+        "y": 344,
+        "width": 115,
+        "height": 115
+      },
+      "price-5": {
+        "x": 262,
+        "y": 467,
+        "width": 115,
+        "height": 21
+      },
+      "title-5": {
+        "x": 262,
+        "y": 490,
+        "width": 115,
+        "height": 36
+      },
+      "volume-5": {
+        "x": 262,
+        "y": 526,
+        "width": 115,
+        "height": 18
+      }
+    }
+  }
+}

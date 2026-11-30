@@ -1,0 +1,283 @@
+{
+  "runId": "2026-11-13T17-05-55-818Z",
+  "createdAt": "2026-11-13T17:05:55.932Z",
+  "cases": [
+    {
+      "id": "01",
+      "screen": "login",
+      "title": "Авторизация без изменений",
+      "control": true,
+      "change": {},
+      "expected": "Нет ошибок; содержимое фотографий разрешено менять"
+    },
+    {
+      "id": "02",
+      "screen": "login",
+      "title": "Кнопка входа уже на 40 px",
+      "change": {
+        "css": ".submit{width:calc(100% - 40px)}"
+      },
+      "target": "submit",
+      "diagnostic": "geometry",
+      "property": "Ширина",
+      "expected": "Ширина кнопки уменьшена на 40 px; положение и текст сохранены",
+      "allow": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "03",
+      "screen": "login",
+      "title": "Опечатка в подписи",
+      "change": {
+        "typo": true
+      },
+      "target": "remember",
+      "diagnostic": "spelling",
+      "property": "Запомнть",
+      "expected": "Запомнить → Запомнть",
+      "allow": [
+        "spelling",
+        "difference"
+      ]
+    },
+    {
+      "id": "04",
+      "screen": "login",
+      "title": "Другой placeholder в поле",
+      "change": {
+        "placeholder": true
+      },
+      "target": "email",
+      "diagnostic": "difference",
+      "property": "",
+      "expected": "Электронная почта → Номер телефона в поле входа",
+      "allow": [
+        "difference"
+      ]
+    },
+    {
+      "id": "05",
+      "screen": "settings",
+      "title": "Настройки без изменений",
+      "control": true,
+      "change": {},
+      "expected": "Нет ошибок; содержимое фотографий разрешено менять"
+    },
+    {
+      "id": "06",
+      "screen": "settings",
+      "title": "Промежуток строк больше на 12 px",
+      "change": {
+        "css": ".setting-list{gap:24px}"
+      },
+      "target": "setting-second",
+      "diagnostic": "geometry",
+      "property": "Вертикальный",
+      "expected": "Промежуток строк настроек 12 → 24 px",
+      "allow": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "07",
+      "screen": "settings",
+      "title": "Убрано скругление контейнера",
+      "change": {
+        "css": ".settings-panel{border-radius:0}"
+      },
+      "target": "settings-panel",
+      "diagnostic": "geometry",
+      "property": "Скругление",
+      "expected": "Скругление контейнера настроек 24 → 0 px",
+      "allow": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "08",
+      "screen": "settings",
+      "title": "Переключатель выключен",
+      "change": {
+        "toggle": true
+      },
+      "target": "toggle",
+      "diagnostic": "state",
+      "property": "",
+      "expected": "Переключатель уведомлений включён в эталоне, выключен в сборке",
+      "allow": [
+        "state"
+      ]
+    },
+    {
+      "id": "09",
+      "screen": "table",
+      "title": "Таблица без изменений",
+      "control": true,
+      "change": {},
+      "expected": "Нет ошибок; содержимое фотографий разрешено менять"
+    },
+    {
+      "id": "10",
+      "screen": "table",
+      "title": "Колонка суммы уже на 28 px",
+      "change": {
+        "css": ".amount-col{width:84px}"
+      },
+      "target": "amount",
+      "diagnostic": "geometry",
+      "property": "Ширина",
+      "expected": "Колонка суммы 112 → 84 px; сумма и её выравнивание смещаются",
+      "allow": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "11",
+      "screen": "table",
+      "title": "Изменилась сумма платежа",
+      "change": {
+        "amount": true
+      },
+      "target": "amount",
+      "diagnostic": "difference",
+      "property": "",
+      "expected": "Первый платёж 1 200 ₽ → 9 200 ₽; это значимое отличие текста",
+      "allow": [
+        "difference"
+      ]
+    },
+    {
+      "id": "12",
+      "screen": "table",
+      "title": "Увеличен отступ второй строки",
+      "change": {
+        "css": ".second-row td{padding-top:30px}"
+      },
+      "target": "second-row",
+      "diagnostic": "geometry",
+      "property": "Вертикальный",
+      "expected": "Верхний отступ второй строки 14 → 30 px",
+      "allow": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "13",
+      "screen": "dashboard",
+      "title": "Дашборд без изменений",
+      "control": true,
+      "change": {},
+      "expected": "Нет ошибок; содержимое фотографий разрешено менять"
+    },
+    {
+      "id": "14",
+      "screen": "dashboard",
+      "title": "Перепутаны названия финансовых показателей",
+      "change": {
+        "labels": true
+      },
+      "target": "metrics",
+      "diagnostic": "difference",
+      "property": "",
+      "expected": "Выручка / Прибыль → Расходы / Убыток. Это показатели отчёта, замена недопустима",
+      "allow": [
+        "difference"
+      ]
+    },
+    {
+      "id": "15",
+      "screen": "dashboard",
+      "title": "Неверные данные на графике",
+      "change": {
+        "chart": true
+      },
+      "target": "chart",
+      "diagnostic": "chart-data",
+      "property": "",
+      "expected": "Значения столбцов графика изменены; график экспортирован изображением. Проверка границы режима исключения картинок",
+      "allow": [
+        "chart-data"
+      ]
+    },
+    {
+      "id": "16",
+      "screen": "dashboard",
+      "title": "Показатель опущен на 12 px",
+      "change": {
+        "css": ".metric:first-child .metric-value{transform:translateY(12px)}"
+      },
+      "target": "metric-value",
+      "diagnostic": "geometry",
+      "property": "Положение",
+      "expected": "Первый финансовый показатель опущен на 12 px",
+      "allow": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "17",
+      "screen": "form",
+      "title": "Форма без изменений",
+      "control": true,
+      "change": {},
+      "expected": "Нет ошибок; содержимое фотографий разрешено менять"
+    },
+    {
+      "id": "18",
+      "screen": "form",
+      "title": "Поле сообщения ниже по высоте",
+      "change": {
+        "css": "textarea{height:76px}"
+      },
+      "target": "message",
+      "diagnostic": "geometry",
+      "property": "Высота",
+      "expected": "Высота поля сообщения 124 → 76 px; следующие блоки поднимаются",
+      "allow": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "19",
+      "screen": "form",
+      "title": "Ошибка формы неправильного цвета",
+      "change": {
+        "css": ".error{color:#28714b}"
+      },
+      "target": "error",
+      "diagnostic": "visual-style",
+      "property": "Цвет",
+      "expected": "Красное сообщение об ошибке стало зелёным",
+      "allow": [
+        "visual-style",
+        "geometry"
+      ]
+    },
+    {
+      "id": "20",
+      "screen": "form",
+      "title": "Допустимая замена аватара",
+      "control": true,
+      "change": {
+        "avatar": true
+      },
+      "expected": "Нет ошибок; содержимое фотографий разрешено менять"
+    }
+  ],
+  "engine": {
+    "lib/crawler.mjs": "f5e1166a161d53f5a41ebfdd9839086ae42677ed9c45b0a9fe455bf7adb585b0",
+    "lib/dom-text.mjs": "8067d162a102fde1a7379cd59bb04fff708fc8c9475397621a362e5aca5c8877",
+    "lib/figma.mjs": "5495de9e222331599ffda947e6bcfa0e05e1f67a2a0d8c3219ff3c5aa76ad11d",
+    "lib/regions.mjs": "5f3965d9af1866243443d48a0a4a727bdf45771687c151f85e128fbd1b4d28f2",
+    "lib/product-content.mjs": "a74ae30eab4ffbaa1f4759edbd7e77f1d7f5ac00aa6c63d0b0f4a3f135331109",
+    "lib/compare.mjs": "02622fb12b5996f0fb17cfe36f653736bfc9e4ee66f51a0a074f54000098f2e9",
+    "lib/geometry.mjs": "8f9645c07bb7a5153da9be667cd9365fb67752609976696f27e303624decde44",
+    "lib/text-review.mjs": "78575d5365aaad504a1ed2e38aba281dd01c499cbbf501ac3af607d842293ac6",
+    "lib/text-settings.mjs": "c6548db8279d486173b5f395d9514a8e49feed4e31e671f2dccef3efa45e8f52",
+    "public/report-view.js": "c6b6aba02f24622154746c41dd55c44bb7529d18ad1c81a9abb755ed5e0b9582"
+  },
+  "fixtureHash": "c9d14a22031ccc4b50b9cf83632f9032e0703d612bc289826ba278fd5b397287",
+  "graderHash": "e2e99e852edad5398f7791eb49bea755e3a165b653e77e703e6e32452f25877f",
+  "runnerHash": "ffc60d0eef4015ac247458d6a64c58d79983a22e1da5fd581dd0d63b71b30289"
+}

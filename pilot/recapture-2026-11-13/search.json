@@ -1,0 +1,757 @@
+{
+  "height": 754,
+  "images": [
+    {
+      "height": 115,
+      "width": 115,
+      "x": 16,
+      "y": 112
+    },
+    {
+      "height": 115,
+      "width": 115,
+      "x": 139,
+      "y": 112
+    },
+    {
+      "height": 115,
+      "width": 115,
+      "x": 262,
+      "y": 112
+    },
+    {
+      "height": 115,
+      "width": 115,
+      "x": 16,
+      "y": 323
+    },
+    {
+      "height": 115,
+      "width": 115,
+      "x": 139,
+      "y": 323
+    },
+    {
+      "height": 115,
+      "width": 115,
+      "x": 262,
+      "y": 323
+    },
+    {
+      "height": 115,
+      "width": 115,
+      "x": 16,
+      "y": 534
+    },
+    {
+      "height": 115,
+      "width": 115,
+      "x": 139,
+      "y": 534
+    },
+    {
+      "height": 115,
+      "width": 115,
+      "x": 262,
+      "y": 534
+    }
+  ],
+  "textBlocks": [
+    {
+      "height": 40,
+      "id": "dom-0",
+      "style": {
+        "color": "#1eba3c",
+        "fontFamily": "sbsansdisplay",
+        "fontSize": 17,
+        "fontWeight": 600
+      },
+      "text": "Отмена",
+      "width": 60,
+      "x": 317,
+      "y": 0
+    },
+    {
+      "height": 24,
+      "id": "dom-1",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsansdisplay",
+        "fontSize": 20,
+        "fontWeight": 600
+      },
+      "text": "Подобрали для вас",
+      "width": 361,
+      "x": 16,
+      "y": 68
+    },
+    {
+      "height": 20,
+      "id": "dom-2",
+      "style": {
+        "color": "#ffffff",
+        "fontFamily": "sbsans",
+        "fontSize": 12,
+        "fontWeight": 500
+      },
+      "text": "new",
+      "width": 23.8515625,
+      "x": 32,
+      "y": 122
+    },
+    {
+      "height": 20,
+      "id": "dom-3",
+      "style": {
+        "color": "#ffffff",
+        "fontFamily": "sbsans",
+        "fontSize": 12,
+        "fontWeight": 500
+      },
+      "text": "-5%",
+      "width": 23.390625,
+      "x": 32,
+      "y": 150
+    },
+    {
+      "height": 20,
+      "id": "dom-4",
+      "style": {
+        "color": "#22c83f",
+        "fontFamily": "sbsans",
+        "fontSize": 15,
+        "fontWeight": 600
+      },
+      "text": "465 ₽",
+      "width": 39.484375,
+      "x": 16,
+      "y": 235
+    },
+    {
+      "height": 32,
+      "id": "dom-5",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Латте Крем-Брюле с Бананом",
+      "width": 115,
+      "x": 16,
+      "y": 257
+    },
+    {
+      "height": 16,
+      "id": "dom-6",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 11,
+        "fontWeight": 500
+      },
+      "text": "450 мл",
+      "width": 115,
+      "x": 16,
+      "y": 291
+    },
+    {
+      "height": 20,
+      "id": "dom-7",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 15,
+        "fontWeight": 600
+      },
+      "text": "485 ₽",
+      "width": 39.484375,
+      "x": 139,
+      "y": 235
+    },
+    {
+      "height": 32,
+      "id": "dom-8",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Латте Кленовый Тарт с Соленой Карамелью",
+      "width": 115,
+      "x": 139,
+      "y": 257
+    },
+    {
+      "height": 16,
+      "id": "dom-9",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 11,
+        "fontWeight": 500
+      },
+      "text": "450 мл",
+      "width": 115,
+      "x": 139,
+      "y": 291
+    },
+    {
+      "height": 20,
+      "id": "dom-10",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 15,
+        "fontWeight": 600
+      },
+      "text": "540 ₽",
+      "width": 39.484375,
+      "x": 262,
+      "y": 235
+    },
+    {
+      "height": 32,
+      "id": "dom-11",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Сэндвич с Мортаделлой и Страчателлой",
+      "width": 115,
+      "x": 262,
+      "y": 257
+    },
+    {
+      "height": 16,
+      "id": "dom-12",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 11,
+        "fontWeight": 500
+      },
+      "text": "1 шт",
+      "width": 115,
+      "x": 262,
+      "y": 291
+    },
+    {
+      "height": 20,
+      "id": "dom-13",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 15,
+        "fontWeight": 600
+      },
+      "text": "415 ₽",
+      "width": 38.8828125,
+      "x": 16,
+      "y": 446
+    },
+    {
+      "height": 16,
+      "id": "dom-14",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Флэт Уайт",
+      "width": 115,
+      "x": 16,
+      "y": 468
+    },
+    {
+      "height": 16,
+      "id": "dom-15",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 11,
+        "fontWeight": 500
+      },
+      "text": "350 мл",
+      "width": 115,
+      "x": 16,
+      "y": 486
+    },
+    {
+      "height": 20,
+      "id": "dom-16",
+      "style": {
+        "color": "#ffffff",
+        "fontFamily": "sbsans",
+        "fontSize": 12,
+        "fontWeight": 500
+      },
+      "text": "new",
+      "width": 23.8515625,
+      "x": 155,
+      "y": 333
+    },
+    {
+      "height": 20,
+      "id": "dom-17",
+      "style": {
+        "color": "#ffffff",
+        "fontFamily": "sbsans",
+        "fontSize": 12,
+        "fontWeight": 500
+      },
+      "text": "-15%",
+      "width": 29.5859375,
+      "x": 155,
+      "y": 361
+    },
+    {
+      "height": 20,
+      "id": "dom-18",
+      "style": {
+        "color": "#22c83f",
+        "fontFamily": "sbsans",
+        "fontSize": 15,
+        "fontWeight": 600
+      },
+      "text": "395 ₽",
+      "width": 39.484375,
+      "x": 139,
+      "y": 446
+    },
+    {
+      "height": 32,
+      "id": "dom-19",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Черный чай Клюквенный с Шиповником Холодный",
+      "width": 115,
+      "x": 139,
+      "y": 468
+    },
+    {
+      "height": 16,
+      "id": "dom-20",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 11,
+        "fontWeight": 500
+      },
+      "text": "450 мл",
+      "width": 115,
+      "x": 139,
+      "y": 502
+    },
+    {
+      "height": 20,
+      "id": "dom-21",
+      "style": {
+        "color": "#ffffff",
+        "fontFamily": "sbsans",
+        "fontSize": 12,
+        "fontWeight": 500
+      },
+      "text": "new",
+      "width": 23.8515625,
+      "x": 278,
+      "y": 333
+    },
+    {
+      "height": 20,
+      "id": "dom-22",
+      "style": {
+        "color": "#ffffff",
+        "fontFamily": "sbsans",
+        "fontSize": 12,
+        "fontWeight": 500
+      },
+      "text": "-10%",
+      "width": 29.5859375,
+      "x": 278,
+      "y": 361
+    },
+    {
+      "height": 20,
+      "id": "dom-23",
+      "style": {
+        "color": "#22c83f",
+        "fontFamily": "sbsans",
+        "fontSize": 15,
+        "fontWeight": 600
+      },
+      "text": "240 ₽",
+      "width": 39.1875,
+      "x": 262,
+      "y": 446
+    },
+    {
+      "height": 32,
+      "id": "dom-24",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Печенье шоколадное",
+      "width": 115,
+      "x": 262,
+      "y": 468
+    },
+    {
+      "height": 16,
+      "id": "dom-25",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 11,
+        "fontWeight": 500
+      },
+      "text": "1 шт",
+      "width": 115,
+      "x": 262,
+      "y": 502
+    },
+    {
+      "height": 20,
+      "id": "dom-26",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 15,
+        "fontWeight": 600
+      },
+      "text": "50 ₽",
+      "width": 30.546875,
+      "x": 16,
+      "y": 657
+    },
+    {
+      "height": 32,
+      "id": "dom-27",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Сироп Карамельный",
+      "width": 115,
+      "x": 16,
+      "y": 679
+    },
+    {
+      "height": 16,
+      "id": "dom-28",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 11,
+        "fontWeight": 500
+      },
+      "text": "1 шт",
+      "width": 115,
+      "x": 16,
+      "y": 713
+    },
+    {
+      "height": 20,
+      "id": "dom-29",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 15,
+        "fontWeight": 600
+      },
+      "text": "245 ₽",
+      "width": 39.1875,
+      "x": 139,
+      "y": 657
+    },
+    {
+      "height": 16,
+      "id": "dom-30",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Эспрессо",
+      "width": 115,
+      "x": 139,
+      "y": 679
+    },
+    {
+      "height": 16,
+      "id": "dom-31",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 11,
+        "fontWeight": 500
+      },
+      "text": "46 мл",
+      "width": 115,
+      "x": 139,
+      "y": 697
+    },
+    {
+      "height": 20,
+      "id": "dom-32",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 15,
+        "fontWeight": 600
+      },
+      "text": "50 ₽",
+      "width": 30.546875,
+      "x": 262,
+      "y": 657
+    },
+    {
+      "height": 32,
+      "id": "dom-33",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Сироп Соленая карамель",
+      "width": 115,
+      "x": 262,
+      "y": 679
+    },
+    {
+      "height": 16,
+      "id": "dom-34",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 11,
+        "fontWeight": 500
+      },
+      "text": "1 шт",
+      "width": 115,
+      "x": 262,
+      "y": 713
+    }
+  ],
+  "textCaptureLimited": true,
+  "texts": [
+    {
+      "height": 40,
+      "width": 60,
+      "x": 317,
+      "y": 0
+    },
+    {
+      "height": 24,
+      "width": 361,
+      "x": 16,
+      "y": 68
+    },
+    {
+      "height": 20,
+      "width": 23.8515625,
+      "x": 32,
+      "y": 122
+    },
+    {
+      "height": 20,
+      "width": 23.390625,
+      "x": 32,
+      "y": 150
+    },
+    {
+      "height": 20,
+      "width": 39.484375,
+      "x": 16,
+      "y": 235
+    },
+    {
+      "height": 32,
+      "width": 115,
+      "x": 16,
+      "y": 257
+    },
+    {
+      "height": 16,
+      "width": 115,
+      "x": 16,
+      "y": 291
+    },
+    {
+      "height": 20,
+      "width": 39.484375,
+      "x": 139,
+      "y": 235
+    },
+    {
+      "height": 32,
+      "width": 115,
+      "x": 139,
+      "y": 257
+    },
+    {
+      "height": 16,
+      "width": 115,
+      "x": 139,
+      "y": 291
+    },
+    {
+      "height": 20,
+      "width": 39.484375,
+      "x": 262,
+      "y": 235
+    },
+    {
+      "height": 32,
+      "width": 115,
+      "x": 262,
+      "y": 257
+    },
+    {
+      "height": 16,
+      "width": 115,
+      "x": 262,
+      "y": 291
+    },
+    {
+      "height": 20,
+      "width": 38.8828125,
+      "x": 16,
+      "y": 446
+    },
+    {
+      "height": 16,
+      "width": 115,
+      "x": 16,
+      "y": 468
+    },
+    {
+      "height": 16,
+      "width": 115,
+      "x": 16,
+      "y": 486
+    },
+    {
+      "height": 20,
+      "width": 23.8515625,
+      "x": 155,
+      "y": 333
+    },
+    {
+      "height": 20,
+      "width": 29.5859375,
+      "x": 155,
+      "y": 361
+    },
+    {
+      "height": 20,
+      "width": 39.484375,
+      "x": 139,
+      "y": 446
+    },
+    {
+      "height": 32,
+      "width": 115,
+      "x": 139,
+      "y": 468
+    },
+    {
+      "height": 16,
+      "width": 115,
+      "x": 139,
+      "y": 502
+    },
+    {
+      "height": 20,
+      "width": 23.8515625,
+      "x": 278,
+      "y": 333
+    },
+    {
+      "height": 20,
+      "width": 29.5859375,
+      "x": 278,
+      "y": 361
+    },
+    {
+      "height": 20,
+      "width": 39.1875,
+      "x": 262,
+      "y": 446
+    },
+    {
+      "height": 32,
+      "width": 115,
+      "x": 262,
+      "y": 468
+    },
+    {
+      "height": 16,
+      "width": 115,
+      "x": 262,
+      "y": 502
+    },
+    {
+      "height": 20,
+      "width": 30.546875,
+      "x": 16,
+      "y": 657
+    },
+    {
+      "height": 32,
+      "width": 115,
+      "x": 16,
+      "y": 679
+    },
+    {
+      "height": 16,
+      "width": 115,
+      "x": 16,
+      "y": 713
+    },
+    {
+      "height": 20,
+      "width": 39.1875,
+      "x": 139,
+      "y": 657
+    },
+    {
+      "height": 16,
+      "width": 115,
+      "x": 139,
+      "y": 679
+    },
+    {
+      "height": 16,
+      "width": 115,
+      "x": 139,
+      "y": 697
+    },
+    {
+      "height": 20,
+      "width": 30.546875,
+      "x": 262,
+      "y": 657
+    },
+    {
+      "height": 32,
+      "width": 115,
+      "x": 262,
+      "y": 679
+    },
+    {
+      "height": 16,
+      "width": 115,
+      "x": 262,
+      "y": 713
+    }
+  ],
+  "title": "Crossover",
+  "width": 393
+}

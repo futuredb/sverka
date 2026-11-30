@@ -1,0 +1,23 @@
+{
+  "runId": "2026-11-13T18-55-52-634Z",
+  "summary": {
+    "off": {
+      "seeded": 14,
+      "localized": 14,
+      "explained": 12,
+      "controls": 6,
+      "cleanControls": 6,
+      "extraNotes": 3,
+      "unresolvedNotes": 0
+    },
+    "on": {
+      "seeded": 14,
+      "localized": 14,
+      "explained": 12,
+      "controls": 6,
+      "cleanControls": 6,
+      "extraNotes": 3,
+      "unresolvedNotes": 0
+    }
+  }
+}

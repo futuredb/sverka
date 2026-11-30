@@ -1,0 +1,53 @@
+{
+  "createdAt": "2026-11-13T16:54:19.276Z",
+  "testsPassed": 72,
+  "engine": {
+    "product-content.mjs": "a74ae30eab4ffbaa1f4759edbd7e77f1d7f5ac00aa6c63d0b0f4a3f135331109",
+    "regions.mjs": "5f3965d9af1866243443d48a0a4a727bdf45771687c151f85e128fbd1b4d28f2",
+    "geometry.mjs": "8f9645c07bb7a5153da9be667cd9365fb67752609976696f27e303624decde44",
+    "dom-text.mjs": "8067d162a102fde1a7379cd59bb04fff708fc8c9475397621a362e5aca5c8877",
+    "figma.mjs": "5495de9e222331599ffda947e6bcfa0e05e1f67a2a0d8c3219ff3c5aa76ad11d",
+    "compare.mjs": "02622fb12b5996f0fb17cfe36f653736bfc9e4ee66f51a0a074f54000098f2e9",
+    "text-review.mjs": "78575d5365aaad504a1ed2e38aba281dd01c499cbbf501ac3af607d842293ac6"
+  },
+  "captures": [
+    {
+      "id": "634f0979-1775-40a4-8c9b-b376a5e05a15",
+      "capturedAt": "2026-11-13T16:48:26.304Z",
+      "width": 393,
+      "height": 754
+    },
+    {
+      "id": "bea3f338-cd17-45ea-b52e-82c2c55cfd98",
+      "capturedAt": "2026-11-13T16:49:02.025Z",
+      "width": 393,
+      "height": 760
+    }
+  ],
+  "reports": [
+    {
+      "id": "4f42acf0-ab6d-405b-a920-7de8675cc8c5",
+      "reference": "406a531f-ae91-4136-a1d6-86b2caf9b271",
+      "capture": "634f0979-1775-40a4-8c9b-b376a5e05a15"
+    },
+    {
+      "id": "b5054a9f-516f-4e3d-b857-5c5435fadffc",
+      "reference": "0aeb9be6-5de7-4df1-9b1b-967cc5d310db",
+      "capture": "bea3f338-cd17-45ea-b52e-82c2c55cfd98"
+    }
+  ],
+  "benchmark": {
+    "runId": "2026-11-13T16-52-52-587Z",
+    "summary": {
+      "seeded": 10,
+      "localized": 10,
+      "explained": 9,
+      "cleanControls": 2,
+      "controls": 2,
+      "extraNotes": 2,
+      "unresolvedNotes": 0,
+      "durationSeconds": 21
+    }
+  },
+  "comparison": "Same fresh captures and references; only variableProducts option differs. Baseline and new reports are saved separately."
+}

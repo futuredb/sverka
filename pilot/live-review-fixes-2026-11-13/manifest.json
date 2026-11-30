@@ -1,0 +1,75 @@
+{
+  "createdAt": "2026-11-13T14:22:18.191Z",
+  "captures": [
+    {
+      "id": "d2a07d5f-2d7e-4ed1-be3e-0fb1f609580a",
+      "name": "Crossover · исправленная съёмка",
+      "capturedAt": "2026-11-13T14:19:01.034Z",
+      "width": 393,
+      "height": 760
+    },
+    {
+      "id": "ba7f9959-b5fa-4c77-abbf-0d665b029d4a",
+      "name": "Поиск · исправленная съёмка",
+      "capturedAt": "2026-11-13T14:19:32.342Z",
+      "width": 393,
+      "height": 754
+    },
+    {
+      "id": "31b9b558-8f72-4d32-ad60-b9155e7e6b01",
+      "name": "Открыть товар из баннера · исправленная съёмка",
+      "capturedAt": "2026-11-13T14:19:39.496Z",
+      "width": 393,
+      "height": 760
+    }
+  ],
+  "reports": [
+    {
+      "id": "5d9412f2-2016-4c3c-9be7-55abc7f2f2fe",
+      "reference": "a8d7e22c-fd2e-44df-a350-0ea99edfa09a",
+      "capture": "d2a07d5f-2d7e-4ed1-be3e-0fb1f609580a"
+    },
+    {
+      "id": "1fd64500-14b0-4c3f-bce2-2482c230d9a9",
+      "reference": "406a531f-ae91-4136-a1d6-86b2caf9b271",
+      "capture": "ba7f9959-b5fa-4c77-abbf-0d665b029d4a"
+    },
+    {
+      "id": "2491587e-ed62-46c1-b729-ede92d89b7e7",
+      "reference": "0aeb9be6-5de7-4df1-9b1b-967cc5d310db",
+      "capture": "31b9b558-8f72-4d32-ad60-b9155e7e6b01"
+    }
+  ],
+  "engine": {
+    "dom-text.mjs": "ef615408d0545c6a0a59daa262d8e14b710b5a67fb31b816f280d1be96c32605",
+    "geometry.mjs": "a655fdd0bc8f64e9ec3c695bfc8e99ec6f7a26bd53915ac6d826acaa721727dc",
+    "figma.mjs": "5be52780bf31ea7c5c1f1db91e7dba0b53fc80b2d631888f7d40943449641db4",
+    "compare.mjs": "38b46d767b83d54f078c6998db210583598002a7ccb0a21ff299b31258a67285",
+    "crawler.mjs": "f5e1166a161d53f5a41ebfdd9839086ae42677ed9c45b0a9fe455bf7adb585b0"
+  },
+  "testsPassed": 60,
+  "source": "accepted-captures.json",
+  "figmaPngSource": "pilot/live-review-2026-11-13",
+  "figmaMetadataRefreshed": true,
+  "benchmark": {
+    "runId": "2026-11-13T14-22-26-579Z",
+    "summary": {
+      "seeded": 10,
+      "localized": 10,
+      "explained": 9,
+      "cleanControls": 2,
+      "controls": 2,
+      "extraNotes": 2,
+      "unresolvedNotes": 0,
+      "durationSeconds": 24
+    },
+    "engineUnchanged": true
+  },
+  "manualChecks": {
+    "ordersFalseWidthRemoved": true,
+    "nutritionFalseHeightRemoved": true,
+    "realImageFramesMatched": 11,
+    "realRadiusChecks": 11,
+    "remainingLimit": "Different product content/state and heuristic text matching require QA review."
+  }
+}

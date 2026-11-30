@@ -1,0 +1,118 @@
+import {feedbackContext,fingerprint,annotateFeedback,recordFeedback,latestDecisionId} from './lib/feedback.mjs';
+import {assessReadiness} from './public/readiness.js';
+import {selectionKey,revision,validateSelections,currentSelections,applySelections} from './lib/region-selections.mjs';
+import {exportReport,exportJob} from './lib/report-export.mjs';
+import {reportCSS,feedbackJournalMarkup,reportDocument,reportIssues} from './public/report-view.js';
+import http from 'node:http';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {randomUUID} from 'node:crypto';
+import sharp from 'sharp';
+import {options,compare,rank} from './lib/compare.mjs';
+import {importFigma} from './lib/figma.mjs';
+import {FigmaOAuth} from './lib/figma-oauth.mjs';
+import {crawl} from './lib/crawler.mjs';
+import {reviewText} from './lib/text-review.mjs';
+import {captureViewport} from './lib/viewport.mjs';
+const root=path.dirname(fileURLToPath(import.meta.url));
+process.env.PLAYWRIGHT_BROWSERS_PATH ||= path.join(root,'.browsers');
+const data=process.env.SVERKA_DATA_DIR?path.resolve(process.env.SVERKA_DATA_DIR):path.join(root,'data'),assets=path.join(data,'assets');await fs.mkdir(assets,{recursive:true});
+const oauth=await new FigmaOAuth({dir:path.join(data,'oauth')}).init();
+const analyzerVersion=fingerprint(await Promise.all(['compare.mjs','geometry.mjs','product-content.mjs','text-review.mjs','regions.mjs','image-policy.mjs','region-selections.mjs','text-settings.mjs'].map(name=>fs.readFile(path.join(root,'lib',name),'utf8'))));
+const stateFile=path.join(data,'state.json');let db={references:[],captures:[],reports:[],mappings:{}};
+try{db={...db,...JSON.parse(await fs.readFile(stateFile,'utf8'))};}catch{}
+let writeQueue=Promise.resolve();function save(){const snapshot=JSON.stringify(db,null,2);writeQueue=writeQueue.then(async()=>{await fs.writeFile(stateFile+'.tmp',snapshot);await fs.rename(stateFile+'.tmp',stateFile);});return writeQueue;}
+function reportWithFeedback(r){const feedback=annotateFeedback(r,db.feedbackEvents||[]);feedback.decisionIds=Object.fromEntries(reportIssues(r).map(i=>[i.id,latestDecisionId(r,i.id,db.feedbackEvents||[])]));return {...r,feedback};}
+function itemPath(item){return {...item,path:path.join(assets,item.filename)};}
+async function seed(){if(db.references.length||db.captures.length)return;
+ const refs=JSON.parse(await fs.readFile(path.join(root,'seed.json'),'utf8'));
+ for(const r of refs){const id=randomUUID(),filename=id+'.png';await fs.copyFile(path.join(root,'../pilot/assets',r.filename),path.join(assets,filename));db.references.push({...r,id,filename,source:'pilot',page:'Flow (IOS)',link:'https://www.figma.com/design/1Y1hcscWYYs70KTiZxgR4Y/?node-id='+r.nodeId.replace(':','-')});}
+ for(const [name,file] of [['Главная','site-home.jpg'],['Поиск · начальное состояние','site-search.jpg'],['Карточка товара','site-product.jpg'],['Корзина','site-cart.jpg']]){const id=randomUUID(),filename=id+'.png',p=path.join(root,'../pilot/assets',file);const m=await sharp(p).metadata();await sharp(p).png().toFile(path.join(assets,filename));db.captures.push({id,filename,name,source:'pilot',width:m.width,height:m.height});}
+ await save();}
+await seed();
+function friendlyError(e){
+ if(e.safeMessage)return e.safeMessage;
+ const message=String(e.message||e);
+ if(/ERR_TIMED_OUT|Timeout|timed out|SSL connection/i.test(message))return 'Не удалось дождаться ответа сайта. Проверьте доступность URL и сетевой доступ с этого компьютера.';
+ if(/Executable doesn.t exist/.test(message))return 'Фоновый браузер не установлен. Выполните npm run browser:install в папке app.';
+ return message.replace(/\x1b\[[0-9;]*m/g,'').slice(0,600);
+}
+const jobs=new Map();let busy=false;
+const lastJobFile=path.join(data,'last-job.json');try{const previous=JSON.parse(await fs.readFile(lastJobFile,'utf8'));if(previous.id&&['done','error'].includes(previous.status))jobs.set(previous.id,previous);}catch{}
+function job(work){if(busy)throw new Error('Дождитесь завершения текущей операции');busy=true;const id=randomUUID(),j={id,status:'running',message:'Подготовка…',stages:[]};jobs.set(id,j);Promise.resolve().then(()=>work(m=>{j.message=m;j.stages.push({at:new Date().toISOString(),message:m});j.stages=j.stages.slice(-100);})).then(result=>Object.assign(j,{status:'done',result,message:'Готово'})).catch(e=>Object.assign(j,{status:'error',message:friendlyError(e),network:e.network})).finally(async()=>{busy=false;try{await fs.writeFile(lastJobFile,JSON.stringify(j,null,2));}catch{console.error('Не удалось сохранить отчёт о сборе');}});return j;}
+function publicItem(i){return {...i,image:'/assets/'+i.filename};}
+async function body(req){let size=0,chunks=[];for await(const b of req){size+=b.length;if(size>35*1024*1024)throw new Error('Загрузка больше 35 МБ');chunks.push(b);}return JSON.parse(Buffer.concat(chunks).toString()||'{}');}
+function validateMasks(value,item){if(!Array.isArray(value)||value.length>1500)throw new Error('Неверный список масок');return value.map(r=>{const out={};for(const k of ['x','y','width','height']){if(!Number.isFinite(r[k])||r[k]<0)throw new Error('Некорректная область');out[k]=r[k];}if(out.x+out.width>item.width+1||out.y+out.height>item.height+1)throw new Error('Область выходит за изображение');return out;});}
+async function comparison(referenceId,captureId,config,password){
+ const ref=db.references.find(x=>x.id===referenceId);let cap=db.captures.find(x=>x.id===captureId);
+ if(!ref||!cap)throw new Error('Снимок или макет не найден');
+ let recaptured=false;
+ const target=captureViewport(config,ref);
+ if(config.adaptViewport&&!config.allowPartialHeight&&cap.source==='url'&&cap.width===ref.width&&cap.height!==target.height){
+  if(!Array.isArray(cap.replayActions))throw new Error('У старого снимка нет сохранённого сценария. Соберите экраны по ссылке заново, чтобы включить адаптацию окна.');
+  const fresh=await crawl({url:cap.startUrl||cap.url,password,config:{...config,width:target.width,height:target.height,maxStates:1},dir:assets,replayActions:cap.replayActions});
+  if(!fresh.items.length)throw new Error('Не удалось воспроизвести экран в новом размере. Соберите его заново через «Источники».');
+  cap={...fresh.items[0],name:cap.name};db.captures.push(cap);recaptured=true;
+ }
+ const saved=db.regionSelections?.[selectionKey(ref,cap)],selected=currentSelections(saved,ref,cap);
+ const checkedRef=applySelections(ref,selected?.reference),checkedCap=applySelections(cap,selected?.capture);
+ const result=await compare(itemPath(checkedRef),itemPath(checkedCap),config);
+ result.regionSelections=selected||null;
+ if(saved&&!selected)(result.maskWarnings??=[]).push('Разметка устарела после обновления изображения и не применена. Выберите области заново.');
+ if(recaptured)(result.maskWarnings??=[]).push('Новый снимок: ручные области прежней пары не перенесены.');
+ if(selected?.reference.concat(selected.capture).some(r=>r.kind==='product')&&!result.productReview?.matchedCards)(result.maskWarnings??=[]).push('В выбранных карточках не удалось сопоставить фото, название и цену. Их содержимое не исключено; нужны структурные данные Figma и DOM.');
+ result.textReview=reviewText(result.status==='width-mismatch'?{}:checkedRef,checkedCap,config,result.status==='compared'?result:{width:cap.width,height:Math.max(0,cap.height-config.captureTop-config.captureBottom)});
+ result.viewport={expected:{width:target.width,height:target.height},actual:{width:cap.width,height:cap.height},recaptured};
+ const id=randomUUID();for(const [key,suffix] of [['diff','diff'],['diffMask','mask'],['designPreview','design'],['capturePreview','capture']])if(result[key]){const filename=id+'-'+suffix+'.png';await fs.writeFile(path.join(assets,filename),result[key]);result[key]='/assets/'+filename;}
+ const report={id,referenceId,captureId:cap.id,referenceName:ref.name,captureName:cap.name,config,createdAt:new Date().toISOString(),...result};report.feedbackContext=feedbackContext(checkedRef,checkedCap,config,selected,analyzerVersion,await Promise.all([ref,cap].map(async i=>fingerprint((await fs.readFile(path.join(assets,i.filename))).toString('base64')))));report.readiness=assessReadiness(report);db.reports.unshift(report);db.reports=db.reports.slice(0,100);if(result.status==='compared')db.mappings[cap.name]=ref.id;await save();return reportWithFeedback(report);
+}
+const port=Number(process.env.PORT||4173);const expected=new Set([`127.0.0.1:${port}`,`localhost:${port}`]);
+const server=http.createServer(async(req,res)=>{
+ const send=(code,payload)=>{res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(payload));};
+ try{
+ if(!expected.has(req.headers.host))return send(403,{error:'Только локальный доступ'});
+ const origin=req.headers.origin;if(origin&&!expected.has(new URL(origin).host))return send(403,{error:'Недопустимый источник запроса'});
+ const u=new URL(req.url,`http://127.0.0.1:${port}`);
+ if(req.method==='GET'&&u.pathname==='/report.css'){res.writeHead(200,{'Content-Type':'text/css; charset=utf-8'});return res.end(reportCSS);}
+ const reportRoute=/^\/(reports|jobs)\/([a-zA-Z0-9-]+)\.html$/.exec(u.pathname);
+ if(req.method==='GET'&&reportRoute){const [,kind,id]=reportRoute,item=kind==='reports'?db.reports.find(r=>r.id===id):jobs.get(id);if(!item){res.writeHead(404,{'Content-Type':'text/plain; charset=utf-8'});return res.end('Отчёт не найден');}const html=kind==='reports'?await exportReport(reportWithFeedback(item),assets):exportJob(item);res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...(u.searchParams.get('download')==='1'?{'Content-Disposition':`attachment; filename="sverka-${id}.html"`}:{})});return res.end(html);}
+ if(req.method==='GET'&&u.pathname==='/feedback.html'){const html=reportDocument('Сохранённые решения',feedbackJournalMarkup(db.feedbackEvents||[]));res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store',...(u.searchParams.get('download')==='1'?{'Content-Disposition':'attachment; filename=feedback.html'}:{})});return res.end(html);}
+ const sid=oauth.session(req,res);
+ if(req.method==='GET'&&u.pathname==='/api/figma/connection')return send(200,oauth.status(sid));
+ if(req.method==='GET'&&u.pathname==='/auth/figma/callback'){
+   let outcome='connected';try{await oauth.finish(sid,Object.fromEntries(u.searchParams));}catch{outcome='failed';}
+   res.writeHead(303,{Location:'/?figma='+outcome,'Cache-Control':'no-store','Referrer-Policy':'no-referrer'});return res.end();
+ }
+ if(req.method==='GET'&&u.pathname==='/api/state')return send(200,{references:db.references.map(publicItem),captures:db.captures.map(publicItem),reports:db.reports.map(reportWithFeedback),feedbackEvents:db.feedbackEvents||[],mappings:db.mappings,regionSelections:db.regionSelections||{},busy,activeJob:[...jobs.values()].find(j=>j.status==='running')||null,lastJob:[...jobs.values()].at(-1)||null});
+ if(req.method==='GET'&&u.pathname.startsWith('/api/jobs/'))return send(200,jobs.get(u.pathname.split('/').at(-1))||{status:'error',message:'Задание не найдено'});
+ if(req.method==='POST'){
+ if(req.headers['content-type']!=='application/json')return send(415,{error:'Нужен application/json'});const b=await body(req);
+ if(u.pathname==='/api/feedback'){const r=db.reports.find(r=>r.id===b.reportId);if(!r)throw Error('Отчёт не найден');const events=db.feedbackEvents??=[];const event=recordFeedback(r,b,events);if(!events.some(e=>e.id===event.id))events.push(event);await save();return send(200,{report:reportWithFeedback(r),event,feedbackEvents:events});}
+ if(u.pathname==='/api/figma/connect'){if('http://'+req.headers.host!==oauth.config().origin)throw new Error('Для авторизации откройте сервис по адресу '+oauth.config().origin+' в обычном браузере.');return send(200,{url:oauth.begin(sid)});}
+ if(u.pathname==='/api/figma/disconnect'){await oauth.disconnect(sid);return send(200,{ok:true});}
+
+ if(u.pathname==='/api/upload'){
+ if(!['references','captures'].includes(b.kind)||!Array.isArray(b.files)||b.files.length>30)throw new Error('Некорректная загрузка');
+ const items=[];for(const f of b.files){if(typeof f.data!=='string'||!/^data:image\/(png|jpeg|webp);base64,/.test(f.data))throw new Error('Разрешены PNG, JPEG и WebP');const buffer=Buffer.from(f.data.split(',')[1],'base64'),m=await sharp(buffer,{limitInputPixels:30000000}).metadata();const id=randomUUID(),filename=id+'.png';await sharp(buffer).rotate().png().toFile(path.join(assets,filename));const actual=await sharp(path.join(assets,filename)).metadata();items.push({id,filename,name:String(f.name||'Снимок').slice(0,200),source:b.source==='video'?'video':'upload',width:actual.width,height:actual.height});}
+ db[b.kind].push(...items);await save();return send(200,{count:items.length});}
+ if(u.pathname==='/api/region-selections'){
+ const ref=db.references.find(i=>i.id===b.referenceId),cap=db.captures.find(i=>i.id===b.captureId);if(!ref||!cap)throw new Error('Выберите пару экранов');
+ if(b.referenceRevision!==revision(ref)||b.captureRevision!==revision(cap))throw new Error('Изображения обновились. Откройте разметку заново.');
+ const selected={reference:validateSelections(b.reference,ref),capture:validateSelections(b.capture,cap),referenceRevision:revision(ref),captureRevision:revision(cap)};
+ (db.regionSelections??={})[selectionKey(ref,cap)]=selected;await save();return send(200,{ok:true});}
+ if(u.pathname==='/api/masks'){
+ const item=[...db.references,...db.captures].find(x=>x.id===b.id);if(!item||!['images','texts'].includes(b.kind))throw new Error('Неизвестный снимок или тип маски');item[b.kind]=validateMasks(b.rects,item);await save();return send(200,{ok:true});}
+ if(u.pathname==='/api/figma'){const config=options(b.config);return send(202,job(async progress=>{const r=await importFigma({url:b.url,token:b.token||process.env.FIGMA_TOKEN,accessToken:oauth.status(sid).connected?(force=>oauth.access(sid,force)):undefined,pageName:config.pageName,dir:assets,onProgress:progress});
+ // Replace only matching nodes, preserve unrelated projects and uploads.
+ for(const item of r.items){const old=db.references.find(x=>x.nodeId===item.nodeId&&x.fileKey===item.fileKey);if(old){item.id=old.id;Object.assign(old,item);}else db.references.push(item);}await save();return {count:r.items.length,failed:r.failed,total:r.total};}));}
+ if(u.pathname==='/api/crawl'){const config=options(b.config);if(typeof b.url!=='string')throw new Error('Введите URL сборки');return send(202,job(async progress=>{const viewport=captureViewport(config);const result=await crawl({url:b.url,password:b.password||'',query:String(b.query||'').slice(0,80),config:{...config,width:viewport.width,height:viewport.height},dir:assets,onProgress:progress});db.captures.push(...result.items);await save();return {count:result.items.length,captureIds:result.items.map(i=>i.id),events:result.events,blocked:result.blocked,limited:result.limited,transport:result.transport};}));}
+ if(u.pathname==='/api/rank'){const config=options(b.config),cap=db.captures.find(x=>x.id===b.captureId);if(!cap)throw new Error('Выберите снимок');const candidates=await rank(db.references.map(itemPath),itemPath(cap),config);return send(200,{candidates,savedReferenceId:db.mappings[cap.name]||null});}
+ if(u.pathname==='/api/compare')return send(200,await comparison(b.referenceId,b.captureId,options(b.config),b.password||''));
+ return send(404,{error:'Неизвестный запрос'});
+ }
+ if(req.method!=='GET')return send(405,{error:'Метод не поддерживается'});
+ let file;if(u.pathname.startsWith('/assets/')){const base=u.pathname.slice(8);if(!/^[a-zA-Z0-9-]+\.(png|jpg)$/.test(base))return send(404,{error:'Не найдено'});file=path.join(assets,base);}else{const name=u.pathname==='/'?'index.html':u.pathname.slice(1);if(!['index.html','app.js','region-editor.js','review-viewer.js','issue-panel.js','report-view.js','readiness.js','feedback.js','style.css'].includes(name))return send(404,{error:'Не найдено'});file=path.join(root,'public',name);}
+ const bytes=await fs.readFile(file),ext=path.extname(file);res.writeHead(200,{'Content-Type':({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg'})[ext],'X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'"});res.end(bytes);
+ }catch(e){send(400,{error:e.code==='ENOENT'?'Файл не найден':e.message});}
+});server.listen(port,'127.0.0.1',()=>console.log(`Сверка: http://127.0.0.1:${port}`));

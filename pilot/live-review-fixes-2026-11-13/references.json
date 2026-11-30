@@ -1,0 +1,3833 @@
+[
+  {
+    "key": "home",
+    "nodeId": "1:7932",
+    "name": "Главная",
+    "page": "",
+    "width": 393,
+    "height": 812,
+    "images": [
+      {
+        "x": 0,
+        "y": 222,
+        "width": 393,
+        "height": 370,
+        "cornerRadii": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 20,
+            "y": 20
+          },
+          {
+            "x": 20,
+            "y": 20
+          }
+        ]
+      },
+      {
+        "x": 16,
+        "y": 676,
+        "width": 176,
+        "height": 136
+      },
+      {
+        "x": 200,
+        "y": 676,
+        "width": 176,
+        "height": 136
+      },
+      {
+        "x": 337,
+        "y": 56,
+        "width": 40,
+        "height": 40,
+        "cornerRadii": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 0
+          }
+        ]
+      }
+    ],
+    "texts": [
+      {
+        "x": 186,
+        "y": 752,
+        "width": 47,
+        "height": 20
+      },
+      {
+        "x": 80,
+        "y": 137,
+        "width": 79,
+        "height": 18
+      },
+      {
+        "x": 0,
+        "y": 222,
+        "width": 393,
+        "height": 80
+      },
+      {
+        "x": 28,
+        "y": 624,
+        "width": 50,
+        "height": 18
+      },
+      {
+        "x": 110,
+        "y": 624,
+        "width": 68,
+        "height": 18
+      },
+      {
+        "x": 210,
+        "y": 624,
+        "width": 35,
+        "height": 18
+      },
+      {
+        "x": 277,
+        "y": 624,
+        "width": 25,
+        "height": 18
+      },
+      {
+        "x": 334,
+        "y": 624,
+        "width": 56,
+        "height": 18
+      },
+      {
+        "x": 186,
+        "y": 752,
+        "width": 47,
+        "height": 20
+      },
+      {
+        "x": 48,
+        "y": 24,
+        "width": 54,
+        "height": 18
+      },
+      {
+        "x": 56,
+        "y": 56,
+        "width": 281,
+        "height": 22
+      },
+      {
+        "x": 56,
+        "y": 78,
+        "width": 281,
+        "height": 18
+      }
+    ],
+    "textBlocks": [
+      {
+        "x": 80,
+        "y": 137,
+        "width": 79,
+        "height": 18,
+        "layoutBox": {
+          "x": 80,
+          "y": 137,
+          "width": 79,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:7947",
+        "text": "Мои заказы",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 0,
+        "y": 222,
+        "width": 393,
+        "height": 80,
+        "layoutBox": {
+          "x": 0,
+          "y": 222,
+          "width": 393,
+          "height": 80
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "TOP",
+          "lineHeight": 45.360000133514404
+        },
+        "id": "1:7961",
+        "text": "ягодное настроение",
+        "style": {
+          "fontSize": 56,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#222222"
+        }
+      },
+      {
+        "x": 28,
+        "y": 624,
+        "width": 50,
+        "height": 18,
+        "layoutBox": {
+          "x": 28,
+          "y": 624,
+          "width": 50,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:7981",
+        "text": "Для вас",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#ffffff"
+        }
+      },
+      {
+        "x": 110,
+        "y": 624,
+        "width": 68,
+        "height": 18,
+        "layoutBox": {
+          "x": 110,
+          "y": 624,
+          "width": 68,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:7983",
+        "text": "Авторское",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 210,
+        "y": 624,
+        "width": 35,
+        "height": 18,
+        "layoutBox": {
+          "x": 210,
+          "y": 624,
+          "width": 35,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:7985",
+        "text": "Кофе",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 277,
+        "y": 624,
+        "width": 25,
+        "height": 18,
+        "layoutBox": {
+          "x": 277,
+          "y": 624,
+          "width": 25,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:7987",
+        "text": "Чай",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 334,
+        "y": 624,
+        "width": 56,
+        "height": 18,
+        "layoutBox": {
+          "x": 334,
+          "y": 624,
+          "width": 56,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:7989",
+        "text": "Выпечка",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 186,
+        "y": 752,
+        "width": 47,
+        "height": 20,
+        "layoutBox": {
+          "x": 186,
+          "y": 752,
+          "width": 47,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:8362",
+        "text": "Поиск",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600
+        }
+      },
+      {
+        "x": 48,
+        "y": 24,
+        "width": 54,
+        "height": 18,
+        "layoutBox": {
+          "x": 48,
+          "y": 24,
+          "width": 54,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:8365",
+        "text": "18:41",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sf pro text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 56,
+        "y": 56,
+        "width": 281,
+        "height": 22,
+        "layoutBox": {
+          "x": 56,
+          "y": 56,
+          "width": 281,
+          "height": 22
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "TOP",
+          "lineHeight": 22
+        },
+        "id": "1:8384",
+        "text": "Stars",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 56,
+        "y": 78,
+        "width": 281,
+        "height": 18,
+        "layoutBox": {
+          "x": 56,
+          "y": 78,
+          "width": 281,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:8385",
+        "text": "пр. Кутузовский, д.32, к.1",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      }
+    ]
+  },
+  {
+    "key": "search",
+    "nodeId": "1:14949",
+    "name": "Экран поиска",
+    "page": "",
+    "width": 393,
+    "height": 806,
+    "images": [
+      {
+        "x": 16,
+        "y": 172,
+        "width": 115,
+        "height": 115,
+        "cornerRadii": [
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          }
+        ]
+      },
+      {
+        "x": 139,
+        "y": 172,
+        "width": 115,
+        "height": 115,
+        "cornerRadii": [
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          }
+        ]
+      },
+      {
+        "x": 262,
+        "y": 172,
+        "width": 115,
+        "height": 115,
+        "cornerRadii": [
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          }
+        ]
+      },
+      {
+        "x": 16,
+        "y": 383,
+        "width": 115,
+        "height": 115,
+        "cornerRadii": [
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          }
+        ]
+      },
+      {
+        "x": 139,
+        "y": 383,
+        "width": 115,
+        "height": 115,
+        "cornerRadii": [
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          }
+        ]
+      },
+      {
+        "x": 262,
+        "y": 383,
+        "width": 115,
+        "height": 115,
+        "cornerRadii": [
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          }
+        ]
+      },
+      {
+        "x": 16,
+        "y": 594,
+        "width": 115,
+        "height": 115,
+        "cornerRadii": [
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          }
+        ]
+      },
+      {
+        "x": 139,
+        "y": 594,
+        "width": 115,
+        "height": 115,
+        "cornerRadii": [
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          }
+        ]
+      },
+      {
+        "x": 262,
+        "y": 594,
+        "width": 115,
+        "height": 115,
+        "cornerRadii": [
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          }
+        ]
+      }
+    ],
+    "texts": [
+      {
+        "x": 48,
+        "y": 24,
+        "width": 54,
+        "height": 18
+      },
+      {
+        "x": 52,
+        "y": 70,
+        "width": 101,
+        "height": 20
+      },
+      {
+        "x": 317,
+        "y": 70,
+        "width": 60,
+        "height": 20
+      },
+      {
+        "x": 16,
+        "y": 128,
+        "width": 361,
+        "height": 24
+      },
+      {
+        "x": 20,
+        "y": 295,
+        "width": 40,
+        "height": 20
+      },
+      {
+        "x": 20,
+        "y": 317,
+        "width": 111,
+        "height": 32
+      },
+      {
+        "x": 20,
+        "y": 351,
+        "width": 111,
+        "height": 16
+      },
+      {
+        "x": 143,
+        "y": 295,
+        "width": 40,
+        "height": 20
+      },
+      {
+        "x": 143,
+        "y": 317,
+        "width": 111,
+        "height": 48
+      },
+      {
+        "x": 143,
+        "y": 351,
+        "width": 111,
+        "height": 16
+      },
+      {
+        "x": 266,
+        "y": 295,
+        "width": 40,
+        "height": 20
+      },
+      {
+        "x": 266,
+        "y": 317,
+        "width": 111,
+        "height": 64
+      },
+      {
+        "x": 266,
+        "y": 351,
+        "width": 111,
+        "height": 16
+      },
+      {
+        "x": 20,
+        "y": 506,
+        "width": 40,
+        "height": 20
+      },
+      {
+        "x": 20,
+        "y": 528,
+        "width": 111,
+        "height": 48
+      },
+      {
+        "x": 20,
+        "y": 562,
+        "width": 111,
+        "height": 16
+      },
+      {
+        "x": 143,
+        "y": 506,
+        "width": 40,
+        "height": 20
+      },
+      {
+        "x": 143,
+        "y": 528,
+        "width": 111,
+        "height": 32
+      },
+      {
+        "x": 143,
+        "y": 562,
+        "width": 111,
+        "height": 16
+      },
+      {
+        "x": 266,
+        "y": 506,
+        "width": 40,
+        "height": 20
+      },
+      {
+        "x": 266,
+        "y": 528,
+        "width": 111,
+        "height": 32
+      },
+      {
+        "x": 266,
+        "y": 562,
+        "width": 111,
+        "height": 16
+      },
+      {
+        "x": 20,
+        "y": 717,
+        "width": 40,
+        "height": 20
+      },
+      {
+        "x": 20,
+        "y": 739,
+        "width": 111,
+        "height": 48
+      },
+      {
+        "x": 20,
+        "y": 773,
+        "width": 111,
+        "height": 16
+      },
+      {
+        "x": 143,
+        "y": 717,
+        "width": 40,
+        "height": 20
+      },
+      {
+        "x": 143,
+        "y": 739,
+        "width": 111,
+        "height": 32
+      },
+      {
+        "x": 143,
+        "y": 773,
+        "width": 111,
+        "height": 16
+      },
+      {
+        "x": 266,
+        "y": 717,
+        "width": 40,
+        "height": 20
+      },
+      {
+        "x": 266,
+        "y": 739,
+        "width": 111,
+        "height": 48
+      },
+      {
+        "x": 266,
+        "y": 773,
+        "width": 111,
+        "height": 16
+      }
+    ],
+    "textBlocks": [
+      {
+        "x": 48,
+        "y": 24,
+        "width": 54,
+        "height": 18,
+        "layoutBox": {
+          "x": 48,
+          "y": 24,
+          "width": 54,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:14953",
+        "text": "18:41",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sf pro text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 52,
+        "y": 70,
+        "width": 101,
+        "height": 20,
+        "layoutBox": {
+          "x": 52,
+          "y": 70,
+          "width": 101,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:14972",
+        "text": "Поиск в Stars",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 317,
+        "y": 70,
+        "width": 60,
+        "height": 20,
+        "layoutBox": {
+          "x": 317,
+          "y": 70,
+          "width": 60,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "CENTER",
+          "lineHeight": 20
+        },
+        "id": "1:14974",
+        "text": "Отмена",
+        "style": {
+          "fontSize": 16,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#1eba3c"
+        }
+      },
+      {
+        "x": 16,
+        "y": 128,
+        "width": 361,
+        "height": 24,
+        "layoutBox": {
+          "x": 16,
+          "y": 128,
+          "width": 361,
+          "height": 24
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 24
+        },
+        "id": "1:14976",
+        "text": "Подобрали для вас",
+        "style": {
+          "fontSize": 20,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 20,
+        "y": 295,
+        "width": 40,
+        "height": 20,
+        "layoutBox": {
+          "x": 20,
+          "y": 295,
+          "width": 40,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:14987",
+        "text": "255 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 20,
+        "y": 317,
+        "width": 111,
+        "height": 32,
+        "layoutBox": {
+          "x": 20,
+          "y": 317,
+          "width": 111,
+          "height": 32
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:14988",
+        "text": "Круассан Классический",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 20,
+        "y": 351,
+        "width": 111,
+        "height": 16,
+        "layoutBox": {
+          "x": 20,
+          "y": 351,
+          "width": 111,
+          "height": 16
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:14989",
+        "text": "60 г",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 143,
+        "y": 295,
+        "width": 40,
+        "height": 20,
+        "layoutBox": {
+          "x": 143,
+          "y": 295,
+          "width": 40,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:14998",
+        "text": "515 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 143,
+        "y": 317,
+        "width": 111,
+        "height": 48,
+        "layoutBox": {
+          "x": 143,
+          "y": 317,
+          "width": 111,
+          "height": 48
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:14999",
+        "text": "Фокачча с курицей и печеным перцем",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 143,
+        "y": 351,
+        "width": 111,
+        "height": 16,
+        "layoutBox": {
+          "x": 143,
+          "y": 351,
+          "width": 111,
+          "height": 16
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:15000",
+        "text": "200 г",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 266,
+        "y": 295,
+        "width": 40,
+        "height": 20,
+        "layoutBox": {
+          "x": 266,
+          "y": 295,
+          "width": 40,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:15009",
+        "text": "295 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 266,
+        "y": 317,
+        "width": 111,
+        "height": 64,
+        "layoutBox": {
+          "x": 266,
+          "y": 317,
+          "width": 111,
+          "height": 64
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:15010",
+        "text": "Трубочка вафельная с вареной сгущенкой",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 266,
+        "y": 351,
+        "width": 111,
+        "height": 16,
+        "layoutBox": {
+          "x": 266,
+          "y": 351,
+          "width": 111,
+          "height": 16
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:15011",
+        "text": "85 г",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 20,
+        "y": 506,
+        "width": 40,
+        "height": 20,
+        "layoutBox": {
+          "x": 20,
+          "y": 506,
+          "width": 40,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:15021",
+        "text": "350 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 20,
+        "y": 528,
+        "width": 111,
+        "height": 48,
+        "layoutBox": {
+          "x": 20,
+          "y": 528,
+          "width": 111,
+          "height": 48
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:15022",
+        "text": "Охлажденный Мятный Чай Малина Маракуйя",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 20,
+        "y": 562,
+        "width": 111,
+        "height": 16,
+        "layoutBox": {
+          "x": 20,
+          "y": 562,
+          "width": 111,
+          "height": 16
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:15023",
+        "text": "350 мл",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 143,
+        "y": 506,
+        "width": 40,
+        "height": 20,
+        "layoutBox": {
+          "x": 143,
+          "y": 506,
+          "width": 40,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:15032",
+        "text": "450 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 143,
+        "y": 528,
+        "width": 111,
+        "height": 32,
+        "layoutBox": {
+          "x": 143,
+          "y": 528,
+          "width": 111,
+          "height": 32
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:15033",
+        "text": "Тарталетка с голубикой",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 143,
+        "y": 562,
+        "width": 111,
+        "height": 16,
+        "layoutBox": {
+          "x": 143,
+          "y": 562,
+          "width": 111,
+          "height": 16
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:15034",
+        "text": "110 г",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 266,
+        "y": 506,
+        "width": 40,
+        "height": 20,
+        "layoutBox": {
+          "x": 266,
+          "y": 506,
+          "width": 40,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:15043",
+        "text": "435 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 266,
+        "y": 528,
+        "width": 111,
+        "height": 32,
+        "layoutBox": {
+          "x": 266,
+          "y": 528,
+          "width": 111,
+          "height": 32
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:15044",
+        "text": "Фраппе сочная малина",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 266,
+        "y": 562,
+        "width": 111,
+        "height": 16,
+        "layoutBox": {
+          "x": 266,
+          "y": 562,
+          "width": 111,
+          "height": 16
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:15045",
+        "text": "350 мл",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 20,
+        "y": 717,
+        "width": 40,
+        "height": 20,
+        "layoutBox": {
+          "x": 20,
+          "y": 717,
+          "width": 40,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:15055",
+        "text": "110 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 20,
+        "y": 739,
+        "width": 111,
+        "height": 48,
+        "layoutBox": {
+          "x": 20,
+          "y": 739,
+          "width": 111,
+          "height": 48
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:15056",
+        "text": "Ириска Розмарин-грецкий орех",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 20,
+        "y": 773,
+        "width": 111,
+        "height": 16,
+        "layoutBox": {
+          "x": 20,
+          "y": 773,
+          "width": 111,
+          "height": 16
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:15057",
+        "text": "27 г",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 143,
+        "y": 717,
+        "width": 40,
+        "height": 20,
+        "layoutBox": {
+          "x": 143,
+          "y": 717,
+          "width": 40,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:15066",
+        "text": "690 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 143,
+        "y": 739,
+        "width": 111,
+        "height": 32,
+        "layoutBox": {
+          "x": 143,
+          "y": 739,
+          "width": 111,
+          "height": 32
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:15067",
+        "text": "Дрип-кофе Колумбия",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 143,
+        "y": 773,
+        "width": 111,
+        "height": 16,
+        "layoutBox": {
+          "x": 143,
+          "y": 773,
+          "width": 111,
+          "height": 16
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:15068",
+        "text": "72 г",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 266,
+        "y": 717,
+        "width": 40,
+        "height": 20,
+        "layoutBox": {
+          "x": 266,
+          "y": 717,
+          "width": 40,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:15077",
+        "text": "155 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 266,
+        "y": 739,
+        "width": 111,
+        "height": 48,
+        "layoutBox": {
+          "x": 266,
+          "y": 739,
+          "width": 111,
+          "height": 48
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:15078",
+        "text": "Вода Аква Минерале Негазированная",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 266,
+        "y": 773,
+        "width": 111,
+        "height": 16,
+        "layoutBox": {
+          "x": 266,
+          "y": 773,
+          "width": 111,
+          "height": 16
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:15079",
+        "text": "500 мл",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      }
+    ]
+  },
+  {
+    "key": "product",
+    "nodeId": "1:19095",
+    "name": "Карточка товара",
+    "page": "",
+    "width": 393,
+    "height": 812,
+    "images": [
+      {
+        "x": 337,
+        "y": 56,
+        "width": 40,
+        "height": 40,
+        "cornerRadii": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 0
+          }
+        ]
+      },
+      {
+        "x": 30,
+        "y": 121,
+        "width": 333,
+        "height": 308,
+        "layoutBox": {
+          "x": 8,
+          "y": 121,
+          "width": 377,
+          "height": 308
+        },
+        "layoutCornerRadii": [
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          },
+          {
+            "x": 16,
+            "y": 16
+          }
+        ],
+        "geometrySource": "clipping-frame"
+      }
+    ],
+    "texts": [
+      {
+        "x": 48,
+        "y": 24,
+        "width": 54,
+        "height": 18
+      },
+      {
+        "x": 56,
+        "y": 56,
+        "width": 281,
+        "height": 22
+      },
+      {
+        "x": 56,
+        "y": 78,
+        "width": 281,
+        "height": 18
+      },
+      {
+        "x": 16,
+        "y": 449,
+        "width": 247,
+        "height": 28
+      },
+      {
+        "x": 271,
+        "y": 449,
+        "width": 80,
+        "height": 28
+      },
+      {
+        "x": 16,
+        "y": 485,
+        "width": 361,
+        "height": 60
+      },
+      {
+        "x": 16,
+        "y": 557,
+        "width": 361,
+        "height": 20
+      },
+      {
+        "x": 16,
+        "y": 581,
+        "width": 361,
+        "height": 20
+      },
+      {
+        "x": 44,
+        "y": 657,
+        "width": 88,
+        "height": 18
+      },
+      {
+        "x": 164,
+        "y": 657,
+        "width": 101,
+        "height": 18
+      },
+      {
+        "x": 36,
+        "y": 701,
+        "width": 77.25,
+        "height": 20
+      },
+      {
+        "x": 36,
+        "y": 725,
+        "width": 77.25,
+        "height": 24
+      },
+      {
+        "x": 117.25,
+        "y": 701,
+        "width": 77.25,
+        "height": 20
+      },
+      {
+        "x": 117.25,
+        "y": 725,
+        "width": 77.25,
+        "height": 24
+      },
+      {
+        "x": 198.5,
+        "y": 701,
+        "width": 77.25,
+        "height": 20
+      },
+      {
+        "x": 198.5,
+        "y": 725,
+        "width": 77.25,
+        "height": 24
+      },
+      {
+        "x": 279.75,
+        "y": 701,
+        "width": 77.25,
+        "height": 20
+      },
+      {
+        "x": 279.75,
+        "y": 725,
+        "width": 77.25,
+        "height": 24
+      },
+      {
+        "x": 16,
+        "y": 801,
+        "width": 361,
+        "height": 11
+      },
+      {
+        "x": 24,
+        "y": 732,
+        "width": 204,
+        "height": 28
+      },
+      {
+        "x": 306.5,
+        "y": 736,
+        "width": 8,
+        "height": 20
+      }
+    ],
+    "textBlocks": [
+      {
+        "x": 48,
+        "y": 24,
+        "width": 54,
+        "height": 18,
+        "layoutBox": {
+          "x": 48,
+          "y": 24,
+          "width": 54,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:19098",
+        "text": "18:41",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sf pro text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 56,
+        "y": 56,
+        "width": 281,
+        "height": 22,
+        "layoutBox": {
+          "x": 56,
+          "y": 56,
+          "width": 281,
+          "height": 22
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "TOP",
+          "lineHeight": 22
+        },
+        "id": "1:19117",
+        "text": "Stars",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 56,
+        "y": 78,
+        "width": 281,
+        "height": 18,
+        "layoutBox": {
+          "x": 56,
+          "y": 78,
+          "width": 281,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:19118",
+        "text": "пр. Кутузовский, д.32, к.1",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 16,
+        "y": 449,
+        "width": 247,
+        "height": 28,
+        "layoutBox": {
+          "x": 16,
+          "y": 449,
+          "width": 247,
+          "height": 28
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 28
+        },
+        "id": "1:19133",
+        "text": "Фраппе шоколадный",
+        "style": {
+          "fontSize": 24,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 271,
+        "y": 449,
+        "width": 80,
+        "height": 28,
+        "layoutBox": {
+          "x": 271,
+          "y": 449,
+          "width": 80,
+          "height": 28
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 28
+        },
+        "id": "1:19134",
+        "text": "350 мл",
+        "style": {
+          "fontSize": 24,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600
+        }
+      },
+      {
+        "x": 16,
+        "y": 485,
+        "width": 361,
+        "height": 60,
+        "layoutBox": {
+          "x": 16,
+          "y": 485,
+          "width": 361,
+          "height": 60
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:19135",
+        "text": "Фирменный напиток представляет собой прекрасное сочетание нежного молока, шоколада и прохладного измельчеРазвернуть",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 16,
+        "y": 557,
+        "width": 361,
+        "height": 20,
+        "layoutBox": {
+          "x": 16,
+          "y": 557,
+          "width": 361,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "BOTTOM",
+          "lineHeight": 20
+        },
+        "id": "1:19137",
+        "text": "Состав",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 16,
+        "y": 581,
+        "width": 361,
+        "height": 20,
+        "layoutBox": {
+          "x": 16,
+          "y": 581,
+          "width": 361,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:19138",
+        "text": "молоко, темный шоколад, лёд, взбитые сливки",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 44,
+        "y": 657,
+        "width": 88,
+        "height": 18,
+        "layoutBox": {
+          "x": 44,
+          "y": 657,
+          "width": 88,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:19142",
+        "text": "На 100 грамм",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#ffffff"
+        }
+      },
+      {
+        "x": 164,
+        "y": 657,
+        "width": 101,
+        "height": 18,
+        "layoutBox": {
+          "x": 164,
+          "y": 657,
+          "width": 101,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:19144",
+        "text": "На всю порцию",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 36,
+        "y": 701,
+        "width": 77.25,
+        "height": 20,
+        "layoutBox": {
+          "x": 36,
+          "y": 701,
+          "width": 77.25,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "BOTTOM",
+          "lineHeight": 20
+        },
+        "id": "1:19147",
+        "text": "ккал",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 36,
+        "y": 725,
+        "width": 77.25,
+        "height": 24,
+        "layoutBox": {
+          "x": 36,
+          "y": 725,
+          "width": 77.25,
+          "height": 24
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 24
+        },
+        "id": "1:19148",
+        "text": "53.0",
+        "style": {
+          "fontSize": 20,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 117.25,
+        "y": 701,
+        "width": 77.25,
+        "height": 20,
+        "layoutBox": {
+          "x": 117.25,
+          "y": 701,
+          "width": 77.25,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "BOTTOM",
+          "lineHeight": 20
+        },
+        "id": "1:19150",
+        "text": "белки",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 117.25,
+        "y": 725,
+        "width": 77.25,
+        "height": 24,
+        "layoutBox": {
+          "x": 117.25,
+          "y": 725,
+          "width": 77.25,
+          "height": 24
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 24
+        },
+        "id": "1:19151",
+        "text": "2.6",
+        "style": {
+          "fontSize": 20,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 198.5,
+        "y": 701,
+        "width": 77.25,
+        "height": 20,
+        "layoutBox": {
+          "x": 198.5,
+          "y": 701,
+          "width": 77.25,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "BOTTOM",
+          "lineHeight": 20
+        },
+        "id": "1:19153",
+        "text": "жиры",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 198.5,
+        "y": 725,
+        "width": 77.25,
+        "height": 24,
+        "layoutBox": {
+          "x": 198.5,
+          "y": 725,
+          "width": 77.25,
+          "height": 24
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 24
+        },
+        "id": "1:19154",
+        "text": "3.0",
+        "style": {
+          "fontSize": 20,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 279.75,
+        "y": 701,
+        "width": 77.25,
+        "height": 20,
+        "layoutBox": {
+          "x": 279.75,
+          "y": 701,
+          "width": 77.25,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "BOTTOM",
+          "lineHeight": 20
+        },
+        "id": "1:19156",
+        "text": "углеводы",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 279.75,
+        "y": 725,
+        "width": 77.25,
+        "height": 24,
+        "layoutBox": {
+          "x": 279.75,
+          "y": 725,
+          "width": 77.25,
+          "height": 24
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 24
+        },
+        "id": "1:19157",
+        "text": "4.0",
+        "style": {
+          "fontSize": 20,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 16,
+        "y": 801,
+        "width": 361,
+        "height": 11,
+        "layoutBox": {
+          "x": 16,
+          "y": 801,
+          "width": 361,
+          "height": 11
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 24
+        },
+        "id": "1:19159",
+        "text": "Всегда кстати",
+        "style": {
+          "fontSize": 20,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 24,
+        "y": 732,
+        "width": 204,
+        "height": 28,
+        "layoutBox": {
+          "x": 24,
+          "y": 732,
+          "width": 204,
+          "height": 28
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 28
+        },
+        "id": "1:19203",
+        "text": "410 ₽ ",
+        "style": {
+          "fontSize": 24,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 306.5,
+        "y": 736,
+        "width": 8,
+        "height": 20,
+        "layoutBox": {
+          "x": 306.5,
+          "y": 736,
+          "width": 8,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:19208",
+        "text": "1",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#ffffff"
+        }
+      }
+    ]
+  },
+  {
+    "key": "cart",
+    "nodeId": "1:1232",
+    "name": "Корзина",
+    "page": "",
+    "width": 393,
+    "height": 812,
+    "images": [
+      {
+        "x": 24,
+        "y": 180,
+        "width": 80,
+        "height": 80,
+        "cornerRadii": [
+          {
+            "x": 12,
+            "y": 12
+          },
+          {
+            "x": 12,
+            "y": 12
+          },
+          {
+            "x": 12,
+            "y": 12
+          },
+          {
+            "x": 12,
+            "y": 12
+          }
+        ]
+      },
+      {
+        "x": 24,
+        "y": 284,
+        "width": 80,
+        "height": 80,
+        "cornerRadii": [
+          {
+            "x": 12,
+            "y": 12
+          },
+          {
+            "x": 12,
+            "y": 12
+          },
+          {
+            "x": 12,
+            "y": 12
+          },
+          {
+            "x": 12,
+            "y": 12
+          }
+        ]
+      },
+      {
+        "x": 337,
+        "y": 56,
+        "width": 40,
+        "height": 40,
+        "cornerRadii": [
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 0
+          },
+          {
+            "x": 0,
+            "y": 0
+          }
+        ]
+      }
+    ],
+    "texts": [
+      {
+        "x": 24,
+        "y": 136,
+        "width": 345,
+        "height": 20
+      },
+      {
+        "x": 120,
+        "y": 180,
+        "width": 249,
+        "height": 18
+      },
+      {
+        "x": 120,
+        "y": 200,
+        "width": 31,
+        "height": 16
+      },
+      {
+        "x": 120,
+        "y": 234,
+        "width": 39,
+        "height": 20
+      },
+      {
+        "x": 163,
+        "y": 235,
+        "width": 34,
+        "height": 19
+      },
+      {
+        "x": 320,
+        "y": 235,
+        "width": 9,
+        "height": 18
+      },
+      {
+        "x": 32,
+        "y": 208,
+        "width": 22,
+        "height": 10
+      },
+      {
+        "x": 32,
+        "y": 188,
+        "width": 36,
+        "height": 10
+      },
+      {
+        "x": 120,
+        "y": 284,
+        "width": 249,
+        "height": 18
+      },
+      {
+        "x": 120,
+        "y": 304,
+        "width": 41,
+        "height": 16
+      },
+      {
+        "x": 120,
+        "y": 338,
+        "width": 39,
+        "height": 20
+      },
+      {
+        "x": 320,
+        "y": 339,
+        "width": 9,
+        "height": 18
+      },
+      {
+        "x": 40,
+        "y": 402,
+        "width": 313,
+        "height": 18
+      },
+      {
+        "x": 44,
+        "y": 449,
+        "width": 51,
+        "height": 18
+      },
+      {
+        "x": 135,
+        "y": 449,
+        "width": 70,
+        "height": 18
+      },
+      {
+        "x": 245,
+        "y": 449,
+        "width": 59,
+        "height": 18
+      },
+      {
+        "x": 24,
+        "y": 522,
+        "width": 345,
+        "height": 20
+      },
+      {
+        "x": 24,
+        "y": 546,
+        "width": 345,
+        "height": 18
+      },
+      {
+        "x": 35.400390625,
+        "y": 591,
+        "width": 43,
+        "height": 32
+      },
+      {
+        "x": 113.2001953125,
+        "y": 590,
+        "width": 27,
+        "height": 18
+      },
+      {
+        "x": 117.2001953125,
+        "y": 608,
+        "width": 19,
+        "height": 16
+      },
+      {
+        "x": 183,
+        "y": 590,
+        "width": 27,
+        "height": 18
+      },
+      {
+        "x": 183.5,
+        "y": 608,
+        "width": 26,
+        "height": 16
+      },
+      {
+        "x": 249.2998046875,
+        "y": 590,
+        "width": 34,
+        "height": 18
+      },
+      {
+        "x": 253.2998046875,
+        "y": 608,
+        "width": 26,
+        "height": 16
+      },
+      {
+        "x": 317.099609375,
+        "y": 591,
+        "width": 38,
+        "height": 32
+      },
+      {
+        "x": 24,
+        "y": 675,
+        "width": 164.5,
+        "height": 18
+      },
+      {
+        "x": 204.5,
+        "y": 674,
+        "width": 164.5,
+        "height": 20
+      },
+      {
+        "x": 24,
+        "y": 699,
+        "width": 164.5,
+        "height": 18
+      },
+      {
+        "x": 204.5,
+        "y": 698,
+        "width": 164.5,
+        "height": 20
+      },
+      {
+        "x": 24,
+        "y": 723,
+        "width": 164.5,
+        "height": 18
+      },
+      {
+        "x": 204.5,
+        "y": 722,
+        "width": 164.5,
+        "height": 20
+      },
+      {
+        "x": 24,
+        "y": 754,
+        "width": 164.5,
+        "height": 20
+      },
+      {
+        "x": 204.5,
+        "y": 754,
+        "width": 164.5,
+        "height": 20
+      },
+      {
+        "x": 48,
+        "y": 24,
+        "width": 54,
+        "height": 18
+      },
+      {
+        "x": 56,
+        "y": 56,
+        "width": 281,
+        "height": 22
+      },
+      {
+        "x": 56,
+        "y": 78,
+        "width": 281,
+        "height": 18
+      },
+      {
+        "x": 64,
+        "y": 675,
+        "width": 281,
+        "height": 18
+      },
+      {
+        "x": 64,
+        "y": 695,
+        "width": 281,
+        "height": 20
+      },
+      {
+        "x": 131.5,
+        "y": 755,
+        "width": 130,
+        "height": 20
+      }
+    ],
+    "textBlocks": [
+      {
+        "x": 24,
+        "y": 136,
+        "width": 345,
+        "height": 20,
+        "layoutBox": {
+          "x": 24,
+          "y": 136,
+          "width": 345,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:1235",
+        "text": "Забрать на месте через 3 минуты",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 120,
+        "y": 180,
+        "width": 249,
+        "height": 18,
+        "layoutBox": {
+          "x": 120,
+          "y": 180,
+          "width": 249,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:1242",
+        "text": "Сэндвич Три мяса",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 120,
+        "y": 200,
+        "width": 31,
+        "height": 16,
+        "layoutBox": {
+          "x": 120,
+          "y": 200,
+          "width": 31,
+          "height": 16
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:1243",
+        "text": "226 г",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 120,
+        "y": 234,
+        "width": 39,
+        "height": 20,
+        "layoutBox": {
+          "x": 120,
+          "y": 234,
+          "width": 39,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:1246",
+        "text": "427 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#1eba3c"
+        }
+      },
+      {
+        "x": 163,
+        "y": 235,
+        "width": 34,
+        "height": 19,
+        "layoutBox": {
+          "x": 163,
+          "y": 235,
+          "width": 34,
+          "height": 19
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "NONE",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:1247",
+        "text": "475 ₽",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 320,
+        "y": 235,
+        "width": 9,
+        "height": 18,
+        "layoutBox": {
+          "x": 320,
+          "y": 235,
+          "width": 9,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:1255",
+        "text": "1",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 32,
+        "y": 208,
+        "width": 22,
+        "height": 10,
+        "layoutBox": {
+          "x": 32,
+          "y": 208,
+          "width": 22,
+          "height": 10
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "CENTER",
+          "lineHeight": 10
+        },
+        "id": "1:1265",
+        "text": "-10%",
+        "style": {
+          "fontSize": 9,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#ffffff"
+        }
+      },
+      {
+        "x": 32,
+        "y": 188,
+        "width": 36,
+        "height": 10,
+        "layoutBox": {
+          "x": 32,
+          "y": 188,
+          "width": 36,
+          "height": 10
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "CENTER",
+          "lineHeight": 10
+        },
+        "id": "1:1277",
+        "text": "новинка",
+        "style": {
+          "fontSize": 9,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#ffffff"
+        }
+      },
+      {
+        "x": 120,
+        "y": 284,
+        "width": 249,
+        "height": 18,
+        "layoutBox": {
+          "x": 120,
+          "y": 284,
+          "width": 249,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:1288",
+        "text": "Фраппе Шоколадный",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 120,
+        "y": 304,
+        "width": 41,
+        "height": 16,
+        "layoutBox": {
+          "x": 120,
+          "y": 304,
+          "width": 41,
+          "height": 16
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 16
+        },
+        "id": "1:1289",
+        "text": "350 мл",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 120,
+        "y": 338,
+        "width": 39,
+        "height": 20,
+        "layoutBox": {
+          "x": 120,
+          "y": 338,
+          "width": 39,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:1291",
+        "text": "410 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 320,
+        "y": 339,
+        "width": 9,
+        "height": 18,
+        "layoutBox": {
+          "x": 320,
+          "y": 339,
+          "width": 9,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:1296",
+        "text": "1",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 40,
+        "y": 402,
+        "width": 313,
+        "height": 18,
+        "layoutBox": {
+          "x": 40,
+          "y": 402,
+          "width": 313,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:1302",
+        "text": "Комментарий к заказу",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 44,
+        "y": 449,
+        "width": 51,
+        "height": 18,
+        "layoutBox": {
+          "x": 44,
+          "y": 449,
+          "width": 51,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:1316",
+        "text": "С собой",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 135,
+        "y": 449,
+        "width": 70,
+        "height": 18,
+        "layoutBox": {
+          "x": 135,
+          "y": 449,
+          "width": 70,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:1329",
+        "text": "Погорячее",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 245,
+        "y": 449,
+        "width": 59,
+        "height": 18,
+        "layoutBox": {
+          "x": 245,
+          "y": 449,
+          "width": 59,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:1342",
+        "text": "На месте",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 24,
+        "y": 522,
+        "width": 345,
+        "height": 20,
+        "layoutBox": {
+          "x": 24,
+          "y": 522,
+          "width": 345,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "BOTTOM",
+          "lineHeight": 20
+        },
+        "id": "1:1402",
+        "text": "Оставить чаевые",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 24,
+        "y": 546,
+        "width": 345,
+        "height": 18,
+        "layoutBox": {
+          "x": 24,
+          "y": 546,
+          "width": 345,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "BOTTOM",
+          "lineHeight": 18
+        },
+        "id": "1:1403",
+        "text": "Добавили 5% — немного поддержки команде",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#1eba3c"
+        }
+      },
+      {
+        "x": 35.400390625,
+        "y": 591,
+        "width": 43,
+        "height": 32,
+        "layoutBox": {
+          "x": 35.400390625,
+          "y": 591,
+          "width": 43,
+          "height": 32
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "CENTER",
+          "lineHeight": 16
+        },
+        "id": "1:1406",
+        "text": "Без\nчаевых",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 113.2001953125,
+        "y": 590,
+        "width": 27,
+        "height": 18,
+        "layoutBox": {
+          "x": 113.2001953125,
+          "y": 590,
+          "width": 27,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "CENTER",
+          "lineHeight": 18
+        },
+        "id": "1:1408",
+        "text": "43 ₽",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 117.2001953125,
+        "y": 608,
+        "width": 19,
+        "height": 16,
+        "layoutBox": {
+          "x": 117.2001953125,
+          "y": 608,
+          "width": 19,
+          "height": 16
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "CENTER",
+          "lineHeight": 16
+        },
+        "id": "1:1409",
+        "text": "5%",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 183,
+        "y": 590,
+        "width": 27,
+        "height": 18,
+        "layoutBox": {
+          "x": 183,
+          "y": 590,
+          "width": 27,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "CENTER",
+          "lineHeight": 18
+        },
+        "id": "1:1411",
+        "text": "86 ₽",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 183.5,
+        "y": 608,
+        "width": 26,
+        "height": 16,
+        "layoutBox": {
+          "x": 183.5,
+          "y": 608,
+          "width": 26,
+          "height": 16
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "CENTER",
+          "lineHeight": 16
+        },
+        "id": "1:1412",
+        "text": "10%",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 249.2998046875,
+        "y": 590,
+        "width": 34,
+        "height": 18,
+        "layoutBox": {
+          "x": 249.2998046875,
+          "y": 590,
+          "width": 34,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "CENTER",
+          "lineHeight": 18
+        },
+        "id": "1:1414",
+        "text": "129 ₽",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 253.2998046875,
+        "y": 608,
+        "width": 26,
+        "height": 16,
+        "layoutBox": {
+          "x": 253.2998046875,
+          "y": 608,
+          "width": 26,
+          "height": 16
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "CENTER",
+          "lineHeight": 16
+        },
+        "id": "1:1415",
+        "text": "15%",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 317.099609375,
+        "y": 591,
+        "width": 38,
+        "height": 32,
+        "layoutBox": {
+          "x": 317.099609375,
+          "y": 591,
+          "width": 38,
+          "height": 32
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "CENTER",
+          "lineHeight": 16
+        },
+        "id": "1:1417",
+        "text": "Своя\nсумма",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 24,
+        "y": 675,
+        "width": 164.5,
+        "height": 18,
+        "layoutBox": {
+          "x": 24,
+          "y": 675,
+          "width": 164.5,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "BOTTOM",
+          "lineHeight": 18
+        },
+        "id": "1:1421",
+        "text": "Товары в корзине",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 204.5,
+        "y": 674,
+        "width": 164.5,
+        "height": 20,
+        "layoutBox": {
+          "x": 204.5,
+          "y": 674,
+          "width": 164.5,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "RIGHT",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:1422",
+        "text": "890 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 24,
+        "y": 699,
+        "width": 164.5,
+        "height": 18,
+        "layoutBox": {
+          "x": 24,
+          "y": 699,
+          "width": 164.5,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "BOTTOM",
+          "lineHeight": 18
+        },
+        "id": "1:1424",
+        "text": "Скидка",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#1eba3c"
+        }
+      },
+      {
+        "x": 204.5,
+        "y": 698,
+        "width": 164.5,
+        "height": 20,
+        "layoutBox": {
+          "x": 204.5,
+          "y": 698,
+          "width": 164.5,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "RIGHT",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:1425",
+        "text": " -48 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#1eba3c"
+        }
+      },
+      {
+        "x": 24,
+        "y": 723,
+        "width": 164.5,
+        "height": 18,
+        "layoutBox": {
+          "x": 24,
+          "y": 723,
+          "width": 164.5,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "BOTTOM",
+          "lineHeight": 18
+        },
+        "id": "1:1427",
+        "text": "Чаевые",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 204.5,
+        "y": 722,
+        "width": 164.5,
+        "height": 20,
+        "layoutBox": {
+          "x": 204.5,
+          "y": 722,
+          "width": 164.5,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "RIGHT",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:1428",
+        "text": "43 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 24,
+        "y": 754,
+        "width": 164.5,
+        "height": 20,
+        "layoutBox": {
+          "x": 24,
+          "y": 754,
+          "width": 164.5,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "BOTTOM",
+          "lineHeight": 20
+        },
+        "id": "1:1430",
+        "text": "Итого",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 204.5,
+        "y": 754,
+        "width": 164.5,
+        "height": 20,
+        "layoutBox": {
+          "x": 204.5,
+          "y": 754,
+          "width": 164.5,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "RIGHT",
+          "verticalAlign": "BOTTOM",
+          "lineHeight": 20
+        },
+        "id": "1:1431",
+        "text": "885 ₽",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 48,
+        "y": 24,
+        "width": 54,
+        "height": 18,
+        "layoutBox": {
+          "x": 48,
+          "y": 24,
+          "width": 54,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:1505",
+        "text": "18:41",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sf pro text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 56,
+        "y": 56,
+        "width": 281,
+        "height": 22,
+        "layoutBox": {
+          "x": 56,
+          "y": 56,
+          "width": 281,
+          "height": 22
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "TOP",
+          "lineHeight": 22
+        },
+        "id": "1:1524",
+        "text": "Stars",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 56,
+        "y": 78,
+        "width": 281,
+        "height": 18,
+        "layoutBox": {
+          "x": 56,
+          "y": 78,
+          "width": 281,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:1525",
+        "text": "пр. Кутузовский, д.32, к.1",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 64,
+        "y": 675,
+        "width": 281,
+        "height": 18,
+        "layoutBox": {
+          "x": 64,
+          "y": 675,
+          "width": 281,
+          "height": 18
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 18
+        },
+        "id": "1:1546",
+        "text": "Способ оплаты",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500
+        }
+      },
+      {
+        "x": 64,
+        "y": 695,
+        "width": 281,
+        "height": 20,
+        "layoutBox": {
+          "x": 64,
+          "y": 695,
+          "width": 281,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "HEIGHT",
+          "align": "LEFT",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:1547",
+        "text": "МИР СберКарта •• 1263",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "x": 131.5,
+        "y": 755,
+        "width": 130,
+        "height": 20,
+        "layoutBox": {
+          "x": 131.5,
+          "y": 755,
+          "width": 130,
+          "height": 20
+        },
+        "textGeometry": {
+          "source": "figma-frame",
+          "autoResize": "WIDTH_AND_HEIGHT",
+          "align": "CENTER",
+          "verticalAlign": "TOP",
+          "lineHeight": 20
+        },
+        "id": "1:1556",
+        "text": "Оплатить 885 ₽",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600
+        }
+      }
+    ]
+  }
+]

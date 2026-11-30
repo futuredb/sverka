@@ -1,0 +1,284 @@
+{
+  "runId": "2026-11-13T18-55-52-634Z",
+  "createdAt": "2026-11-13T18:55:52.898Z",
+  "cases": [
+    {
+      "id": "01",
+      "screen": "login",
+      "title": "Авторизация без изменений",
+      "control": true,
+      "change": {},
+      "expected": "Нет ошибок; содержимое фотографий разрешено менять"
+    },
+    {
+      "id": "02",
+      "screen": "login",
+      "title": "Кнопка входа уже на 40 px",
+      "change": {
+        "css": ".submit{width:calc(100% - 40px)}"
+      },
+      "target": "submit",
+      "diagnostic": "geometry",
+      "property": "Ширина",
+      "expected": "Ширина кнопки уменьшена на 40 px; положение и текст сохранены",
+      "allow": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "03",
+      "screen": "login",
+      "title": "Опечатка в подписи",
+      "change": {
+        "typo": true
+      },
+      "target": "remember",
+      "diagnostic": "spelling",
+      "property": "Запомнть",
+      "expected": "Запомнить → Запомнть",
+      "allow": [
+        "spelling",
+        "difference"
+      ]
+    },
+    {
+      "id": "04",
+      "screen": "login",
+      "title": "Другой placeholder в поле",
+      "change": {
+        "placeholder": true
+      },
+      "target": "email",
+      "diagnostic": "difference",
+      "property": "",
+      "expected": "Электронная почта → Номер телефона в поле входа",
+      "allow": [
+        "difference"
+      ]
+    },
+    {
+      "id": "05",
+      "screen": "settings",
+      "title": "Настройки без изменений",
+      "control": true,
+      "change": {},
+      "expected": "Нет ошибок; содержимое фотографий разрешено менять"
+    },
+    {
+      "id": "06",
+      "screen": "settings",
+      "title": "Промежуток строк больше на 12 px",
+      "change": {
+        "css": ".setting-list{gap:24px}"
+      },
+      "target": "setting-second",
+      "diagnostic": "geometry",
+      "property": "Вертикальный",
+      "expected": "Промежуток строк настроек 12 → 24 px",
+      "allow": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "07",
+      "screen": "settings",
+      "title": "Убрано скругление контейнера",
+      "change": {
+        "css": ".settings-panel{border-radius:0}"
+      },
+      "target": "settings-panel",
+      "diagnostic": "geometry",
+      "property": "Скругление",
+      "expected": "Скругление контейнера настроек 24 → 0 px",
+      "allow": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "08",
+      "screen": "settings",
+      "title": "Переключатель выключен",
+      "change": {
+        "toggle": true
+      },
+      "target": "toggle",
+      "diagnostic": "state",
+      "property": "",
+      "expected": "Переключатель уведомлений включён в эталоне, выключен в сборке",
+      "allow": [
+        "state"
+      ]
+    },
+    {
+      "id": "09",
+      "screen": "table",
+      "title": "Таблица без изменений",
+      "control": true,
+      "change": {},
+      "expected": "Нет ошибок; содержимое фотографий разрешено менять"
+    },
+    {
+      "id": "10",
+      "screen": "table",
+      "title": "Колонка суммы уже на 28 px",
+      "change": {
+        "css": ".amount-col{width:84px}"
+      },
+      "target": "amount",
+      "diagnostic": "geometry",
+      "property": "Ширина",
+      "expected": "Колонка суммы 112 → 84 px; сумма и её выравнивание смещаются",
+      "allow": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "11",
+      "screen": "table",
+      "title": "Изменилась сумма платежа",
+      "change": {
+        "amount": true
+      },
+      "target": "amount",
+      "diagnostic": "difference",
+      "property": "",
+      "expected": "Первый платёж 1 200 ₽ → 9 200 ₽; это значимое отличие текста",
+      "allow": [
+        "difference"
+      ]
+    },
+    {
+      "id": "12",
+      "screen": "table",
+      "title": "Увеличен отступ второй строки",
+      "change": {
+        "css": ".second-row td{padding-top:30px}"
+      },
+      "target": "second-row",
+      "diagnostic": "geometry",
+      "property": "Вертикальный",
+      "expected": "Верхний отступ второй строки 14 → 30 px",
+      "allow": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "13",
+      "screen": "dashboard",
+      "title": "Дашборд без изменений",
+      "control": true,
+      "change": {},
+      "expected": "Нет ошибок; содержимое фотографий разрешено менять"
+    },
+    {
+      "id": "14",
+      "screen": "dashboard",
+      "title": "Перепутаны названия финансовых показателей",
+      "change": {
+        "labels": true
+      },
+      "target": "metrics",
+      "diagnostic": "difference",
+      "property": "",
+      "expected": "Выручка / Прибыль → Расходы / Убыток. Это показатели отчёта, замена недопустима",
+      "allow": [
+        "difference"
+      ]
+    },
+    {
+      "id": "15",
+      "screen": "dashboard",
+      "title": "Неверные данные на графике",
+      "change": {
+        "chart": true
+      },
+      "target": "chart",
+      "diagnostic": "chart-data",
+      "property": "",
+      "expected": "Значения столбцов графика изменены; график экспортирован изображением. Проверка границы режима исключения картинок",
+      "allow": [
+        "chart-data"
+      ]
+    },
+    {
+      "id": "16",
+      "screen": "dashboard",
+      "title": "Показатель опущен на 12 px",
+      "change": {
+        "css": ".metric:first-child .metric-value{transform:translateY(12px)}"
+      },
+      "target": "metric-value",
+      "diagnostic": "geometry",
+      "property": "Положение",
+      "expected": "Первый финансовый показатель опущен на 12 px",
+      "allow": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "17",
+      "screen": "form",
+      "title": "Форма без изменений",
+      "control": true,
+      "change": {},
+      "expected": "Нет ошибок; содержимое фотографий разрешено менять"
+    },
+    {
+      "id": "18",
+      "screen": "form",
+      "title": "Поле сообщения ниже по высоте",
+      "change": {
+        "css": "textarea{height:76px}"
+      },
+      "target": "message",
+      "diagnostic": "geometry",
+      "property": "Высота",
+      "expected": "Высота поля сообщения 124 → 76 px; следующие блоки поднимаются",
+      "allow": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "19",
+      "screen": "form",
+      "title": "Ошибка формы неправильного цвета",
+      "change": {
+        "css": ".error{color:#28714b}"
+      },
+      "target": "error",
+      "diagnostic": "visual-style",
+      "property": "Цвет",
+      "expected": "Красное сообщение об ошибке стало зелёным",
+      "allow": [
+        "visual-style",
+        "geometry"
+      ]
+    },
+    {
+      "id": "20",
+      "screen": "form",
+      "title": "Допустимая замена аватара",
+      "control": true,
+      "change": {
+        "avatar": true
+      },
+      "expected": "Нет ошибок; содержимое фотографий разрешено менять"
+    }
+  ],
+  "engine": {
+    "lib/crawler.mjs": "ae244705b82faa37f9741421e903a1c08e00c55cebd00b2c06346024cc807404",
+    "lib/dom-text.mjs": "1b9b3170e4e8735c0ecdb2098432bbbac6c2f98619179f1eac1634b438312ae1",
+    "lib/figma.mjs": "cab8148235197662cbf51ed7341db1db30a95046fd24dce847847dc27be71518",
+    "lib/regions.mjs": "5f3965d9af1866243443d48a0a4a727bdf45771687c151f85e128fbd1b4d28f2",
+    "lib/product-content.mjs": "e036c13b2939ed69d72f1bdd49d79301ade5dd34272be7b036b6752185ae83f8",
+    "lib/compare.mjs": "a98b7599fa687e38a960bb14b5865e78751d4900dd363ca968207f27fbacc1a7",
+    "lib/image-policy.mjs": "8ba8f7bed3c7f7a6a9432aba6fe5e68e94e2d126e9d437a798ca24216451a8bd",
+    "lib/geometry.mjs": "521297792414132ade6c96c319cdcffb85baa8c54a5feb9c7befc688b8496dd3",
+    "lib/text-review.mjs": "4aab05399f055692317d5519666dcb12ae6cc62a7564f266cdaa903aadc04b8a",
+    "lib/text-settings.mjs": "c6548db8279d486173b5f395d9514a8e49feed4e31e671f2dccef3efa45e8f52",
+    "public/report-view.js": "128fc665b50345195cc20ad27d5a80d484873b712202a5e3dc29f50764effa8d"
+  },
+  "fixtureHash": "c9d14a22031ccc4b50b9cf83632f9032e0703d612bc289826ba278fd5b397287",
+  "graderHash": "e2e99e852edad5398f7791eb49bea755e3a165b653e77e703e6e32452f25877f",
+  "runnerHash": "34ecba87951a30bd16b3aaa2447d81986cd2fc56d93b8d56f04e1c3cf1a10789"
+}

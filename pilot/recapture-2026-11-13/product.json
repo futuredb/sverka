@@ -1,0 +1,334 @@
+{
+  "height": 760,
+  "images": [
+    {
+      "height": 308,
+      "width": 377,
+      "x": 8,
+      "y": 108
+    }
+  ],
+  "textBlocks": [
+    {
+      "height": 20,
+      "id": "dom-0",
+      "style": {
+        "color": "#ffffff",
+        "fontFamily": "sbsans",
+        "fontSize": 12,
+        "fontWeight": 500
+      },
+      "text": "new",
+      "width": 23.8515625,
+      "x": 32,
+      "y": 126
+    },
+    {
+      "height": 20,
+      "id": "dom-1",
+      "style": {
+        "color": "#ffffff",
+        "fontFamily": "sbsans",
+        "fontSize": 12,
+        "fontWeight": 500
+      },
+      "text": "-5%",
+      "width": 23.390625,
+      "x": 32,
+      "y": 154
+    },
+    {
+      "height": 28,
+      "id": "dom-2",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsansdisplay",
+        "fontSize": 24,
+        "fontWeight": 600
+      },
+      "text": "Латте Крем-Брюле с Бананом",
+      "width": 361,
+      "x": 16,
+      "y": 440
+    },
+    {
+      "height": 60,
+      "id": "dom-3",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 15,
+        "fontWeight": 500
+      },
+      "text": "Готовим из свежих продуктов сразу после заказа. Состав и способ приготовления уточняйте у сотрудника торговой точки.",
+      "width": 361,
+      "x": 16,
+      "y": 476
+    },
+    {
+      "height": 36,
+      "id": "dom-4",
+      "style": {
+        "color": "#ffffff",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "На 100 грамм",
+      "width": 111.1015625,
+      "x": 32,
+      "y": 584
+    },
+    {
+      "height": 36,
+      "id": "dom-5",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "На всю порцию",
+      "width": 124.078125,
+      "x": 151.1015625,
+      "y": 584
+    },
+    {
+      "height": 20,
+      "id": "dom-6",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 15,
+        "fontWeight": 500
+      },
+      "text": "ккал",
+      "width": 77.25,
+      "x": 36,
+      "y": 636
+    },
+    {
+      "height": 24,
+      "id": "dom-7",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsansdisplay",
+        "fontSize": 20,
+        "fontWeight": 600
+      },
+      "text": "95.0",
+      "width": 77.25,
+      "x": 36,
+      "y": 660
+    },
+    {
+      "height": 20,
+      "id": "dom-8",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 15,
+        "fontWeight": 500
+      },
+      "text": "белки",
+      "width": 77.25,
+      "x": 117.25,
+      "y": 636
+    },
+    {
+      "height": 24,
+      "id": "dom-9",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsansdisplay",
+        "fontSize": 20,
+        "fontWeight": 600
+      },
+      "text": "3.0",
+      "width": 77.25,
+      "x": 117.25,
+      "y": 660
+    },
+    {
+      "height": 20,
+      "id": "dom-10",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 15,
+        "fontWeight": 500
+      },
+      "text": "жиры",
+      "width": 77.25,
+      "x": 198.5,
+      "y": 636
+    },
+    {
+      "height": 24,
+      "id": "dom-11",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsansdisplay",
+        "fontSize": 20,
+        "fontWeight": 600
+      },
+      "text": "3.5",
+      "width": 77.25,
+      "x": 198.5,
+      "y": 660
+    },
+    {
+      "height": 20,
+      "id": "dom-12",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 15,
+        "fontWeight": 500
+      },
+      "text": "углеводы",
+      "width": 77.25,
+      "x": 279.75,
+      "y": 636
+    },
+    {
+      "height": 24,
+      "id": "dom-13",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsansdisplay",
+        "fontSize": 20,
+        "fontWeight": 600
+      },
+      "text": "12.0",
+      "width": 77.25,
+      "x": 279.75,
+      "y": 660
+    },
+    {
+      "height": 28,
+      "id": "dom-14",
+      "style": {
+        "color": "#1eba3c",
+        "fontFamily": "sbsansdisplay",
+        "fontSize": 24,
+        "fontWeight": 600
+      },
+      "text": "465 ₽",
+      "width": 64.3203125,
+      "x": 24,
+      "y": 712
+    },
+    {
+      "height": 20,
+      "id": "dom-15",
+      "style": {
+        "color": "#ffffff",
+        "fontFamily": "sbsansdisplay",
+        "fontSize": 17,
+        "fontWeight": 600
+      },
+      "text": "1",
+      "width": 7.3671875,
+      "x": 306.8203125,
+      "y": 716
+    }
+  ],
+  "textCaptureLimited": true,
+  "texts": [
+    {
+      "height": 20,
+      "width": 23.8515625,
+      "x": 32,
+      "y": 126
+    },
+    {
+      "height": 20,
+      "width": 23.390625,
+      "x": 32,
+      "y": 154
+    },
+    {
+      "height": 28,
+      "width": 361,
+      "x": 16,
+      "y": 440
+    },
+    {
+      "height": 60,
+      "width": 361,
+      "x": 16,
+      "y": 476
+    },
+    {
+      "height": 36,
+      "width": 111.1015625,
+      "x": 32,
+      "y": 584
+    },
+    {
+      "height": 36,
+      "width": 124.078125,
+      "x": 151.1015625,
+      "y": 584
+    },
+    {
+      "height": 20,
+      "width": 77.25,
+      "x": 36,
+      "y": 636
+    },
+    {
+      "height": 24,
+      "width": 77.25,
+      "x": 36,
+      "y": 660
+    },
+    {
+      "height": 20,
+      "width": 77.25,
+      "x": 117.25,
+      "y": 636
+    },
+    {
+      "height": 24,
+      "width": 77.25,
+      "x": 117.25,
+      "y": 660
+    },
+    {
+      "height": 20,
+      "width": 77.25,
+      "x": 198.5,
+      "y": 636
+    },
+    {
+      "height": 24,
+      "width": 77.25,
+      "x": 198.5,
+      "y": 660
+    },
+    {
+      "height": 20,
+      "width": 77.25,
+      "x": 279.75,
+      "y": 636
+    },
+    {
+      "height": 24,
+      "width": 77.25,
+      "x": 279.75,
+      "y": 660
+    },
+    {
+      "height": 28,
+      "width": 64.3203125,
+      "x": 24,
+      "y": 712
+    },
+    {
+      "height": 20,
+      "width": 7.3671875,
+      "x": 306.8203125,
+      "y": 716
+    }
+  ],
+  "title": "Crossover",
+  "width": 393
+}

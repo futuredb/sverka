@@ -1,0 +1,191 @@
+{
+  "runId": "2026-11-13T16-52-52-587Z",
+  "createdAt": "2026-11-13T16:52:52.692Z",
+  "cases": [
+    {
+      "id": "01",
+      "screen": "home",
+      "title": "Главная без изменений",
+      "control": true,
+      "change": {},
+      "expected": "Ошибок нет"
+    },
+    {
+      "id": "02",
+      "screen": "search",
+      "title": "Другие изображения и имя того же шрифта",
+      "control": true,
+      "change": {
+        "art": "b",
+        "fontAlias": true
+      },
+      "expected": "Допустимая замена содержимого изображений и SB Sans Text → sbsans; ошибок нет"
+    },
+    {
+      "id": "03",
+      "screen": "home",
+      "title": "Баннер выше на 40 px",
+      "change": {
+        "css": ".hero{height:300px}"
+      },
+      "target": "hero",
+      "expected": "Высота баннера 260 → 300 px; следующие блоки сдвигаются вниз",
+      "diagnostic": "geometry",
+      "property": "Высота",
+      "allow": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "04",
+      "screen": "home",
+      "title": "Увеличен промежуток категорий",
+      "change": {
+        "css": ".tabs{gap:20px}"
+      },
+      "target": "tabs",
+      "expected": "Промежуток кнопок 8 → 20 px; следующие категории сдвигаются вправо",
+      "diagnostic": "geometry",
+      "property": "Горизонтальный",
+      "allow": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "05",
+      "screen": "search",
+      "title": "Заголовок опущен на 12 px",
+      "change": {
+        "css": ".recommendation{transform:translateY(12px)}"
+      },
+      "target": "recommendation",
+      "expected": "Заголовок «Подобрали для вас» ниже на 12 px",
+      "diagnostic": "geometry",
+      "property": "Положение Y",
+      "allow": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "06",
+      "screen": "product",
+      "title": "Кнопка покупки уже на 36 px",
+      "change": {
+        "css": ".buy{width:120px}"
+      },
+      "target": "buy",
+      "expected": "Ширина кнопки «В корзину» 156 → 120 px, правый край сохранён",
+      "diagnostic": "geometry",
+      "property": "Ширина",
+      "allow": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "07",
+      "screen": "product",
+      "title": "Неверный цвет кнопки",
+      "change": {
+        "css": ".buy{background:#7350ca}"
+      },
+      "target": "buy",
+      "expected": "Зелёный фон кнопки #1db83a заменён фиолетовым #7350ca",
+      "diagnostic": "pixels",
+      "allow": []
+    },
+    {
+      "id": "08",
+      "screen": "product",
+      "title": "Убрано скругление изображения",
+      "change": {
+        "css": ".product-image{border-radius:0}"
+      },
+      "target": "product-image",
+      "expected": "Скругление изображения 24 → 0 px",
+      "diagnostic": "geometry",
+      "allow": [
+        "geometry"
+      ],
+      "property": "Скругление"
+    },
+    {
+      "id": "09",
+      "screen": "search",
+      "title": "Заголовок крупнее на 4 px",
+      "change": {
+        "css": ".recommendation{font-size:24px}"
+      },
+      "target": "recommendation",
+      "expected": "Размер заголовка 20 → 24 px",
+      "diagnostic": "visual-style",
+      "property": "Размер шрифта",
+      "allow": [
+        "visual-style",
+        "geometry"
+      ]
+    },
+    {
+      "id": "10",
+      "screen": "search",
+      "title": "Неверная насыщенность «Отмена»",
+      "change": {
+        "css": ".cancel{font-weight:700}"
+      },
+      "target": "cancel",
+      "expected": "Насыщенность «Отмена» 500 → 700",
+      "diagnostic": "visual-style",
+      "property": "Насыщенность",
+      "allow": [
+        "visual-style",
+        "geometry"
+      ]
+    },
+    {
+      "id": "11",
+      "screen": "home",
+      "title": "Опечатка в «Мои заказы»",
+      "change": {
+        "orders": "Мои закказы"
+      },
+      "target": "orders",
+      "expected": "«заказы» заменено на «закказы»",
+      "diagnostic": "spelling",
+      "property": "закказы",
+      "allow": [
+        "spelling",
+        "difference",
+        "geometry"
+      ]
+    },
+    {
+      "id": "12",
+      "screen": "product",
+      "title": "Висячий предлог",
+      "change": {
+        "hanging": true
+      },
+      "target": "description",
+      "expected": "Неразрывный пробел в «с молоком» заменён обычным; «с» остаётся в конце первой строки",
+      "diagnostic": "hanging",
+      "property": "Предлог «с»",
+      "allow": [
+        "hanging"
+      ]
+    }
+  ],
+  "manifestHash": "0d4df1f7f696270579e0d1f21664578a643822af9e8d052f478fd28ed35ea96f",
+  "engine": {
+    "lib/crawler.mjs": "f5e1166a161d53f5a41ebfdd9839086ae42677ed9c45b0a9fe455bf7adb585b0",
+    "lib/compare.mjs": "02622fb12b5996f0fb17cfe36f653736bfc9e4ee66f51a0a074f54000098f2e9",
+    "lib/geometry.mjs": "8f9645c07bb7a5153da9be667cd9365fb67752609976696f27e303624decde44",
+    "lib/regions.mjs": "5f3965d9af1866243443d48a0a4a727bdf45771687c151f85e128fbd1b4d28f2",
+    "lib/product-content.mjs": "97e0fa9b96fc72061ddc62bbd8703cb9fde8bc95491c6f2c69f4243ee423934f",
+    "lib/dom-text.mjs": "8067d162a102fde1a7379cd59bb04fff708fc8c9475397621a362e5aca5c8877",
+    "lib/text-review.mjs": "78575d5365aaad504a1ed2e38aba281dd01c499cbbf501ac3af607d842293ac6",
+    "lib/text-settings.mjs": "c6548db8279d486173b5f395d9514a8e49feed4e31e671f2dccef3efa45e8f52",
+    "lib/figma.mjs": "5495de9e222331599ffda947e6bcfa0e05e1f67a2a0d8c3219ff3c5aa76ad11d",
+    "public/report-view.js": "c6b6aba02f24622154746c41dd55c44bb7529d18ad1c81a9abb755ed5e0b9582"
+  },
+  "fixtureHash": "d5dfa90adebb78a09827467969b1ba17f91fccd3947170d88c15400d472028eb",
+  "graderHash": "e2e99e852edad5398f7791eb49bea755e3a165b653e77e703e6e32452f25877f"
+}

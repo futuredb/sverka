@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {grade} from '../benchmark/grade.mjs';
+const rect={x:10,y:20,width:80,height:30},oracle={target:rect},variant={target:'target',diagnostic:'geometry',property:'Ширина',allow:['geometry']};
+test('benchmark: unrelated finding does not count as discovering seeded defect',()=>{const result=grade(variant,{regions:[{x:250,y:500,width:40,height:40}]},oracle,oracle);assert.equal(result.status,'missed');assert.equal(result.extraCount,1);});
+test('benchmark: pixel localization does not prove the cause',()=>{const result=grade(variant,{regions:[rect]},oracle,oracle);assert.equal(result.status,'localized');assert.equal(result.explained,false);});
+test('benchmark: any finding on a correct control is a false positive',()=>{const result=grade({...variant,control:true},{geometryReview:{issues:[{id:'one',kind:'geometry',rect,message:'Ширина: 80 → 60 px'}]}},oracle,oracle);assert.equal(result.status,'false-positive');assert.equal(result.found,false);assert.equal(result.extraCount,1);});

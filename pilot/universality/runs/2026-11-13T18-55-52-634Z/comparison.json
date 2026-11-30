@@ -1,0 +1,182 @@
+{
+  "beforeId": "2026-11-13T17-08-22-342Z",
+  "afterId": "2026-11-13T18-55-52-634Z",
+  "before": {
+    "off": {
+      "seeded": 14,
+      "localized": 12,
+      "explained": 8,
+      "controls": 6,
+      "cleanControls": 3,
+      "extraNotes": 6,
+      "unresolvedNotes": 4
+    },
+    "on": {
+      "seeded": 14,
+      "localized": 11,
+      "explained": 6,
+      "controls": 6,
+      "cleanControls": 3,
+      "extraNotes": 6,
+      "unresolvedNotes": 4
+    }
+  },
+  "after": {
+    "off": {
+      "seeded": 14,
+      "localized": 14,
+      "explained": 12,
+      "controls": 6,
+      "cleanControls": 6,
+      "extraNotes": 3,
+      "unresolvedNotes": 0
+    },
+    "on": {
+      "seeded": 14,
+      "localized": 14,
+      "explained": 12,
+      "controls": 6,
+      "cleanControls": 6,
+      "extraNotes": 3,
+      "unresolvedNotes": 0
+    }
+  },
+  "captureFailuresBefore": 4,
+  "captureFailuresAfter": 0,
+  "screenshotChecks": [
+    {
+      "kind": "reference",
+      "screen": "login",
+      "same": true
+    },
+    {
+      "kind": "reference",
+      "screen": "settings",
+      "same": true
+    },
+    {
+      "kind": "reference",
+      "screen": "table",
+      "same": true
+    },
+    {
+      "kind": "reference",
+      "screen": "dashboard",
+      "same": true
+    },
+    {
+      "kind": "reference",
+      "screen": "form",
+      "same": true
+    },
+    {
+      "kind": "capture",
+      "id": "01",
+      "same": false,
+      "differentPixels": 42,
+      "maxChannelDelta": 1
+    },
+    {
+      "kind": "capture",
+      "id": "02",
+      "same": false,
+      "differentPixels": 42,
+      "maxChannelDelta": 1
+    },
+    {
+      "kind": "capture",
+      "id": "03",
+      "same": false,
+      "differentPixels": 42,
+      "maxChannelDelta": 1
+    },
+    {
+      "kind": "capture",
+      "id": "04",
+      "same": false,
+      "differentPixels": 42,
+      "maxChannelDelta": 1
+    },
+    {
+      "kind": "capture",
+      "id": "05",
+      "same": true
+    },
+    {
+      "kind": "capture",
+      "id": "06",
+      "same": true
+    },
+    {
+      "kind": "capture",
+      "id": "07",
+      "same": true
+    },
+    {
+      "kind": "capture",
+      "id": "08",
+      "same": true
+    },
+    {
+      "kind": "capture",
+      "id": "09",
+      "same": true
+    },
+    {
+      "kind": "capture",
+      "id": "10",
+      "same": true
+    },
+    {
+      "kind": "capture",
+      "id": "11",
+      "same": true
+    },
+    {
+      "kind": "capture",
+      "id": "12",
+      "same": true
+    },
+    {
+      "kind": "capture",
+      "id": "13",
+      "same": true
+    },
+    {
+      "kind": "capture",
+      "id": "14",
+      "same": true
+    },
+    {
+      "kind": "capture",
+      "id": "15",
+      "same": true
+    },
+    {
+      "kind": "capture",
+      "id": "16",
+      "same": true
+    },
+    {
+      "kind": "capture",
+      "id": "17",
+      "same": true
+    },
+    {
+      "kind": "capture",
+      "id": "18",
+      "same": true
+    },
+    {
+      "kind": "capture",
+      "id": "19",
+      "same": true
+    },
+    {
+      "kind": "capture",
+      "id": "20",
+      "same": true
+    }
+  ],
+  "note": "Те же 20 вариантов, ожидания, настройки и автоматический оценщик. Побайтово совпали 21 из 25 изображений; ещё 4 имеют только записанный в comparison.json растровый шум (≤1 уровень канала, ≤0,1% пикселей). В новом импорте добавлены рамки контейнеров; в DOM — поля ввода и малые изображения. Изменён анализатор и доступные метаданные, сами HTML-экраны и ошибки не менялись."
+}

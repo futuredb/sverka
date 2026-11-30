@@ -1,0 +1,20 @@
+[
+  {
+    "key": "search",
+    "id": "5232c109-8a7a-4dbb-be56-18e9c0617425",
+    "status": "fixes",
+    "score": 97.3,
+    "fixes": 9,
+    "gaps": 4,
+    "notes": 3
+  },
+  {
+    "key": "product",
+    "id": "86d0e4ff-af36-45eb-9dba-e31122190dd0",
+    "status": "fixes",
+    "score": 56.4,
+    "fixes": 1,
+    "gaps": 4,
+    "notes": 2
+  }
+]

@@ -1,0 +1,4802 @@
+[
+  {
+    "key": "home",
+    "document": {
+      "type": "FRAME",
+      "id": "1:7932",
+      "name": "Главная",
+      "absoluteBoundingBox": {
+        "x": 8071,
+        "y": -2281,
+        "width": 393,
+        "height": 812
+      },
+      "children": [
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8207,
+            "y": -1549,
+            "width": 121,
+            "height": 60
+          },
+          "children": [
+            {
+              "id": "1:7938",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8257,
+                "y": -1529,
+                "width": 47,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Поиск",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Display",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8071,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:7947",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8151,
+                "y": -2144,
+                "width": 79,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Мои заказы",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8071,
+            "y": -2059,
+            "width": 393,
+            "height": 370
+          },
+          "children": [
+            {
+              "id": "1:7956",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 8049,
+                "y": -2127,
+                "width": 438,
+                "height": 585
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8071,
+            "y": -2059,
+            "width": 393,
+            "height": 370
+          },
+          "children": [
+            {
+              "id": "1:7961",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8059,
+                "y": -2069,
+                "width": 417.32879638671875,
+                "height": 90
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0.13333334028720856,
+                    "g": 0.13333334028720856,
+                    "b": 0.13333334028720856
+                  }
+                }
+              ],
+              "characters": "ягодное настроение",
+              "style": {
+                "fontSize": 56,
+                "fontFamily": "SB Sans Display",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8071,
+            "y": -2059,
+            "width": 393,
+            "height": 370
+          },
+          "children": [
+            {
+              "id": "1:7970",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 8049,
+                "y": -2127,
+                "width": 438,
+                "height": 585
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8071,
+            "y": -2059,
+            "width": 393,
+            "height": 370
+          },
+          "children": [
+            {
+              "id": "1:7977",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 8049,
+                "y": -2127,
+                "width": 438,
+                "height": 585
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8071,
+            "y": -2089,
+            "width": 393,
+            "height": 620
+          },
+          "children": [
+            {
+              "id": "1:7981",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8099,
+                "y": -1657,
+                "width": 50,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 1,
+                    "g": 1,
+                    "b": 1
+                  }
+                }
+              ],
+              "characters": "Для вас",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8071,
+            "y": -2089,
+            "width": 393,
+            "height": 620
+          },
+          "children": [
+            {
+              "id": "1:7983",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8181,
+                "y": -1657,
+                "width": 68,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Авторское",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8071,
+            "y": -2089,
+            "width": 393,
+            "height": 620
+          },
+          "children": [
+            {
+              "id": "1:7985",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8281,
+                "y": -1657,
+                "width": 35,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Кофе",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8071,
+            "y": -2089,
+            "width": 393,
+            "height": 620
+          },
+          "children": [
+            {
+              "id": "1:7987",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8348,
+                "y": -1657,
+                "width": 25,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Чай",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8071,
+            "y": -2089,
+            "width": 393,
+            "height": 620
+          },
+          "children": [
+            {
+              "id": "1:7989",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8405,
+                "y": -1657,
+                "width": 56,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Выпечка",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8087,
+            "y": -1605,
+            "width": 176,
+            "height": 136
+          },
+          "children": [
+            {
+              "id": "1:7996",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 8087,
+                "y": -1605,
+                "width": 176,
+                "height": 176
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8271,
+            "y": -1605,
+            "width": 176,
+            "height": 136
+          },
+          "children": [
+            {
+              "id": "1:8008",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 8271,
+                "y": -1605,
+                "width": 176,
+                "height": 176
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8207,
+            "y": -1549,
+            "width": 121,
+            "height": 60
+          },
+          "children": [
+            {
+              "id": "1:8362",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8257,
+                "y": -1529,
+                "width": 47,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Поиск",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Display",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8071,
+            "y": -2281,
+            "width": 393,
+            "height": 52
+          },
+          "children": [
+            {
+              "id": "1:8365",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8119,
+                "y": -2257,
+                "width": 54,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "18:41",
+              "style": {
+                "fontSize": 17,
+                "fontFamily": "SF Pro Text",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8071,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:8384",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8127,
+                "y": -2225,
+                "width": 281,
+                "height": 22
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Stars",
+              "style": {
+                "fontSize": 17,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8071,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:8385",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8127,
+                "y": -2203,
+                "width": 281,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "пр. Кутузовский, д.32, к.1",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8071,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:8386",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 8408,
+                "y": -2225,
+                "width": 40,
+                "height": 40
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "key": "search",
+    "document": {
+      "type": "FRAME",
+      "id": "1:14949",
+      "name": "Экран поиска",
+      "absoluteBoundingBox": {
+        "x": 7925,
+        "y": 5479,
+        "width": 393,
+        "height": 806
+      },
+      "children": [
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 52
+          },
+          "children": [
+            {
+              "id": "1:14953",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 7973,
+                "y": 5503,
+                "width": 54,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "18:41",
+              "style": {
+                "fontSize": 17,
+                "fontFamily": "SF Pro Text",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7973,
+            "y": 5549,
+            "width": 249,
+            "height": 20
+          },
+          "children": [
+            {
+              "id": "1:14972",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 7977,
+                "y": 5549,
+                "width": 101,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Поиск в Stars",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:14974",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8242,
+                "y": 5549,
+                "width": 60,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0.11764705926179886,
+                    "g": 0.729411780834198,
+                    "b": 0.23529411852359772
+                  }
+                }
+              ],
+              "characters": "Отмена",
+              "style": {
+                "fontSize": 16,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:14976",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 7941,
+                "y": 5607,
+                "width": 361,
+                "height": 24
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Подобрали для вас",
+              "style": {
+                "fontSize": 20,
+                "fontFamily": "SB Sans Display",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7941,
+            "y": 5651,
+            "width": 115,
+            "height": 115
+          },
+          "children": [
+            {
+              "id": "1:14981",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 7941,
+                "y": 5651,
+                "width": 115,
+                "height": 115.00000762939453
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:14987",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 7945,
+                "y": 5774,
+                "width": 40,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "255 ₽",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:14988",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 7945,
+                "y": 5796,
+                "width": 111,
+                "height": 32
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Круассан Классический",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:14989",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 7945,
+                "y": 5830,
+                "width": 111,
+                "height": 16
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "60 г",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8064,
+            "y": 5651,
+            "width": 115,
+            "height": 115
+          },
+          "children": [
+            {
+              "id": "1:14992",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 8064,
+                "y": 5651,
+                "width": 115,
+                "height": 115.00000762939453
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:14998",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8068,
+                "y": 5774,
+                "width": 40,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "515 ₽",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:14999",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8068,
+                "y": 5796,
+                "width": 111,
+                "height": 48
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Фокачча с курицей и печеным перцем",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15000",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8068,
+                "y": 5830,
+                "width": 111,
+                "height": 16
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "200 г",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8187,
+            "y": 5651,
+            "width": 115,
+            "height": 115
+          },
+          "children": [
+            {
+              "id": "1:15003",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 8187,
+                "y": 5651,
+                "width": 115,
+                "height": 115.00000762939453
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15009",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8191,
+                "y": 5774,
+                "width": 40,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "295 ₽",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15010",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8191,
+                "y": 5796,
+                "width": 111,
+                "height": 64
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Трубочка вафельная с вареной сгущенкой",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15011",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8191,
+                "y": 5830,
+                "width": 111,
+                "height": 16
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "85 г",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7941,
+            "y": 5862,
+            "width": 115,
+            "height": 115
+          },
+          "children": [
+            {
+              "id": "1:15015",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 7941,
+                "y": 5862,
+                "width": 115,
+                "height": 115.00000762939453
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15021",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 7945,
+                "y": 5985,
+                "width": 40,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "350 ₽",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15022",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 7945,
+                "y": 6007,
+                "width": 111,
+                "height": 48
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Охлажденный Мятный Чай Малина Маракуйя",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15023",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 7945,
+                "y": 6041,
+                "width": 111,
+                "height": 16
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "350 мл",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8064,
+            "y": 5862,
+            "width": 115,
+            "height": 115
+          },
+          "children": [
+            {
+              "id": "1:15026",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 8064,
+                "y": 5862,
+                "width": 115,
+                "height": 115.00000762939453
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15032",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8068,
+                "y": 5985,
+                "width": 40,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "450 ₽",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15033",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8068,
+                "y": 6007,
+                "width": 111,
+                "height": 32
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Тарталетка с голубикой",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15034",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8068,
+                "y": 6041,
+                "width": 111,
+                "height": 16
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "110 г",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8187,
+            "y": 5862,
+            "width": 115,
+            "height": 115
+          },
+          "children": [
+            {
+              "id": "1:15037",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 8187,
+                "y": 5862,
+                "width": 115,
+                "height": 115.00000762939453
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15043",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8191,
+                "y": 5985,
+                "width": 40,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "435 ₽",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15044",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8191,
+                "y": 6007,
+                "width": 111,
+                "height": 32
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Фраппе сочная малина",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15045",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8191,
+                "y": 6041,
+                "width": 111,
+                "height": 16
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "350 мл",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7941,
+            "y": 6073,
+            "width": 115,
+            "height": 115
+          },
+          "children": [
+            {
+              "id": "1:15049",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 7941,
+                "y": 6073,
+                "width": 115,
+                "height": 115.00000762939453
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15055",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 7945,
+                "y": 6196,
+                "width": 40,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "110 ₽",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15056",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 7945,
+                "y": 6218,
+                "width": 111,
+                "height": 48
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Ириска Розмарин-грецкий орех",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15057",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 7945,
+                "y": 6252,
+                "width": 111,
+                "height": 16
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "27 г",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8064,
+            "y": 6073,
+            "width": 115,
+            "height": 115
+          },
+          "children": [
+            {
+              "id": "1:15060",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 8064,
+                "y": 6073,
+                "width": 115,
+                "height": 115.00000762939453
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15066",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8068,
+                "y": 6196,
+                "width": 40,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "690 ₽",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15067",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8068,
+                "y": 6218,
+                "width": 111,
+                "height": 32
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Дрип-кофе Колумбия",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15068",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8068,
+                "y": 6252,
+                "width": 111,
+                "height": 16
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "72 г",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8187,
+            "y": 6073,
+            "width": 115,
+            "height": 115
+          },
+          "children": [
+            {
+              "id": "1:15071",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 8187,
+                "y": 6073,
+                "width": 115,
+                "height": 115.00000762939453
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15077",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8191,
+                "y": 6196,
+                "width": 40,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "155 ₽",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15078",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8191,
+                "y": 6218,
+                "width": 111,
+                "height": 48
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Вода Аква Минерале Негазированная",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 7925,
+            "y": 5479,
+            "width": 393,
+            "height": 806
+          },
+          "children": [
+            {
+              "id": "1:15079",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8191,
+                "y": 6252,
+                "width": 111,
+                "height": 16
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "500 мл",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "key": "product",
+    "document": {
+      "type": "FRAME",
+      "id": "1:19095",
+      "name": "Карточка товара",
+      "absoluteBoundingBox": {
+        "x": 8499,
+        "y": 8967,
+        "width": 393,
+        "height": 812
+      },
+      "children": [
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 52
+          },
+          "children": [
+            {
+              "id": "1:19098",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8547,
+                "y": 8991,
+                "width": 54,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "18:41",
+              "style": {
+                "fontSize": 17,
+                "fontFamily": "SF Pro Text",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19117",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8555,
+                "y": 9023,
+                "width": 281,
+                "height": 22
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Stars",
+              "style": {
+                "fontSize": 17,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19118",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8555,
+                "y": 9045,
+                "width": 281,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "пр. Кутузовский, д.32, к.1",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19119",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 8836,
+                "y": 9023,
+                "width": 40,
+                "height": 40
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8507,
+            "y": 9088,
+            "width": 377,
+            "height": 308
+          },
+          "children": [
+            {
+              "id": "1:19123",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 8529,
+                "y": 9073,
+                "width": 333,
+                "height": 337
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19133",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8515,
+                "y": 9416,
+                "width": 247,
+                "height": 28
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Фраппе шоколадный",
+              "style": {
+                "fontSize": 24,
+                "fontFamily": "SB Sans Display",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19134",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8770,
+                "y": 9416,
+                "width": 80,
+                "height": 28
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.3199999928474426,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "350 мл",
+              "style": {
+                "fontSize": 24,
+                "fontFamily": "SB Sans Display",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19135",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8515,
+                "y": 9452,
+                "width": 361,
+                "height": 60
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Фирменный напиток представляет собой прекрасное сочетание нежного молока, шоколада и прохладного измельчеРазвернуть",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19137",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8515,
+                "y": 9524,
+                "width": 361,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Состав",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19138",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8515,
+                "y": 9548,
+                "width": 361,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "молоко, темный шоколад, лёд, взбитые сливки",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19142",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8543,
+                "y": 9624,
+                "width": 88,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 1,
+                    "g": 1,
+                    "b": 1
+                  }
+                }
+              ],
+              "characters": "На 100 грамм",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19144",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8663,
+                "y": 9624,
+                "width": 101,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "На всю порцию",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19147",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8535,
+                "y": 9668,
+                "width": 77.25,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "ккал",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19148",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8535,
+                "y": 9692,
+                "width": 77.25,
+                "height": 24
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "53.0",
+              "style": {
+                "fontSize": 20,
+                "fontFamily": "SB Sans Display",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19150",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8616.25,
+                "y": 9668,
+                "width": 77.25,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "белки",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19151",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8616.25,
+                "y": 9692,
+                "width": 77.25,
+                "height": 24
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "2.6",
+              "style": {
+                "fontSize": 20,
+                "fontFamily": "SB Sans Display",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19153",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8697.5,
+                "y": 9668,
+                "width": 77.25,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "жиры",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19154",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8697.5,
+                "y": 9692,
+                "width": 77.25,
+                "height": 24
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "3.0",
+              "style": {
+                "fontSize": 20,
+                "fontFamily": "SB Sans Display",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19156",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8778.75,
+                "y": 9668,
+                "width": 77.25,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "углеводы",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19157",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8778.75,
+                "y": 9692,
+                "width": 77.25,
+                "height": 24
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "4.0",
+              "style": {
+                "fontSize": 20,
+                "fontFamily": "SB Sans Display",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19159",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8515,
+                "y": 9768,
+                "width": 361,
+                "height": 24
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Всегда кстати",
+              "style": {
+                "fontSize": 20,
+                "fontFamily": "SB Sans Display",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19203",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8523,
+                "y": 9699,
+                "width": 204,
+                "height": 28
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "410 ₽ ",
+              "style": {
+                "fontSize": 24,
+                "fontFamily": "SB Sans Display",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 8499,
+            "y": 8967,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:19208",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 8805.5,
+                "y": 9703,
+                "width": 8,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 1,
+                    "g": 1,
+                    "b": 1
+                  }
+                }
+              ],
+              "characters": "1",
+              "style": {
+                "fontSize": 17,
+                "fontFamily": "SB Sans Display",
+                "fontWeight": 600
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "key": "cart",
+    "document": {
+      "type": "FRAME",
+      "id": "1:1232",
+      "name": "Корзина",
+      "absoluteBoundingBox": {
+        "x": 10538,
+        "y": -2281,
+        "width": 393,
+        "height": 812
+      },
+      "children": [
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1235",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10562,
+                "y": -2145,
+                "width": 345,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Забрать на месте через 3 минуты",
+              "style": {
+                "fontSize": 17,
+                "fontFamily": "SB Sans Display",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10562,
+            "y": -2101,
+            "width": 80,
+            "height": 80
+          },
+          "children": [
+            {
+              "id": "1:1239",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 10562,
+                "y": -2101,
+                "width": 80,
+                "height": 80
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1242",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10658,
+                "y": -2101,
+                "width": 249,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Сэндвич Три мяса",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1243",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10658,
+                "y": -2081,
+                "width": 31,
+                "height": 16
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "226 г",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1246",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10658,
+                "y": -2047,
+                "width": 39,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0.11764705926179886,
+                    "g": 0.729411780834198,
+                    "b": 0.23529411852359772
+                  }
+                }
+              ],
+              "characters": "427 ₽",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1247",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10701,
+                "y": -2046,
+                "width": 34,
+                "height": 19
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "475 ₽",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10818,
+            "y": -2053,
+            "width": 89,
+            "height": 32
+          },
+          "children": [
+            {
+              "id": "1:1255",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10858,
+                "y": -2046,
+                "width": 9,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "1",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1265",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10570,
+                "y": -2073,
+                "width": 22,
+                "height": 10
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 1,
+                    "g": 1,
+                    "b": 1
+                  }
+                }
+              ],
+              "characters": "-10%",
+              "style": {
+                "fontSize": 9,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1277",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10570,
+                "y": -2093,
+                "width": 36,
+                "height": 10
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 1,
+                    "g": 1,
+                    "b": 1
+                  }
+                }
+              ],
+              "characters": "новинка",
+              "style": {
+                "fontSize": 9,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10562,
+            "y": -1997,
+            "width": 80,
+            "height": 80
+          },
+          "children": [
+            {
+              "id": "1:1285",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 10562,
+                "y": -1997,
+                "width": 80,
+                "height": 80
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1288",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10658,
+                "y": -1997,
+                "width": 249,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Фраппе Шоколадный",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1289",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10658,
+                "y": -1977,
+                "width": 41,
+                "height": 16
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "350 мл",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1291",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10658,
+                "y": -1943,
+                "width": 39,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "410 ₽",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10818,
+            "y": -1949,
+            "width": 89,
+            "height": 32
+          },
+          "children": [
+            {
+              "id": "1:1296",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10858,
+                "y": -1942,
+                "width": 9,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "1",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1302",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10578,
+                "y": -1879,
+                "width": 313,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Комментарий к заказу",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10574,
+            "y": -1835,
+            "width": 67,
+            "height": 24
+          },
+          "children": [
+            {
+              "id": "1:1316",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10582,
+                "y": -1832,
+                "width": 51,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "С собой",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10665,
+            "y": -1835,
+            "width": 86,
+            "height": 24
+          },
+          "children": [
+            {
+              "id": "1:1329",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10673,
+                "y": -1832,
+                "width": 70,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Погорячее",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10775,
+            "y": -1835,
+            "width": 75,
+            "height": 24
+          },
+          "children": [
+            {
+              "id": "1:1342",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10783,
+                "y": -1832,
+                "width": 59,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "На месте",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10546,
+            "y": -1775,
+            "width": 377,
+            "height": 144
+          },
+          "children": [
+            {
+              "id": "1:1402",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10562,
+                "y": -1759,
+                "width": 345,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Оставить чаевые",
+              "style": {
+                "fontSize": 17,
+                "fontFamily": "SB Sans Display",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10546,
+            "y": -1775,
+            "width": 377,
+            "height": 144
+          },
+          "children": [
+            {
+              "id": "1:1403",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10562,
+                "y": -1735,
+                "width": 345,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0.11764705926179886,
+                    "g": 0.729411780834198,
+                    "b": 0.23529411852359772
+                  }
+                }
+              ],
+              "characters": "Добавили 5% — немного поддержки команде",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10546,
+            "y": -1775,
+            "width": 377,
+            "height": 144
+          },
+          "children": [
+            {
+              "id": "1:1406",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10573.400390625,
+                "y": -1690,
+                "width": 43,
+                "height": 32
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Без\nчаевых",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10546,
+            "y": -1775,
+            "width": 377,
+            "height": 144
+          },
+          "children": [
+            {
+              "id": "1:1408",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10651.2001953125,
+                "y": -1691,
+                "width": 27,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "43 ₽",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10546,
+            "y": -1775,
+            "width": 377,
+            "height": 144
+          },
+          "children": [
+            {
+              "id": "1:1409",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10655.2001953125,
+                "y": -1673,
+                "width": 19,
+                "height": 16
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "5%",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10546,
+            "y": -1775,
+            "width": 377,
+            "height": 144
+          },
+          "children": [
+            {
+              "id": "1:1411",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10721,
+                "y": -1691,
+                "width": 27,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "86 ₽",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10546,
+            "y": -1775,
+            "width": 377,
+            "height": 144
+          },
+          "children": [
+            {
+              "id": "1:1412",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10721.5,
+                "y": -1673,
+                "width": 26,
+                "height": 16
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "10%",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10546,
+            "y": -1775,
+            "width": 377,
+            "height": 144
+          },
+          "children": [
+            {
+              "id": "1:1414",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10787.2998046875,
+                "y": -1691,
+                "width": 34,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "129 ₽",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10546,
+            "y": -1775,
+            "width": 377,
+            "height": 144
+          },
+          "children": [
+            {
+              "id": "1:1415",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10791.2998046875,
+                "y": -1673,
+                "width": 26,
+                "height": 16
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "15%",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10546,
+            "y": -1775,
+            "width": 377,
+            "height": 144
+          },
+          "children": [
+            {
+              "id": "1:1417",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10855.099609375,
+                "y": -1690,
+                "width": 38,
+                "height": 32
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Своя\nсумма",
+              "style": {
+                "fontSize": 12,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1421",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10562,
+                "y": -1606,
+                "width": 164.5,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Товары в корзине",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1422",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10742.5,
+                "y": -1607,
+                "width": 164.5,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "890 ₽",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1424",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10562,
+                "y": -1582,
+                "width": 164.5,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0.11764705926179886,
+                    "g": 0.729411780834198,
+                    "b": 0.23529411852359772
+                  }
+                }
+              ],
+              "characters": "Скидка",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1425",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10742.5,
+                "y": -1583,
+                "width": 164.5,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0.11764705926179886,
+                    "g": 0.729411780834198,
+                    "b": 0.23529411852359772
+                  }
+                }
+              ],
+              "characters": " -48 ₽",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1427",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10562,
+                "y": -1558,
+                "width": 164.5,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Чаевые",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1428",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10742.5,
+                "y": -1559,
+                "width": 164.5,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "43 ₽",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1430",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10562,
+                "y": -1527,
+                "width": 164.5,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Итого",
+              "style": {
+                "fontSize": 17,
+                "fontFamily": "SB Sans Display",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1431",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10742.5,
+                "y": -1527,
+                "width": 164.5,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "885 ₽",
+              "style": {
+                "fontSize": 17,
+                "fontFamily": "SB Sans Display",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 52
+          },
+          "children": [
+            {
+              "id": "1:1505",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10586,
+                "y": -2257,
+                "width": 54,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "18:41",
+              "style": {
+                "fontSize": 17,
+                "fontFamily": "SF Pro Text",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1524",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10594,
+                "y": -2225,
+                "width": 281,
+                "height": 22
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Stars",
+              "style": {
+                "fontSize": 17,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1525",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10594,
+                "y": -2203,
+                "width": 281,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "пр. Кутузовский, д.32, к.1",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10538,
+            "y": -2281,
+            "width": 393,
+            "height": 812
+          },
+          "children": [
+            {
+              "id": "1:1526",
+              "type": "RECTANGLE",
+              "absoluteBoundingBox": {
+                "x": 10875,
+                "y": -2225,
+                "width": 40,
+                "height": 40
+              },
+              "fills": [
+                {
+                  "type": "IMAGE",
+                  "opacity": 1
+                }
+              ],
+              "rectangleCornerRadii": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10602,
+            "y": -1606,
+            "width": 281,
+            "height": 40
+          },
+          "children": [
+            {
+              "id": "1:1546",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10602,
+                "y": -1606,
+                "width": 281,
+                "height": 18
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.550000011920929,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "Способ оплаты",
+              "style": {
+                "fontSize": 13,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10602,
+            "y": -1606,
+            "width": 281,
+            "height": 40
+          },
+          "children": [
+            {
+              "id": "1:1547",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10602,
+                "y": -1586,
+                "width": 281,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 1,
+                  "color": {
+                    "r": 0,
+                    "g": 0,
+                    "b": 0
+                  }
+                }
+              ],
+              "characters": "МИР СберКарта •• 1263",
+              "style": {
+                "fontSize": 15,
+                "fontFamily": "SB Sans Text",
+                "fontWeight": 500
+              }
+            }
+          ]
+        },
+        {
+          "type": "GROUP",
+          "clipsContent": true,
+          "absoluteBoundingBox": {
+            "x": 10554,
+            "y": -1546,
+            "width": 361,
+            "height": 60
+          },
+          "children": [
+            {
+              "id": "1:1556",
+              "type": "TEXT",
+              "absoluteBoundingBox": {
+                "x": 10669.5,
+                "y": -1526,
+                "width": 130,
+                "height": 20
+              },
+              "fills": [
+                {
+                  "type": "SOLID",
+                  "opacity": 0.4699999988079071,
+                  "color": {
+                    "r": 1,
+                    "g": 1,
+                    "b": 1
+                  }
+                }
+              ],
+              "characters": "Оплатить 885 ₽",
+              "style": {
+                "fontSize": 17,
+                "fontFamily": "SB Sans Display",
+                "fontWeight": 600
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,2465 @@
+{
+  "references": [
+    {
+      "name": "Главная",
+      "filename": "d6955a8d-b85c-4044-840f-0cf5fd880f56.png",
+      "nodeId": "1:7932",
+      "width": 393,
+      "height": 812,
+      "texts": [
+        {
+          "x": 186,
+          "y": 752,
+          "width": 47,
+          "height": 20
+        },
+        {
+          "x": 80,
+          "y": 137,
+          "width": 79,
+          "height": 18
+        },
+        {
+          "x": -12,
+          "y": 212,
+          "width": 417.32879638671875,
+          "height": 90
+        },
+        {
+          "x": 28,
+          "y": 624,
+          "width": 50,
+          "height": 18
+        },
+        {
+          "x": 110,
+          "y": 624,
+          "width": 68,
+          "height": 18
+        },
+        {
+          "x": 210,
+          "y": 624,
+          "width": 35,
+          "height": 18
+        },
+        {
+          "x": 277,
+          "y": 624,
+          "width": 25,
+          "height": 18
+        },
+        {
+          "x": 334,
+          "y": 624,
+          "width": 56,
+          "height": 18
+        },
+        {
+          "x": 422,
+          "y": 624,
+          "width": 51,
+          "height": 18
+        },
+        {
+          "x": 24,
+          "y": 864,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 886,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 24,
+          "y": 904,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 208,
+          "y": 864,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 208,
+          "y": 886,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 208,
+          "y": 904,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 24,
+          "y": 1134,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 1156,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 24,
+          "y": 1174,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 218,
+          "y": 988,
+          "width": 30,
+          "height": 16
+        },
+        {
+          "x": 218,
+          "y": 960,
+          "width": 51,
+          "height": 16
+        },
+        {
+          "x": 208,
+          "y": 1134,
+          "width": 44,
+          "height": 20
+        },
+        {
+          "x": 256,
+          "y": 1136,
+          "width": 34,
+          "height": 18
+        },
+        {
+          "x": 208,
+          "y": 1156,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 208,
+          "y": 1174,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 16,
+          "y": 1232,
+          "width": 361,
+          "height": 24
+        },
+        {
+          "x": 24,
+          "y": 1468,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 1490,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 24,
+          "y": 1508,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 208,
+          "y": 1468,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 208,
+          "y": 1490,
+          "width": 168,
+          "height": 32
+        },
+        {
+          "x": 208,
+          "y": 1524,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 24,
+          "y": 1754,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 1776,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 24,
+          "y": 1794,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 208,
+          "y": 1754,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 208,
+          "y": 1776,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 208,
+          "y": 1794,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 16,
+          "y": 1852,
+          "width": 361,
+          "height": 24
+        },
+        {
+          "x": 24,
+          "y": 2088,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 2110,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 24,
+          "y": 2128,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 208,
+          "y": 2088,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 208,
+          "y": 2110,
+          "width": 168,
+          "height": 32
+        },
+        {
+          "x": 208,
+          "y": 2144,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 24,
+          "y": 2374,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 2396,
+          "width": 168,
+          "height": 32
+        },
+        {
+          "x": 24,
+          "y": 2430,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 208,
+          "y": 2374,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 208,
+          "y": 2396,
+          "width": 168,
+          "height": 32
+        },
+        {
+          "x": 208,
+          "y": 2430,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 24,
+          "y": 2660,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 2682,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 24,
+          "y": 2700,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 208,
+          "y": 2660,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 208,
+          "y": 2682,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 208,
+          "y": 2700,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 24,
+          "y": 2930,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 2952,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 24,
+          "y": 2970,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 208,
+          "y": 2930,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 208,
+          "y": 2952,
+          "width": 168,
+          "height": 32
+        },
+        {
+          "x": 208,
+          "y": 2986,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 24,
+          "y": 3216,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 3238,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 24,
+          "y": 3256,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 16,
+          "y": 3314,
+          "width": 361,
+          "height": 48
+        },
+        {
+          "x": 24,
+          "y": 3574,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 3596,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 24,
+          "y": 3614,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 208,
+          "y": 3574,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 208,
+          "y": 3596,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 208,
+          "y": 3614,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 24,
+          "y": 3844,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 3866,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 24,
+          "y": 3884,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 208,
+          "y": 3844,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 208,
+          "y": 3866,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 208,
+          "y": 3884,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 24,
+          "y": 4114,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 4136,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 24,
+          "y": 4154,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 208,
+          "y": 4114,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 208,
+          "y": 4136,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 208,
+          "y": 4154,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 24,
+          "y": 4384,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 4406,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 24,
+          "y": 4424,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 208,
+          "y": 4384,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 208,
+          "y": 4406,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 208,
+          "y": 4424,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 24,
+          "y": 4654,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 4676,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 24,
+          "y": 4694,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 208,
+          "y": 4654,
+          "width": 168,
+          "height": 20
+        },
+        {
+          "x": 208,
+          "y": 4676,
+          "width": 168,
+          "height": 16
+        },
+        {
+          "x": 208,
+          "y": 4694,
+          "width": 168,
+          "height": 18
+        },
+        {
+          "x": 700,
+          "y": 912,
+          "width": 47,
+          "height": 20
+        },
+        {
+          "x": 48,
+          "y": 24,
+          "width": 54,
+          "height": 18
+        },
+        {
+          "x": 56,
+          "y": 56,
+          "width": 281,
+          "height": 22
+        },
+        {
+          "x": 56,
+          "y": 78,
+          "width": 281,
+          "height": 18
+        }
+      ],
+      "images": [
+        {
+          "x": -22,
+          "y": 154,
+          "width": 438,
+          "height": 585
+        },
+        {
+          "x": -22,
+          "y": 154,
+          "width": 438,
+          "height": 585
+        },
+        {
+          "x": -22,
+          "y": 154,
+          "width": 438,
+          "height": 585
+        },
+        {
+          "x": 16,
+          "y": 676,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 200,
+          "y": 676,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 16,
+          "y": 946,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 200,
+          "y": 946,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 16,
+          "y": 1280,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 200,
+          "y": 1280,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 16,
+          "y": 1566,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 200,
+          "y": 1566,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 16,
+          "y": 1900,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 200,
+          "y": 1900,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 16,
+          "y": 2186,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 200,
+          "y": 2186,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 16,
+          "y": 2472,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 200,
+          "y": 2472,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 16,
+          "y": 2742,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 200,
+          "y": 2742,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 16,
+          "y": 3028,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 16,
+          "y": 3386,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 200,
+          "y": 3386,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 16,
+          "y": 3656,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 200,
+          "y": 3656,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 16,
+          "y": 3926,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 200,
+          "y": 3926,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 16,
+          "y": 4196,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 200,
+          "y": 4196,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 16,
+          "y": 4466,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 200,
+          "y": 4466,
+          "width": 176,
+          "height": 176
+        },
+        {
+          "x": 337,
+          "y": 56,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "x": 0,
+          "y": 192,
+          "width": 393,
+          "height": 400
+        }
+      ],
+      "id": "d6955a8d-b85c-4044-840f-0cf5fd880f56",
+      "source": "pilot",
+      "page": "Flow (IOS)",
+      "link": "https://www.figma.com/design/1Y1hcscWYYs70KTiZxgR4Y/?node-id=1-7932"
+    },
+    {
+      "name": "Поиск · начальное состояние",
+      "filename": "c9bb602c-0332-4a49-9707-add1dd2d72e4.png",
+      "nodeId": "1:14949",
+      "width": 393,
+      "height": 806,
+      "texts": [
+        {
+          "x": 48,
+          "y": 24,
+          "width": 54,
+          "height": 18
+        },
+        {
+          "x": 52,
+          "y": 70,
+          "width": 101,
+          "height": 20
+        },
+        {
+          "x": 317,
+          "y": 70,
+          "width": 60,
+          "height": 20
+        },
+        {
+          "x": 16,
+          "y": 128,
+          "width": 361,
+          "height": 24
+        },
+        {
+          "x": 20,
+          "y": 295,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "x": 20,
+          "y": 317,
+          "width": 111,
+          "height": 32
+        },
+        {
+          "x": 20,
+          "y": 351,
+          "width": 111,
+          "height": 16
+        },
+        {
+          "x": 143,
+          "y": 295,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "x": 143,
+          "y": 317,
+          "width": 111,
+          "height": 48
+        },
+        {
+          "x": 143,
+          "y": 351,
+          "width": 111,
+          "height": 16
+        },
+        {
+          "x": 266,
+          "y": 295,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "x": 266,
+          "y": 317,
+          "width": 111,
+          "height": 64
+        },
+        {
+          "x": 266,
+          "y": 351,
+          "width": 111,
+          "height": 16
+        },
+        {
+          "x": 20,
+          "y": 506,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "x": 20,
+          "y": 528,
+          "width": 111,
+          "height": 48
+        },
+        {
+          "x": 20,
+          "y": 562,
+          "width": 111,
+          "height": 16
+        },
+        {
+          "x": 143,
+          "y": 506,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "x": 143,
+          "y": 528,
+          "width": 111,
+          "height": 32
+        },
+        {
+          "x": 143,
+          "y": 562,
+          "width": 111,
+          "height": 16
+        },
+        {
+          "x": 266,
+          "y": 506,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "x": 266,
+          "y": 528,
+          "width": 111,
+          "height": 32
+        },
+        {
+          "x": 266,
+          "y": 562,
+          "width": 111,
+          "height": 16
+        },
+        {
+          "x": 20,
+          "y": 717,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "x": 20,
+          "y": 739,
+          "width": 111,
+          "height": 48
+        },
+        {
+          "x": 20,
+          "y": 773,
+          "width": 111,
+          "height": 16
+        },
+        {
+          "x": 143,
+          "y": 717,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "x": 143,
+          "y": 739,
+          "width": 111,
+          "height": 32
+        },
+        {
+          "x": 143,
+          "y": 773,
+          "width": 111,
+          "height": 16
+        },
+        {
+          "x": 266,
+          "y": 717,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "x": 266,
+          "y": 739,
+          "width": 111,
+          "height": 48
+        },
+        {
+          "x": 266,
+          "y": 773,
+          "width": 111,
+          "height": 16
+        }
+      ],
+      "images": [
+        {
+          "x": 16,
+          "y": 172,
+          "width": 115,
+          "height": 115.00000762939453
+        },
+        {
+          "x": 139,
+          "y": 172,
+          "width": 115,
+          "height": 115.00000762939453
+        },
+        {
+          "x": 262,
+          "y": 172,
+          "width": 115,
+          "height": 115.00000762939453
+        },
+        {
+          "x": 16,
+          "y": 383,
+          "width": 115,
+          "height": 115.00000762939453
+        },
+        {
+          "x": 139,
+          "y": 383,
+          "width": 115,
+          "height": 115.00000762939453
+        },
+        {
+          "x": 262,
+          "y": 383,
+          "width": 115,
+          "height": 115.00000762939453
+        },
+        {
+          "x": 16,
+          "y": 594,
+          "width": 115,
+          "height": 115.00000762939453
+        },
+        {
+          "x": 139,
+          "y": 594,
+          "width": 115,
+          "height": 115.00000762939453
+        },
+        {
+          "x": 262,
+          "y": 594,
+          "width": 115,
+          "height": 115.00000762939453
+        }
+      ],
+      "id": "c9bb602c-0332-4a49-9707-add1dd2d72e4",
+      "source": "pilot",
+      "page": "Flow (IOS)",
+      "link": "https://www.figma.com/design/1Y1hcscWYYs70KTiZxgR4Y/?node-id=1-14949"
+    },
+    {
+      "name": "Карточка товара · кандидат",
+      "filename": "1e3b99b5-8f9b-4657-8769-3475b32aa311.png",
+      "nodeId": "1:19095",
+      "width": 393,
+      "height": 812,
+      "texts": [
+        {
+          "x": 48,
+          "y": 24,
+          "width": 54,
+          "height": 18
+        },
+        {
+          "x": 56,
+          "y": 56,
+          "width": 281,
+          "height": 22
+        },
+        {
+          "x": 56,
+          "y": 78,
+          "width": 281,
+          "height": 18
+        },
+        {
+          "x": 16,
+          "y": 449,
+          "width": 247,
+          "height": 28
+        },
+        {
+          "x": 271,
+          "y": 449,
+          "width": 80,
+          "height": 28
+        },
+        {
+          "x": 16,
+          "y": 485,
+          "width": 361,
+          "height": 60
+        },
+        {
+          "x": 16,
+          "y": 557,
+          "width": 361,
+          "height": 20
+        },
+        {
+          "x": 16,
+          "y": 581,
+          "width": 361,
+          "height": 20
+        },
+        {
+          "x": 44,
+          "y": 657,
+          "width": 88,
+          "height": 18
+        },
+        {
+          "x": 164,
+          "y": 657,
+          "width": 101,
+          "height": 18
+        },
+        {
+          "x": 36,
+          "y": 701,
+          "width": 77.25,
+          "height": 20
+        },
+        {
+          "x": 36,
+          "y": 725,
+          "width": 77.25,
+          "height": 24
+        },
+        {
+          "x": 117.25,
+          "y": 701,
+          "width": 77.25,
+          "height": 20
+        },
+        {
+          "x": 117.25,
+          "y": 725,
+          "width": 77.25,
+          "height": 24
+        },
+        {
+          "x": 198.5,
+          "y": 701,
+          "width": 77.25,
+          "height": 20
+        },
+        {
+          "x": 198.5,
+          "y": 725,
+          "width": 77.25,
+          "height": 24
+        },
+        {
+          "x": 279.75,
+          "y": 701,
+          "width": 77.25,
+          "height": 20
+        },
+        {
+          "x": 279.75,
+          "y": 725,
+          "width": 77.25,
+          "height": 24
+        },
+        {
+          "x": 16,
+          "y": 801,
+          "width": 361,
+          "height": 24
+        },
+        {
+          "x": 24,
+          "y": 1013,
+          "width": 44,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 1035,
+          "width": 148,
+          "height": 32
+        },
+        {
+          "x": 24,
+          "y": 1069,
+          "width": 148,
+          "height": 18
+        },
+        {
+          "x": 188,
+          "y": 1013,
+          "width": 41,
+          "height": 20
+        },
+        {
+          "x": 188,
+          "y": 1035,
+          "width": 148,
+          "height": 32
+        },
+        {
+          "x": 188,
+          "y": 1069,
+          "width": 148,
+          "height": 18
+        },
+        {
+          "x": 352,
+          "y": 1013,
+          "width": 45,
+          "height": 20
+        },
+        {
+          "x": 352,
+          "y": 1035,
+          "width": 148,
+          "height": 32
+        },
+        {
+          "x": 352,
+          "y": 1069,
+          "width": 148,
+          "height": 18
+        },
+        {
+          "x": 24,
+          "y": 732,
+          "width": 204,
+          "height": 28
+        },
+        {
+          "x": 306.5,
+          "y": 736,
+          "width": 8,
+          "height": 20
+        }
+      ],
+      "images": [
+        {
+          "x": 337,
+          "y": 56,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "x": 30,
+          "y": 106,
+          "width": 333,
+          "height": 337
+        },
+        {
+          "x": 16,
+          "y": 845,
+          "width": 156,
+          "height": 156
+        },
+        {
+          "x": 180,
+          "y": 845,
+          "width": 156,
+          "height": 156
+        },
+        {
+          "x": 344,
+          "y": 845,
+          "width": 156,
+          "height": 156
+        }
+      ],
+      "id": "1e3b99b5-8f9b-4657-8769-3475b32aa311",
+      "source": "pilot",
+      "page": "Flow (IOS)",
+      "link": "https://www.figma.com/design/1Y1hcscWYYs70KTiZxgR4Y/?node-id=1-19095"
+    },
+    {
+      "name": "Корзина · кандидат",
+      "filename": "523e93b9-a3c9-4f63-afb7-5bd86103eaaa.png",
+      "nodeId": "1:1232",
+      "width": 393,
+      "height": 812,
+      "texts": [
+        {
+          "x": 24,
+          "y": 136,
+          "width": 345,
+          "height": 20
+        },
+        {
+          "x": 120,
+          "y": 180,
+          "width": 249,
+          "height": 18
+        },
+        {
+          "x": 120,
+          "y": 200,
+          "width": 31,
+          "height": 16
+        },
+        {
+          "x": 120,
+          "y": 234,
+          "width": 39,
+          "height": 20
+        },
+        {
+          "x": 163,
+          "y": 235,
+          "width": 34,
+          "height": 19
+        },
+        {
+          "x": 320,
+          "y": 235,
+          "width": 9,
+          "height": 18
+        },
+        {
+          "x": 32,
+          "y": 208,
+          "width": 22,
+          "height": 10
+        },
+        {
+          "x": 32,
+          "y": 188,
+          "width": 36,
+          "height": 10
+        },
+        {
+          "x": 120,
+          "y": 284,
+          "width": 249,
+          "height": 18
+        },
+        {
+          "x": 120,
+          "y": 304,
+          "width": 41,
+          "height": 16
+        },
+        {
+          "x": 120,
+          "y": 338,
+          "width": 39,
+          "height": 20
+        },
+        {
+          "x": 320,
+          "y": 339,
+          "width": 9,
+          "height": 18
+        },
+        {
+          "x": 40,
+          "y": 402,
+          "width": 313,
+          "height": 18
+        },
+        {
+          "x": 44,
+          "y": 449,
+          "width": 51,
+          "height": 18
+        },
+        {
+          "x": 135,
+          "y": 449,
+          "width": 70,
+          "height": 18
+        },
+        {
+          "x": 245,
+          "y": 449,
+          "width": 59,
+          "height": 18
+        },
+        {
+          "x": 24,
+          "y": 522,
+          "width": 345,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 546,
+          "width": 345,
+          "height": 18
+        },
+        {
+          "x": 35.400390625,
+          "y": 591,
+          "width": 43,
+          "height": 32
+        },
+        {
+          "x": 113.2001953125,
+          "y": 590,
+          "width": 27,
+          "height": 18
+        },
+        {
+          "x": 117.2001953125,
+          "y": 608,
+          "width": 19,
+          "height": 16
+        },
+        {
+          "x": 183,
+          "y": 590,
+          "width": 27,
+          "height": 18
+        },
+        {
+          "x": 183.5,
+          "y": 608,
+          "width": 26,
+          "height": 16
+        },
+        {
+          "x": 249.2998046875,
+          "y": 590,
+          "width": 34,
+          "height": 18
+        },
+        {
+          "x": 253.2998046875,
+          "y": 608,
+          "width": 26,
+          "height": 16
+        },
+        {
+          "x": 317.099609375,
+          "y": 591,
+          "width": 38,
+          "height": 32
+        },
+        {
+          "x": 24,
+          "y": 675,
+          "width": 164.5,
+          "height": 18
+        },
+        {
+          "x": 204.5,
+          "y": 674,
+          "width": 164.5,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 699,
+          "width": 164.5,
+          "height": 18
+        },
+        {
+          "x": 204.5,
+          "y": 698,
+          "width": 164.5,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 723,
+          "width": 164.5,
+          "height": 18
+        },
+        {
+          "x": 204.5,
+          "y": 722,
+          "width": 164.5,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 754,
+          "width": 164.5,
+          "height": 20
+        },
+        {
+          "x": 204.5,
+          "y": 754,
+          "width": 164.5,
+          "height": 20
+        },
+        {
+          "x": 24,
+          "y": 814,
+          "width": 345,
+          "height": 20
+        },
+        {
+          "x": 28,
+          "y": 971,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "x": 28,
+          "y": 993,
+          "width": 105,
+          "height": 32
+        },
+        {
+          "x": 28,
+          "y": 1027,
+          "width": 105,
+          "height": 16
+        },
+        {
+          "x": 145,
+          "y": 971,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "x": 145,
+          "y": 993,
+          "width": 105,
+          "height": 48
+        },
+        {
+          "x": 145,
+          "y": 1027,
+          "width": 105,
+          "height": 16
+        },
+        {
+          "x": 262,
+          "y": 971,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "x": 262,
+          "y": 993,
+          "width": 105,
+          "height": 64
+        },
+        {
+          "x": 262,
+          "y": 1027,
+          "width": 105,
+          "height": 16
+        },
+        {
+          "x": 28,
+          "y": 1176,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "x": 28,
+          "y": 1198,
+          "width": 105,
+          "height": 48
+        },
+        {
+          "x": 28,
+          "y": 1232,
+          "width": 105,
+          "height": 16
+        },
+        {
+          "x": 145,
+          "y": 1176,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "x": 145,
+          "y": 1198,
+          "width": 105,
+          "height": 32
+        },
+        {
+          "x": 145,
+          "y": 1232,
+          "width": 105,
+          "height": 16
+        },
+        {
+          "x": 262,
+          "y": 1176,
+          "width": 40,
+          "height": 20
+        },
+        {
+          "x": 262,
+          "y": 1198,
+          "width": 105,
+          "height": 48
+        },
+        {
+          "x": 262,
+          "y": 1232,
+          "width": 105,
+          "height": 16
+        },
+        {
+          "x": 48,
+          "y": 24,
+          "width": 54,
+          "height": 18
+        },
+        {
+          "x": 56,
+          "y": 56,
+          "width": 281,
+          "height": 22
+        },
+        {
+          "x": 56,
+          "y": 78,
+          "width": 281,
+          "height": 18
+        },
+        {
+          "x": 64,
+          "y": 675,
+          "width": 281,
+          "height": 18
+        },
+        {
+          "x": 64,
+          "y": 695,
+          "width": 281,
+          "height": 20
+        },
+        {
+          "x": 131.5,
+          "y": 755,
+          "width": 130,
+          "height": 20
+        }
+      ],
+      "images": [
+        {
+          "x": 24,
+          "y": 180,
+          "width": 80,
+          "height": 80
+        },
+        {
+          "x": 24,
+          "y": 284,
+          "width": 80,
+          "height": 80
+        },
+        {
+          "x": 24,
+          "y": 854,
+          "width": 109,
+          "height": 109
+        },
+        {
+          "x": 141,
+          "y": 854,
+          "width": 109,
+          "height": 109
+        },
+        {
+          "x": 258,
+          "y": 854,
+          "width": 109,
+          "height": 109
+        },
+        {
+          "x": 24,
+          "y": 1059,
+          "width": 109,
+          "height": 109
+        },
+        {
+          "x": 141,
+          "y": 1059,
+          "width": 109,
+          "height": 109
+        },
+        {
+          "x": 258,
+          "y": 1059,
+          "width": 109,
+          "height": 109
+        },
+        {
+          "x": 337,
+          "y": 56,
+          "width": 40,
+          "height": 40
+        }
+      ],
+      "id": "523e93b9-a3c9-4f63-afb7-5bd86103eaaa",
+      "source": "pilot",
+      "page": "Flow (IOS)",
+      "link": "https://www.figma.com/design/1Y1hcscWYYs70KTiZxgR4Y/?node-id=1-1232"
+    }
+  ],
+  "captures": [
+    {
+      "id": "4cfe51fc-7944-4938-8543-20444a98be7f",
+      "filename": "4cfe51fc-7944-4938-8543-20444a98be7f.png",
+      "name": "Главная",
+      "source": "pilot",
+      "width": 393,
+      "height": 812
+    },
+    {
+      "id": "e63d2046-73d2-4290-84b6-8e16be06d646",
+      "filename": "e63d2046-73d2-4290-84b6-8e16be06d646.png",
+      "name": "Поиск · начальное состояние",
+      "source": "pilot",
+      "width": 393,
+      "height": 812
+    },
+    {
+      "id": "149a0fa7-a6c3-410b-b401-2a9adbd0c501",
+      "filename": "149a0fa7-a6c3-410b-b401-2a9adbd0c501.png",
+      "name": "Карточка товара",
+      "source": "pilot",
+      "width": 393,
+      "height": 812
+    },
+    {
+      "id": "3b737a7b-9c6b-4dbd-9fd6-6e133c31a9dd",
+      "filename": "3b737a7b-9c6b-4dbd-9fd6-6e133c31a9dd.png",
+      "name": "Корзина",
+      "source": "pilot",
+      "width": 393,
+      "height": 812
+    }
+  ],
+  "reports": [
+    {
+      "id": "f3b5d6c3-7afe-4a4b-86a4-8cb9b20b4bac",
+      "referenceId": "d6955a8d-b85c-4044-840f-0cf5fd880f56",
+      "captureId": "4cfe51fc-7944-4938-8543-20444a98be7f",
+      "referenceName": "Главная",
+      "captureName": "Главная",
+      "config": {
+        "width": 393,
+        "height": 812,
+        "designTop": 52,
+        "designBottom": 0,
+        "captureTop": 0,
+        "captureBottom": 0,
+        "tolerance": 24,
+        "maxStates": 6,
+        "ignoreImages": true,
+        "ignoreText": false,
+        "checkText": true,
+        "textAllowlist": "",
+        "adaptViewport": true,
+        "allowPartialHeight": false,
+        "separateText": true,
+        "allowCart": false,
+        "pageName": "Flow (IOS)"
+      },
+      "createdAt": "2026-11-12T22:22:56.313Z",
+      "status": "height-mismatch",
+      "similarity": null,
+      "regions": [],
+      "designWidth": 393,
+      "designHeight": 760,
+      "captureWidth": 393,
+      "captureHeight": 812,
+      "message": "После обрезки макет 393 × 760, сборка 393 × 812. Нужна новая съёмка с высотой окна 760 px. Готовое изображение не может переверстать нижние элементы.",
+      "textReview": {
+        "status": "unavailable",
+        "issues": [],
+        "message": "В этом снимке нет текстовых данных. Соберите экраны по ссылке заново. Для изображений и видео распознавание текста пока не подключено."
+      },
+      "viewport": {
+        "expected": {
+          "width": 393,
+          "height": 760
+        },
+        "actual": {
+          "width": 393,
+          "height": 812
+        },
+        "recaptured": false
+      }
+    },
+    {
+      "id": "d9dcea45-ee7a-45cf-b344-6a01f7a40293",
+      "referenceId": "d6955a8d-b85c-4044-840f-0cf5fd880f56",
+      "captureId": "4cfe51fc-7944-4938-8543-20444a98be7f",
+      "referenceName": "Главная",
+      "captureName": "Главная",
+      "config": {
+        "width": 393,
+        "height": 812,
+        "designTop": 52,
+        "designBottom": 0,
+        "captureTop": 0,
+        "captureBottom": 0,
+        "tolerance": 24,
+        "maxStates": 6,
+        "ignoreImages": false,
+        "ignoreText": false,
+        "checkText": true,
+        "textAllowlist": "",
+        "allowCart": false,
+        "pageName": "Flow (IOS)"
+      },
+      "createdAt": "2026-11-12T22:11:04.466Z",
+      "status": "compared",
+      "similarity": 42.6,
+      "changedPixels": 171511,
+      "comparedPixels": 298680,
+      "excludedPixels": 0,
+      "coverage": 93.6,
+      "unmaskedArea": 100,
+      "width": 393,
+      "height": 760,
+      "regions": [
+        {
+          "x": 0,
+          "y": 132,
+          "width": 393,
+          "height": 504
+        },
+        {
+          "x": 24,
+          "y": 600,
+          "width": 348,
+          "height": 160
+        },
+        {
+          "x": 84,
+          "y": 0,
+          "width": 228,
+          "height": 48
+        },
+        {
+          "x": 192,
+          "y": 600,
+          "width": 72,
+          "height": 36
+        },
+        {
+          "x": 336,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        {
+          "x": 72,
+          "y": 84,
+          "width": 96,
+          "height": 24
+        },
+        {
+          "x": 0,
+          "y": 732,
+          "width": 24,
+          "height": 28
+        },
+        {
+          "x": 372,
+          "y": 732,
+          "width": 21,
+          "height": 28
+        },
+        {
+          "x": 12,
+          "y": 12,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "x": 36,
+          "y": 84,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "x": 348,
+          "y": 84,
+          "width": 12,
+          "height": 24
+        }
+      ],
+      "message": "Доля визуально совпавших пикселей в проверенной области, не оценка качества продукта.",
+      "diffMask": "/assets/d9dcea45-ee7a-45cf-b344-6a01f7a40293-mask.png",
+      "diff": "/assets/d9dcea45-ee7a-45cf-b344-6a01f7a40293-diff.png",
+      "designPreview": "/assets/d9dcea45-ee7a-45cf-b344-6a01f7a40293-design.png",
+      "capturePreview": "/assets/d9dcea45-ee7a-45cf-b344-6a01f7a40293-capture.png",
+      "textReview": {
+        "status": "unavailable",
+        "issues": [],
+        "message": "В этом снимке нет текстовых данных. Соберите экраны по ссылке заново. Для изображений и видео распознавание текста пока не подключено."
+      }
+    },
+    {
+      "id": "c71513ed-b571-4c3c-bfe7-5fc46749ad9c",
+      "referenceId": "d6955a8d-b85c-4044-840f-0cf5fd880f56",
+      "captureId": "4cfe51fc-7944-4938-8543-20444a98be7f",
+      "referenceName": "Главная",
+      "captureName": "Главная",
+      "config": {
+        "width": 393,
+        "height": 812,
+        "designTop": 52,
+        "designBottom": 0,
+        "captureTop": 0,
+        "captureBottom": 0,
+        "tolerance": 24,
+        "maxStates": 6,
+        "ignoreImages": false,
+        "ignoreText": false,
+        "allowCart": false,
+        "pageName": "Flow (IOS)"
+      },
+      "createdAt": "2026-11-12T22:04:54.397Z",
+      "status": "compared",
+      "similarity": 42.6,
+      "changedPixels": 171511,
+      "comparedPixels": 298680,
+      "excludedPixels": 0,
+      "coverage": 93.6,
+      "unmaskedArea": 100,
+      "width": 393,
+      "height": 760,
+      "regions": [
+        {
+          "x": 0,
+          "y": 132,
+          "width": 393,
+          "height": 504
+        },
+        {
+          "x": 24,
+          "y": 600,
+          "width": 348,
+          "height": 160
+        },
+        {
+          "x": 84,
+          "y": 0,
+          "width": 228,
+          "height": 48
+        },
+        {
+          "x": 192,
+          "y": 600,
+          "width": 72,
+          "height": 36
+        },
+        {
+          "x": 336,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        {
+          "x": 72,
+          "y": 84,
+          "width": 96,
+          "height": 24
+        },
+        {
+          "x": 0,
+          "y": 732,
+          "width": 24,
+          "height": 28
+        },
+        {
+          "x": 372,
+          "y": 732,
+          "width": 21,
+          "height": 28
+        },
+        {
+          "x": 12,
+          "y": 12,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "x": 36,
+          "y": 84,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "x": 348,
+          "y": 84,
+          "width": 12,
+          "height": 24
+        }
+      ],
+      "message": "Доля визуально совпавших пикселей в проверенной области, не оценка качества продукта.",
+      "diffMask": "/assets/c71513ed-b571-4c3c-bfe7-5fc46749ad9c-mask.png",
+      "diff": "/assets/c71513ed-b571-4c3c-bfe7-5fc46749ad9c-diff.png",
+      "designPreview": "/assets/c71513ed-b571-4c3c-bfe7-5fc46749ad9c-design.png",
+      "capturePreview": "/assets/c71513ed-b571-4c3c-bfe7-5fc46749ad9c-capture.png"
+    },
+    {
+      "id": "128a4152-8690-4e9c-9edb-67f861f34b7f",
+      "referenceId": "d6955a8d-b85c-4044-840f-0cf5fd880f56",
+      "captureId": "4cfe51fc-7944-4938-8543-20444a98be7f",
+      "referenceName": "Главная",
+      "captureName": "Главная",
+      "config": {
+        "width": 393,
+        "height": 812,
+        "designTop": 0,
+        "designBottom": 0,
+        "captureTop": 0,
+        "captureBottom": 0,
+        "tolerance": 24,
+        "maxStates": 6,
+        "ignoreImages": false,
+        "ignoreText": false,
+        "allowCart": false,
+        "pageName": "Flow (IOS)"
+      },
+      "createdAt": "2026-11-12T22:04:24.042Z",
+      "status": "compared",
+      "similarity": 44.4,
+      "changedPixels": 177438,
+      "comparedPixels": 319116,
+      "excludedPixels": 0,
+      "coverage": 100,
+      "unmaskedArea": 100,
+      "width": 393,
+      "height": 812,
+      "regions": [
+        {
+          "x": 0,
+          "y": 132,
+          "width": 393,
+          "height": 528
+        },
+        {
+          "x": 24,
+          "y": 672,
+          "width": 348,
+          "height": 132
+        },
+        {
+          "x": 48,
+          "y": 0,
+          "width": 345,
+          "height": 108
+        },
+        {
+          "x": 72,
+          "y": 60,
+          "width": 216,
+          "height": 48
+        },
+        {
+          "x": 108,
+          "y": 600,
+          "width": 72,
+          "height": 48
+        },
+        {
+          "x": 180,
+          "y": 744,
+          "width": 60,
+          "height": 24
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 36,
+          "height": 36
+        },
+        {
+          "x": 12,
+          "y": 60,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "x": 36,
+          "y": 84,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "x": 36,
+          "y": 132,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "x": 0,
+          "y": 792,
+          "width": 24,
+          "height": 20
+        },
+        {
+          "x": 372,
+          "y": 792,
+          "width": 21,
+          "height": 20
+        }
+      ],
+      "message": "Доля визуально совпавших пикселей в проверенной области, не оценка качества продукта.",
+      "diffMask": "/assets/128a4152-8690-4e9c-9edb-67f861f34b7f-mask.png",
+      "diff": "/assets/128a4152-8690-4e9c-9edb-67f861f34b7f-diff.png",
+      "designPreview": "/assets/128a4152-8690-4e9c-9edb-67f861f34b7f-design.png",
+      "capturePreview": "/assets/128a4152-8690-4e9c-9edb-67f861f34b7f-capture.png"
+    },
+    {
+      "id": "7b0b3da0-92ae-4a67-8bc1-ea98a1dd9951",
+      "referenceId": "d6955a8d-b85c-4044-840f-0cf5fd880f56",
+      "captureId": "4cfe51fc-7944-4938-8543-20444a98be7f",
+      "referenceName": "Главная",
+      "captureName": "Главная",
+      "config": {
+        "width": 393,
+        "height": 812,
+        "designTop": 52,
+        "designBottom": 0,
+        "captureTop": 0,
+        "captureBottom": 0,
+        "tolerance": 24,
+        "maxStates": 6,
+        "ignoreImages": false,
+        "ignoreText": false,
+        "allowCart": false,
+        "pageName": "Flow (IOS)"
+      },
+      "createdAt": "2026-11-12T22:00:42.822Z",
+      "status": "compared",
+      "similarity": 42.6,
+      "changedPixels": 171511,
+      "comparedPixels": 298680,
+      "excludedPixels": 0,
+      "coverage": 93.6,
+      "unmaskedArea": 100,
+      "width": 393,
+      "height": 760,
+      "regions": [
+        {
+          "x": 0,
+          "y": 132,
+          "width": 393,
+          "height": 504
+        },
+        {
+          "x": 24,
+          "y": 600,
+          "width": 348,
+          "height": 160
+        },
+        {
+          "x": 84,
+          "y": 0,
+          "width": 228,
+          "height": 48
+        },
+        {
+          "x": 192,
+          "y": 600,
+          "width": 72,
+          "height": 36
+        },
+        {
+          "x": 336,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        {
+          "x": 72,
+          "y": 84,
+          "width": 96,
+          "height": 24
+        },
+        {
+          "x": 0,
+          "y": 732,
+          "width": 24,
+          "height": 28
+        },
+        {
+          "x": 372,
+          "y": 732,
+          "width": 21,
+          "height": 28
+        },
+        {
+          "x": 12,
+          "y": 12,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "x": 36,
+          "y": 84,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "x": 348,
+          "y": 84,
+          "width": 12,
+          "height": 24
+        }
+      ],
+      "message": "Доля визуально совпавших пикселей в проверенной области, не оценка качества продукта.",
+      "diffMask": "/assets/7b0b3da0-92ae-4a67-8bc1-ea98a1dd9951-mask.png",
+      "diff": "/assets/7b0b3da0-92ae-4a67-8bc1-ea98a1dd9951-diff.png",
+      "designPreview": "/assets/7b0b3da0-92ae-4a67-8bc1-ea98a1dd9951-design.png",
+      "capturePreview": "/assets/7b0b3da0-92ae-4a67-8bc1-ea98a1dd9951-capture.png"
+    },
+    {
+      "id": "fab70b9c-2610-4f6b-9801-105c626017ec",
+      "referenceId": "d6955a8d-b85c-4044-840f-0cf5fd880f56",
+      "captureId": "4cfe51fc-7944-4938-8543-20444a98be7f",
+      "referenceName": "Главная",
+      "captureName": "Главная",
+      "config": {
+        "width": 393,
+        "height": 812,
+        "designTop": 52,
+        "designBottom": 0,
+        "captureTop": 0,
+        "captureBottom": 0,
+        "tolerance": 24,
+        "maxStates": 6,
+        "ignoreImages": false,
+        "ignoreText": false,
+        "allowCart": false,
+        "pageName": "Flow (IOS)"
+      },
+      "createdAt": "2026-11-12T21:52:41.545Z",
+      "status": "compared",
+      "similarity": 42.6,
+      "changedPixels": 171511,
+      "comparedPixels": 298680,
+      "excludedPixels": 0,
+      "coverage": 93.6,
+      "unmaskedArea": 100,
+      "width": 393,
+      "height": 760,
+      "regions": [
+        {
+          "x": 0,
+          "y": 132,
+          "width": 393,
+          "height": 504
+        },
+        {
+          "x": 24,
+          "y": 600,
+          "width": 348,
+          "height": 160
+        },
+        {
+          "x": 84,
+          "y": 0,
+          "width": 228,
+          "height": 48
+        },
+        {
+          "x": 192,
+          "y": 600,
+          "width": 72,
+          "height": 36
+        },
+        {
+          "x": 336,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        {
+          "x": 72,
+          "y": 84,
+          "width": 96,
+          "height": 24
+        },
+        {
+          "x": 0,
+          "y": 732,
+          "width": 24,
+          "height": 28
+        },
+        {
+          "x": 372,
+          "y": 732,
+          "width": 21,
+          "height": 28
+        },
+        {
+          "x": 12,
+          "y": 12,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "x": 36,
+          "y": 84,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "x": 348,
+          "y": 84,
+          "width": 12,
+          "height": 24
+        }
+      ],
+      "message": "Доля визуально совпавших пикселей в проверенной области, не оценка качества продукта.",
+      "diff": "/assets/fab70b9c-2610-4f6b-9801-105c626017ec-diff.png",
+      "designPreview": "/assets/fab70b9c-2610-4f6b-9801-105c626017ec-design.png",
+      "capturePreview": "/assets/fab70b9c-2610-4f6b-9801-105c626017ec-capture.png"
+    },
+    {
+      "id": "a8a3d715-9b25-4508-8c0a-b7ae5b7869b6",
+      "referenceId": "d6955a8d-b85c-4044-840f-0cf5fd880f56",
+      "captureId": "4cfe51fc-7944-4938-8543-20444a98be7f",
+      "referenceName": "Главная",
+      "captureName": "Главная",
+      "config": {
+        "width": 393,
+        "height": 812,
+        "designTop": 52,
+        "designBottom": 0,
+        "captureTop": 0,
+        "captureBottom": 0,
+        "tolerance": 24,
+        "maxStates": 6,
+        "ignoreImages": true,
+        "ignoreText": false,
+        "allowCart": false,
+        "pageName": "Flow (IOS)"
+      },
+      "createdAt": "2026-11-12T21:48:40.829Z",
+      "status": "masks-required",
+      "similarity": null,
+      "regions": [],
+      "message": "Для исключений нужны маски: снимок: области фотографий"
+    },
+    {
+      "id": "ac198914-bff9-47be-94c4-884f2522d968",
+      "referenceId": "d6955a8d-b85c-4044-840f-0cf5fd880f56",
+      "captureId": "4cfe51fc-7944-4938-8543-20444a98be7f",
+      "referenceName": "Главная",
+      "captureName": "Главная",
+      "config": {
+        "width": 393,
+        "height": 812,
+        "designTop": 52,
+        "designBottom": 0,
+        "captureTop": 0,
+        "captureBottom": 0,
+        "tolerance": 24,
+        "maxStates": 6,
+        "ignoreImages": false,
+        "ignoreText": false,
+        "allowCart": false,
+        "pageName": "Flow (IOS)"
+      },
+      "createdAt": "2026-11-12T21:16:10.447Z",
+      "status": "compared",
+      "similarity": 42.6,
+      "changedPixels": 171511,
+      "comparedPixels": 298680,
+      "excludedPixels": 0,
+      "coverage": 93.6,
+      "unmaskedArea": 100,
+      "width": 393,
+      "height": 760,
+      "regions": [
+        {
+          "x": 0,
+          "y": 132,
+          "width": 393,
+          "height": 504
+        },
+        {
+          "x": 24,
+          "y": 600,
+          "width": 348,
+          "height": 160
+        },
+        {
+          "x": 84,
+          "y": 0,
+          "width": 228,
+          "height": 48
+        },
+        {
+          "x": 192,
+          "y": 600,
+          "width": 72,
+          "height": 36
+        },
+        {
+          "x": 336,
+          "y": 0,
+          "width": 48,
+          "height": 48
+        },
+        {
+          "x": 72,
+          "y": 84,
+          "width": 96,
+          "height": 24
+        },
+        {
+          "x": 0,
+          "y": 732,
+          "width": 24,
+          "height": 28
+        },
+        {
+          "x": 372,
+          "y": 732,
+          "width": 21,
+          "height": 28
+        },
+        {
+          "x": 12,
+          "y": 12,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "x": 36,
+          "y": 84,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "x": 348,
+          "y": 84,
+          "width": 12,
+          "height": 24
+        }
+      ],
+      "message": "Доля визуально совпавших пикселей в проверенной области, не оценка качества продукта.",
+      "diff": "/assets/ac198914-bff9-47be-94c4-884f2522d968-diff.png",
+      "designPreview": "/assets/ac198914-bff9-47be-94c4-884f2522d968-design.png",
+      "capturePreview": "/assets/ac198914-bff9-47be-94c4-884f2522d968-capture.png"
+    }
+  ],
+  "mappings": {
+    "Главная": "d6955a8d-b85c-4044-840f-0cf5fd880f56"
+  }
+}

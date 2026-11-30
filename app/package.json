@@ -1,0 +1,24 @@
+{
+  "name": "sverka-local",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node start.mjs",
+    "test": "node --test test/*.test.mjs",
+    "browser:install": "node install-browser.mjs",
+    "demo:text": "node test/preview-text.mjs",
+    "benchmark:run": "node benchmark/run.mjs",
+    "benchmark:serve": "node benchmark/serve.mjs",
+    "benchmark:compare": "node benchmark/compare-runs.mjs",
+    "benchmark:general": "node benchmark/general-run.mjs",
+    "benchmark:general:serve": "node benchmark/general-serve.mjs"
+  },
+  "dependencies": {
+    "dictionary-en": "^4.0.0",
+    "dictionary-ru": "^3.0.0",
+    "nspell": "^2.1.5",
+    "playwright": "^1.56.1",
+    "sharp": "^0.35.5"
+  }
+}

@@ -1,0 +1,1856 @@
+{
+  "reference": {
+    "login": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "email-label": {
+        "x": 24,
+        "y": 124,
+        "width": 345,
+        "height": 20
+      },
+      "email": {
+        "x": 24,
+        "y": 152,
+        "width": 345,
+        "height": 50
+      },
+      "password-label": {
+        "x": 24,
+        "y": 220,
+        "width": 345,
+        "height": 20
+      },
+      "remember": {
+        "x": 54,
+        "y": 320,
+        "width": 107.109375,
+        "height": 24
+      },
+      "submit": {
+        "x": 24,
+        "y": 366,
+        "width": 345,
+        "height": 50
+      },
+      "submit-label": {
+        "x": 172.078125,
+        "y": 379,
+        "width": 48.84375,
+        "height": 24
+      },
+      "recover": {
+        "x": 24,
+        "y": 440,
+        "width": 345,
+        "height": 24
+      }
+    },
+    "settings": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "settings-panel": {
+        "x": 24,
+        "y": 124,
+        "width": 345,
+        "height": 196
+      },
+      "notification": {
+        "x": 44,
+        "y": 154,
+        "width": 93.796875,
+        "height": 24
+      },
+      "toggle": {
+        "x": 305,
+        "y": 153,
+        "width": 44,
+        "height": 26
+      },
+      "setting-second": {
+        "x": 44,
+        "y": 200,
+        "width": 305,
+        "height": 44
+      },
+      "sound": {
+        "x": 44,
+        "y": 210,
+        "width": 30.765625,
+        "height": 24
+      },
+      "theme": {
+        "x": 44,
+        "y": 266,
+        "width": 96.109375,
+        "height": 24
+      },
+      "privacy": {
+        "x": 24,
+        "y": 348,
+        "width": 345,
+        "height": 26
+      },
+      "privacy-copy": {
+        "x": 24,
+        "y": 386,
+        "width": 345,
+        "height": 20
+      },
+      "save": {
+        "x": 153.65625,
+        "y": 443,
+        "width": 85.671875,
+        "height": 24
+      }
+    },
+    "table": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "th-date": {
+        "x": 25,
+        "y": 125,
+        "width": 149,
+        "height": 48.5
+      },
+      "th-amount": {
+        "x": 174,
+        "y": 125,
+        "width": 112,
+        "height": 48.5
+      },
+      "th-state": {
+        "x": 286,
+        "y": 125,
+        "width": 82,
+        "height": 48.5
+      },
+      "row-0": {
+        "x": 25,
+        "y": 173.5,
+        "width": 343,
+        "height": 49
+      },
+      "date-0": {
+        "x": 25,
+        "y": 173.5,
+        "width": 149,
+        "height": 49
+      },
+      "amount": {
+        "x": 174,
+        "y": 173.5,
+        "width": 112,
+        "height": 49
+      },
+      "status-0": {
+        "x": 286,
+        "y": 173.5,
+        "width": 82,
+        "height": 49
+      },
+      "second-row": {
+        "x": 25,
+        "y": 222.5,
+        "width": 343,
+        "height": 49
+      },
+      "date-1": {
+        "x": 25,
+        "y": 222.5,
+        "width": 149,
+        "height": 49
+      },
+      "amount-1": {
+        "x": 174,
+        "y": 222.5,
+        "width": 112,
+        "height": 49
+      },
+      "status-1": {
+        "x": 286,
+        "y": 222.5,
+        "width": 82,
+        "height": 49
+      },
+      "row-2": {
+        "x": 25,
+        "y": 271.5,
+        "width": 343,
+        "height": 49
+      },
+      "date-2": {
+        "x": 25,
+        "y": 271.5,
+        "width": 149,
+        "height": 49
+      },
+      "amount-2": {
+        "x": 174,
+        "y": 271.5,
+        "width": 112,
+        "height": 49
+      },
+      "status-2": {
+        "x": 286,
+        "y": 271.5,
+        "width": 82,
+        "height": 49
+      },
+      "total": {
+        "x": 24,
+        "y": 340,
+        "width": 345,
+        "height": 20
+      }
+    },
+    "dashboard": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "metrics": {
+        "x": 24,
+        "y": 120,
+        "width": 345,
+        "height": 146
+      },
+      "metric-image-0": {
+        "x": 24,
+        "y": 120,
+        "width": 164.5,
+        "height": 80
+      },
+      "metric-value": {
+        "x": 24,
+        "y": 212,
+        "width": 164.5,
+        "height": 28
+      },
+      "metric-label-0": {
+        "x": 24,
+        "y": 246,
+        "width": 164.5,
+        "height": 20
+      },
+      "metric-image-1": {
+        "x": 204.5,
+        "y": 120,
+        "width": 164.5,
+        "height": 80
+      },
+      "metric-value-1": {
+        "x": 204.5,
+        "y": 212,
+        "width": 164.5,
+        "height": 28
+      },
+      "metric-label-1": {
+        "x": 204.5,
+        "y": 246,
+        "width": 164.5,
+        "height": 20
+      },
+      "chart-title": {
+        "x": 24,
+        "y": 294,
+        "width": 345,
+        "height": 26
+      },
+      "chart": {
+        "x": 24,
+        "y": 332,
+        "width": 345,
+        "height": 160
+      },
+      "chart-caption": {
+        "x": 24,
+        "y": 502,
+        "width": 345,
+        "height": 20
+      }
+    },
+    "form": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "avatar": {
+        "x": 24,
+        "y": 88,
+        "width": 64,
+        "height": 64
+      },
+      "person-name": {
+        "x": 104,
+        "y": 98,
+        "width": 124.625,
+        "height": 24
+      },
+      "person-role": {
+        "x": 104,
+        "y": 122,
+        "width": 124.625,
+        "height": 20
+      },
+      "subject-label": {
+        "x": 24,
+        "y": 180,
+        "width": 345,
+        "height": 20
+      },
+      "subject": {
+        "x": 24,
+        "y": 208,
+        "width": 345,
+        "height": 50
+      },
+      "message-label": {
+        "x": 24,
+        "y": 276,
+        "width": 345,
+        "height": 20
+      },
+      "message": {
+        "x": 24,
+        "y": 304,
+        "width": 345,
+        "height": 124
+      },
+      "error": {
+        "x": 24,
+        "y": 438,
+        "width": 345,
+        "height": 20
+      },
+      "send": {
+        "x": 153.515625,
+        "y": 495,
+        "width": 85.96875,
+        "height": 24
+      }
+    }
+  },
+  "capture": {
+    "10": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "th-date": {
+        "x": 25,
+        "y": 125,
+        "width": 177,
+        "height": 48.5
+      },
+      "th-amount": {
+        "x": 202,
+        "y": 125,
+        "width": 84,
+        "height": 48.5
+      },
+      "th-state": {
+        "x": 286,
+        "y": 125,
+        "width": 82,
+        "height": 48.5
+      },
+      "row-0": {
+        "x": 25,
+        "y": 173.5,
+        "width": 343,
+        "height": 49
+      },
+      "date-0": {
+        "x": 25,
+        "y": 173.5,
+        "width": 177,
+        "height": 49
+      },
+      "amount": {
+        "x": 202,
+        "y": 173.5,
+        "width": 84,
+        "height": 49
+      },
+      "status-0": {
+        "x": 286,
+        "y": 173.5,
+        "width": 82,
+        "height": 49
+      },
+      "second-row": {
+        "x": 25,
+        "y": 222.5,
+        "width": 343,
+        "height": 49
+      },
+      "date-1": {
+        "x": 25,
+        "y": 222.5,
+        "width": 177,
+        "height": 49
+      },
+      "amount-1": {
+        "x": 202,
+        "y": 222.5,
+        "width": 84,
+        "height": 49
+      },
+      "status-1": {
+        "x": 286,
+        "y": 222.5,
+        "width": 82,
+        "height": 49
+      },
+      "row-2": {
+        "x": 25,
+        "y": 271.5,
+        "width": 343,
+        "height": 49
+      },
+      "date-2": {
+        "x": 25,
+        "y": 271.5,
+        "width": 177,
+        "height": 49
+      },
+      "amount-2": {
+        "x": 202,
+        "y": 271.5,
+        "width": 84,
+        "height": 49
+      },
+      "status-2": {
+        "x": 286,
+        "y": 271.5,
+        "width": 82,
+        "height": 49
+      },
+      "total": {
+        "x": 24,
+        "y": 340,
+        "width": 345,
+        "height": 20
+      }
+    },
+    "11": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "th-date": {
+        "x": 25,
+        "y": 125,
+        "width": 149,
+        "height": 48.5
+      },
+      "th-amount": {
+        "x": 174,
+        "y": 125,
+        "width": 112,
+        "height": 48.5
+      },
+      "th-state": {
+        "x": 286,
+        "y": 125,
+        "width": 82,
+        "height": 48.5
+      },
+      "row-0": {
+        "x": 25,
+        "y": 173.5,
+        "width": 343,
+        "height": 49
+      },
+      "date-0": {
+        "x": 25,
+        "y": 173.5,
+        "width": 149,
+        "height": 49
+      },
+      "amount": {
+        "x": 174,
+        "y": 173.5,
+        "width": 112,
+        "height": 49
+      },
+      "status-0": {
+        "x": 286,
+        "y": 173.5,
+        "width": 82,
+        "height": 49
+      },
+      "second-row": {
+        "x": 25,
+        "y": 222.5,
+        "width": 343,
+        "height": 49
+      },
+      "date-1": {
+        "x": 25,
+        "y": 222.5,
+        "width": 149,
+        "height": 49
+      },
+      "amount-1": {
+        "x": 174,
+        "y": 222.5,
+        "width": 112,
+        "height": 49
+      },
+      "status-1": {
+        "x": 286,
+        "y": 222.5,
+        "width": 82,
+        "height": 49
+      },
+      "row-2": {
+        "x": 25,
+        "y": 271.5,
+        "width": 343,
+        "height": 49
+      },
+      "date-2": {
+        "x": 25,
+        "y": 271.5,
+        "width": 149,
+        "height": 49
+      },
+      "amount-2": {
+        "x": 174,
+        "y": 271.5,
+        "width": 112,
+        "height": 49
+      },
+      "status-2": {
+        "x": 286,
+        "y": 271.5,
+        "width": 82,
+        "height": 49
+      },
+      "total": {
+        "x": 24,
+        "y": 340,
+        "width": 345,
+        "height": 20
+      }
+    },
+    "12": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "th-date": {
+        "x": 25,
+        "y": 125,
+        "width": 149,
+        "height": 48.5
+      },
+      "th-amount": {
+        "x": 174,
+        "y": 125,
+        "width": 112,
+        "height": 48.5
+      },
+      "th-state": {
+        "x": 286,
+        "y": 125,
+        "width": 82,
+        "height": 48.5
+      },
+      "row-0": {
+        "x": 25,
+        "y": 173.5,
+        "width": 343,
+        "height": 49
+      },
+      "date-0": {
+        "x": 25,
+        "y": 173.5,
+        "width": 149,
+        "height": 49
+      },
+      "amount": {
+        "x": 174,
+        "y": 173.5,
+        "width": 112,
+        "height": 49
+      },
+      "status-0": {
+        "x": 286,
+        "y": 173.5,
+        "width": 82,
+        "height": 49
+      },
+      "second-row": {
+        "x": 25,
+        "y": 222.5,
+        "width": 343,
+        "height": 65
+      },
+      "date-1": {
+        "x": 25,
+        "y": 222.5,
+        "width": 149,
+        "height": 65
+      },
+      "amount-1": {
+        "x": 174,
+        "y": 222.5,
+        "width": 112,
+        "height": 65
+      },
+      "status-1": {
+        "x": 286,
+        "y": 222.5,
+        "width": 82,
+        "height": 65
+      },
+      "row-2": {
+        "x": 25,
+        "y": 287.5,
+        "width": 343,
+        "height": 49
+      },
+      "date-2": {
+        "x": 25,
+        "y": 287.5,
+        "width": 149,
+        "height": 49
+      },
+      "amount-2": {
+        "x": 174,
+        "y": 287.5,
+        "width": 112,
+        "height": 49
+      },
+      "status-2": {
+        "x": 286,
+        "y": 287.5,
+        "width": 82,
+        "height": 49
+      },
+      "total": {
+        "x": 24,
+        "y": 356,
+        "width": 345,
+        "height": 20
+      }
+    },
+    "13": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "metrics": {
+        "x": 24,
+        "y": 120,
+        "width": 345,
+        "height": 146
+      },
+      "metric-image-0": {
+        "x": 24,
+        "y": 120,
+        "width": 164.5,
+        "height": 80
+      },
+      "metric-value": {
+        "x": 24,
+        "y": 212,
+        "width": 164.5,
+        "height": 28
+      },
+      "metric-label-0": {
+        "x": 24,
+        "y": 246,
+        "width": 164.5,
+        "height": 20
+      },
+      "metric-image-1": {
+        "x": 204.5,
+        "y": 120,
+        "width": 164.5,
+        "height": 80
+      },
+      "metric-value-1": {
+        "x": 204.5,
+        "y": 212,
+        "width": 164.5,
+        "height": 28
+      },
+      "metric-label-1": {
+        "x": 204.5,
+        "y": 246,
+        "width": 164.5,
+        "height": 20
+      },
+      "chart-title": {
+        "x": 24,
+        "y": 294,
+        "width": 345,
+        "height": 26
+      },
+      "chart": {
+        "x": 24,
+        "y": 332,
+        "width": 345,
+        "height": 160
+      },
+      "chart-caption": {
+        "x": 24,
+        "y": 502,
+        "width": 345,
+        "height": 20
+      }
+    },
+    "14": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "metrics": {
+        "x": 24,
+        "y": 120,
+        "width": 345,
+        "height": 146
+      },
+      "metric-image-0": {
+        "x": 24,
+        "y": 120,
+        "width": 164.5,
+        "height": 80
+      },
+      "metric-value": {
+        "x": 24,
+        "y": 212,
+        "width": 164.5,
+        "height": 28
+      },
+      "metric-label-0": {
+        "x": 24,
+        "y": 246,
+        "width": 164.5,
+        "height": 20
+      },
+      "metric-image-1": {
+        "x": 204.5,
+        "y": 120,
+        "width": 164.5,
+        "height": 80
+      },
+      "metric-value-1": {
+        "x": 204.5,
+        "y": 212,
+        "width": 164.5,
+        "height": 28
+      },
+      "metric-label-1": {
+        "x": 204.5,
+        "y": 246,
+        "width": 164.5,
+        "height": 20
+      },
+      "chart-title": {
+        "x": 24,
+        "y": 294,
+        "width": 345,
+        "height": 26
+      },
+      "chart": {
+        "x": 24,
+        "y": 332,
+        "width": 345,
+        "height": 160
+      },
+      "chart-caption": {
+        "x": 24,
+        "y": 502,
+        "width": 345,
+        "height": 20
+      }
+    },
+    "15": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "metrics": {
+        "x": 24,
+        "y": 120,
+        "width": 345,
+        "height": 146
+      },
+      "metric-image-0": {
+        "x": 24,
+        "y": 120,
+        "width": 164.5,
+        "height": 80
+      },
+      "metric-value": {
+        "x": 24,
+        "y": 212,
+        "width": 164.5,
+        "height": 28
+      },
+      "metric-label-0": {
+        "x": 24,
+        "y": 246,
+        "width": 164.5,
+        "height": 20
+      },
+      "metric-image-1": {
+        "x": 204.5,
+        "y": 120,
+        "width": 164.5,
+        "height": 80
+      },
+      "metric-value-1": {
+        "x": 204.5,
+        "y": 212,
+        "width": 164.5,
+        "height": 28
+      },
+      "metric-label-1": {
+        "x": 204.5,
+        "y": 246,
+        "width": 164.5,
+        "height": 20
+      },
+      "chart-title": {
+        "x": 24,
+        "y": 294,
+        "width": 345,
+        "height": 26
+      },
+      "chart": {
+        "x": 24,
+        "y": 332,
+        "width": 345,
+        "height": 160
+      },
+      "chart-caption": {
+        "x": 24,
+        "y": 502,
+        "width": 345,
+        "height": 20
+      }
+    },
+    "16": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "metrics": {
+        "x": 24,
+        "y": 120,
+        "width": 345,
+        "height": 146
+      },
+      "metric-image-0": {
+        "x": 24,
+        "y": 120,
+        "width": 164.5,
+        "height": 80
+      },
+      "metric-value": {
+        "x": 24,
+        "y": 224,
+        "width": 164.5,
+        "height": 28
+      },
+      "metric-label-0": {
+        "x": 24,
+        "y": 246,
+        "width": 164.5,
+        "height": 20
+      },
+      "metric-image-1": {
+        "x": 204.5,
+        "y": 120,
+        "width": 164.5,
+        "height": 80
+      },
+      "metric-value-1": {
+        "x": 204.5,
+        "y": 212,
+        "width": 164.5,
+        "height": 28
+      },
+      "metric-label-1": {
+        "x": 204.5,
+        "y": 246,
+        "width": 164.5,
+        "height": 20
+      },
+      "chart-title": {
+        "x": 24,
+        "y": 294,
+        "width": 345,
+        "height": 26
+      },
+      "chart": {
+        "x": 24,
+        "y": 332,
+        "width": 345,
+        "height": 160
+      },
+      "chart-caption": {
+        "x": 24,
+        "y": 502,
+        "width": 345,
+        "height": 20
+      }
+    },
+    "17": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "avatar": {
+        "x": 24,
+        "y": 88,
+        "width": 64,
+        "height": 64
+      },
+      "person-name": {
+        "x": 104,
+        "y": 98,
+        "width": 124.625,
+        "height": 24
+      },
+      "person-role": {
+        "x": 104,
+        "y": 122,
+        "width": 124.625,
+        "height": 20
+      },
+      "subject-label": {
+        "x": 24,
+        "y": 180,
+        "width": 345,
+        "height": 20
+      },
+      "subject": {
+        "x": 24,
+        "y": 208,
+        "width": 345,
+        "height": 50
+      },
+      "message-label": {
+        "x": 24,
+        "y": 276,
+        "width": 345,
+        "height": 20
+      },
+      "message": {
+        "x": 24,
+        "y": 304,
+        "width": 345,
+        "height": 124
+      },
+      "error": {
+        "x": 24,
+        "y": 438,
+        "width": 345,
+        "height": 20
+      },
+      "send": {
+        "x": 153.515625,
+        "y": 495,
+        "width": 85.96875,
+        "height": 24
+      }
+    },
+    "18": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "avatar": {
+        "x": 24,
+        "y": 88,
+        "width": 64,
+        "height": 64
+      },
+      "person-name": {
+        "x": 104,
+        "y": 98,
+        "width": 124.625,
+        "height": 24
+      },
+      "person-role": {
+        "x": 104,
+        "y": 122,
+        "width": 124.625,
+        "height": 20
+      },
+      "subject-label": {
+        "x": 24,
+        "y": 180,
+        "width": 345,
+        "height": 20
+      },
+      "subject": {
+        "x": 24,
+        "y": 208,
+        "width": 345,
+        "height": 50
+      },
+      "message-label": {
+        "x": 24,
+        "y": 276,
+        "width": 345,
+        "height": 20
+      },
+      "message": {
+        "x": 24,
+        "y": 304,
+        "width": 345,
+        "height": 76
+      },
+      "error": {
+        "x": 24,
+        "y": 390,
+        "width": 345,
+        "height": 20
+      },
+      "send": {
+        "x": 153.515625,
+        "y": 447,
+        "width": 85.96875,
+        "height": 24
+      }
+    },
+    "19": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "avatar": {
+        "x": 24,
+        "y": 88,
+        "width": 64,
+        "height": 64
+      },
+      "person-name": {
+        "x": 104,
+        "y": 98,
+        "width": 124.625,
+        "height": 24
+      },
+      "person-role": {
+        "x": 104,
+        "y": 122,
+        "width": 124.625,
+        "height": 20
+      },
+      "subject-label": {
+        "x": 24,
+        "y": 180,
+        "width": 345,
+        "height": 20
+      },
+      "subject": {
+        "x": 24,
+        "y": 208,
+        "width": 345,
+        "height": 50
+      },
+      "message-label": {
+        "x": 24,
+        "y": 276,
+        "width": 345,
+        "height": 20
+      },
+      "message": {
+        "x": 24,
+        "y": 304,
+        "width": 345,
+        "height": 124
+      },
+      "error": {
+        "x": 24,
+        "y": 438,
+        "width": 345,
+        "height": 20
+      },
+      "send": {
+        "x": 153.515625,
+        "y": 495,
+        "width": 85.96875,
+        "height": 24
+      }
+    },
+    "20": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "avatar": {
+        "x": 24,
+        "y": 88,
+        "width": 64,
+        "height": 64
+      },
+      "person-name": {
+        "x": 104,
+        "y": 98,
+        "width": 124.625,
+        "height": 24
+      },
+      "person-role": {
+        "x": 104,
+        "y": 122,
+        "width": 124.625,
+        "height": 20
+      },
+      "subject-label": {
+        "x": 24,
+        "y": 180,
+        "width": 345,
+        "height": 20
+      },
+      "subject": {
+        "x": 24,
+        "y": 208,
+        "width": 345,
+        "height": 50
+      },
+      "message-label": {
+        "x": 24,
+        "y": 276,
+        "width": 345,
+        "height": 20
+      },
+      "message": {
+        "x": 24,
+        "y": 304,
+        "width": 345,
+        "height": 124
+      },
+      "error": {
+        "x": 24,
+        "y": 438,
+        "width": 345,
+        "height": 20
+      },
+      "send": {
+        "x": 153.515625,
+        "y": 495,
+        "width": 85.96875,
+        "height": 24
+      }
+    },
+    "01": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "email-label": {
+        "x": 24,
+        "y": 124,
+        "width": 345,
+        "height": 20
+      },
+      "email": {
+        "x": 24,
+        "y": 152,
+        "width": 345,
+        "height": 50
+      },
+      "password-label": {
+        "x": 24,
+        "y": 220,
+        "width": 345,
+        "height": 20
+      },
+      "remember": {
+        "x": 54,
+        "y": 320,
+        "width": 107.109375,
+        "height": 24
+      },
+      "submit": {
+        "x": 24,
+        "y": 366,
+        "width": 345,
+        "height": 50
+      },
+      "submit-label": {
+        "x": 172.078125,
+        "y": 379,
+        "width": 48.84375,
+        "height": 24
+      },
+      "recover": {
+        "x": 24,
+        "y": 440,
+        "width": 345,
+        "height": 24
+      }
+    },
+    "02": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "email-label": {
+        "x": 24,
+        "y": 124,
+        "width": 345,
+        "height": 20
+      },
+      "email": {
+        "x": 24,
+        "y": 152,
+        "width": 345,
+        "height": 50
+      },
+      "password-label": {
+        "x": 24,
+        "y": 220,
+        "width": 345,
+        "height": 20
+      },
+      "remember": {
+        "x": 54,
+        "y": 320,
+        "width": 107.109375,
+        "height": 24
+      },
+      "submit": {
+        "x": 24,
+        "y": 366,
+        "width": 305,
+        "height": 50
+      },
+      "submit-label": {
+        "x": 152.078125,
+        "y": 379,
+        "width": 48.84375,
+        "height": 24
+      },
+      "recover": {
+        "x": 24,
+        "y": 440,
+        "width": 345,
+        "height": 24
+      }
+    },
+    "03": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "email-label": {
+        "x": 24,
+        "y": 124,
+        "width": 345,
+        "height": 20
+      },
+      "email": {
+        "x": 24,
+        "y": 152,
+        "width": 345,
+        "height": 50
+      },
+      "password-label": {
+        "x": 24,
+        "y": 220,
+        "width": 345,
+        "height": 20
+      },
+      "remember": {
+        "x": 54,
+        "y": 320,
+        "width": 99.296875,
+        "height": 24
+      },
+      "submit": {
+        "x": 24,
+        "y": 366,
+        "width": 345,
+        "height": 50
+      },
+      "submit-label": {
+        "x": 172.078125,
+        "y": 379,
+        "width": 48.84375,
+        "height": 24
+      },
+      "recover": {
+        "x": 24,
+        "y": 440,
+        "width": 345,
+        "height": 24
+      }
+    },
+    "04": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "email-label": {
+        "x": 24,
+        "y": 124,
+        "width": 345,
+        "height": 20
+      },
+      "email": {
+        "x": 24,
+        "y": 152,
+        "width": 345,
+        "height": 50
+      },
+      "password-label": {
+        "x": 24,
+        "y": 220,
+        "width": 345,
+        "height": 20
+      },
+      "remember": {
+        "x": 54,
+        "y": 320,
+        "width": 107.109375,
+        "height": 24
+      },
+      "submit": {
+        "x": 24,
+        "y": 366,
+        "width": 345,
+        "height": 50
+      },
+      "submit-label": {
+        "x": 172.078125,
+        "y": 379,
+        "width": 48.84375,
+        "height": 24
+      },
+      "recover": {
+        "x": 24,
+        "y": 440,
+        "width": 345,
+        "height": 24
+      }
+    },
+    "05": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "settings-panel": {
+        "x": 24,
+        "y": 124,
+        "width": 345,
+        "height": 196
+      },
+      "notification": {
+        "x": 44,
+        "y": 154,
+        "width": 93.796875,
+        "height": 24
+      },
+      "toggle": {
+        "x": 305,
+        "y": 153,
+        "width": 44,
+        "height": 26
+      },
+      "setting-second": {
+        "x": 44,
+        "y": 200,
+        "width": 305,
+        "height": 44
+      },
+      "sound": {
+        "x": 44,
+        "y": 210,
+        "width": 30.765625,
+        "height": 24
+      },
+      "theme": {
+        "x": 44,
+        "y": 266,
+        "width": 96.109375,
+        "height": 24
+      },
+      "privacy": {
+        "x": 24,
+        "y": 348,
+        "width": 345,
+        "height": 26
+      },
+      "privacy-copy": {
+        "x": 24,
+        "y": 386,
+        "width": 345,
+        "height": 20
+      },
+      "save": {
+        "x": 153.65625,
+        "y": 443,
+        "width": 85.671875,
+        "height": 24
+      }
+    },
+    "06": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "settings-panel": {
+        "x": 24,
+        "y": 124,
+        "width": 345,
+        "height": 220
+      },
+      "notification": {
+        "x": 44,
+        "y": 154,
+        "width": 93.796875,
+        "height": 24
+      },
+      "toggle": {
+        "x": 305,
+        "y": 153,
+        "width": 44,
+        "height": 26
+      },
+      "setting-second": {
+        "x": 44,
+        "y": 212,
+        "width": 305,
+        "height": 44
+      },
+      "sound": {
+        "x": 44,
+        "y": 222,
+        "width": 30.765625,
+        "height": 24
+      },
+      "theme": {
+        "x": 44,
+        "y": 290,
+        "width": 96.109375,
+        "height": 24
+      },
+      "privacy": {
+        "x": 24,
+        "y": 372,
+        "width": 345,
+        "height": 26
+      },
+      "privacy-copy": {
+        "x": 24,
+        "y": 410,
+        "width": 345,
+        "height": 20
+      },
+      "save": {
+        "x": 153.65625,
+        "y": 467,
+        "width": 85.671875,
+        "height": 24
+      }
+    },
+    "07": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "settings-panel": {
+        "x": 24,
+        "y": 124,
+        "width": 345,
+        "height": 196
+      },
+      "notification": {
+        "x": 44,
+        "y": 154,
+        "width": 93.796875,
+        "height": 24
+      },
+      "toggle": {
+        "x": 305,
+        "y": 153,
+        "width": 44,
+        "height": 26
+      },
+      "setting-second": {
+        "x": 44,
+        "y": 200,
+        "width": 305,
+        "height": 44
+      },
+      "sound": {
+        "x": 44,
+        "y": 210,
+        "width": 30.765625,
+        "height": 24
+      },
+      "theme": {
+        "x": 44,
+        "y": 266,
+        "width": 96.109375,
+        "height": 24
+      },
+      "privacy": {
+        "x": 24,
+        "y": 348,
+        "width": 345,
+        "height": 26
+      },
+      "privacy-copy": {
+        "x": 24,
+        "y": 386,
+        "width": 345,
+        "height": 20
+      },
+      "save": {
+        "x": 153.65625,
+        "y": 443,
+        "width": 85.671875,
+        "height": 24
+      }
+    },
+    "08": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "settings-panel": {
+        "x": 24,
+        "y": 124,
+        "width": 345,
+        "height": 196
+      },
+      "notification": {
+        "x": 44,
+        "y": 154,
+        "width": 93.796875,
+        "height": 24
+      },
+      "toggle": {
+        "x": 305,
+        "y": 153,
+        "width": 44,
+        "height": 26
+      },
+      "setting-second": {
+        "x": 44,
+        "y": 200,
+        "width": 305,
+        "height": 44
+      },
+      "sound": {
+        "x": 44,
+        "y": 210,
+        "width": 30.765625,
+        "height": 24
+      },
+      "theme": {
+        "x": 44,
+        "y": 266,
+        "width": 96.109375,
+        "height": 24
+      },
+      "privacy": {
+        "x": 24,
+        "y": 348,
+        "width": 345,
+        "height": 26
+      },
+      "privacy-copy": {
+        "x": 24,
+        "y": 386,
+        "width": 345,
+        "height": 20
+      },
+      "save": {
+        "x": 153.65625,
+        "y": 443,
+        "width": 85.671875,
+        "height": 24
+      }
+    },
+    "09": {
+      "heading": {
+        "x": 24,
+        "y": 30,
+        "width": 345,
+        "height": 34
+      },
+      "intro": {
+        "x": 24,
+        "y": 76,
+        "width": 345,
+        "height": 20
+      },
+      "th-date": {
+        "x": 25,
+        "y": 125,
+        "width": 149,
+        "height": 48.5
+      },
+      "th-amount": {
+        "x": 174,
+        "y": 125,
+        "width": 112,
+        "height": 48.5
+      },
+      "th-state": {
+        "x": 286,
+        "y": 125,
+        "width": 82,
+        "height": 48.5
+      },
+      "row-0": {
+        "x": 25,
+        "y": 173.5,
+        "width": 343,
+        "height": 49
+      },
+      "date-0": {
+        "x": 25,
+        "y": 173.5,
+        "width": 149,
+        "height": 49
+      },
+      "amount": {
+        "x": 174,
+        "y": 173.5,
+        "width": 112,
+        "height": 49
+      },
+      "status-0": {
+        "x": 286,
+        "y": 173.5,
+        "width": 82,
+        "height": 49
+      },
+      "second-row": {
+        "x": 25,
+        "y": 222.5,
+        "width": 343,
+        "height": 49
+      },
+      "date-1": {
+        "x": 25,
+        "y": 222.5,
+        "width": 149,
+        "height": 49
+      },
+      "amount-1": {
+        "x": 174,
+        "y": 222.5,
+        "width": 112,
+        "height": 49
+      },
+      "status-1": {
+        "x": 286,
+        "y": 222.5,
+        "width": 82,
+        "height": 49
+      },
+      "row-2": {
+        "x": 25,
+        "y": 271.5,
+        "width": 343,
+        "height": 49
+      },
+      "date-2": {
+        "x": 25,
+        "y": 271.5,
+        "width": 149,
+        "height": 49
+      },
+      "amount-2": {
+        "x": 174,
+        "y": 271.5,
+        "width": 112,
+        "height": 49
+      },
+      "status-2": {
+        "x": 286,
+        "y": 271.5,
+        "width": 82,
+        "height": 49
+      },
+      "total": {
+        "x": 24,
+        "y": 340,
+        "width": 345,
+        "height": 20
+      }
+    }
+  }
+}

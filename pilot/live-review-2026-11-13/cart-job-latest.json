@@ -1,0 +1,47 @@
+{
+  "id": "6d7d8dc8-2435-4d91-ac3e-79fa856c071a",
+  "status": "error",
+  "message": "Загрузка страницы входа: TIMEOUT.",
+  "stages": [
+    {
+      "at": "2026-11-13T00:51:13.981Z",
+      "message": "Запуск фонового браузера · chromium"
+    },
+    {
+      "at": "2026-11-13T00:51:14.478Z",
+      "message": "Совместимая загрузка HTTPS · только домен сборки"
+    },
+    {
+      "at": "2026-11-13T00:51:14.480Z",
+      "message": "Подключение к сборке"
+    },
+    {
+      "at": "2026-11-13T00:51:26.483Z",
+      "message": "Повтор подключения 2/3 · новый процесс браузера"
+    },
+    {
+      "at": "2026-11-13T00:51:27.495Z",
+      "message": "Загрузка страницы входа"
+    }
+  ],
+  "network": [
+    {
+      "method": "GET",
+      "path": "/cart",
+      "type": "document",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/cart",
+      "type": "document",
+      "status": 302
+    },
+    {
+      "method": "GET",
+      "path": "/access",
+      "type": "document",
+      "error": "BUILD_NETWORK_TIMEOUT"
+    }
+  ]
+}

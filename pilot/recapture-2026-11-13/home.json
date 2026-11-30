@@ -1,0 +1,209 @@
+{
+  "height": 760,
+  "images": [],
+  "textBlocks": [
+    {
+      "height": 22,
+      "id": "dom-0",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 16,
+        "fontWeight": 600
+      },
+      "text": "Stars Coffee",
+      "width": 221,
+      "x": 82.25569915771484,
+      "y": 4
+    },
+    {
+      "height": 18,
+      "id": "dom-1",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 12,
+        "fontWeight": 500
+      },
+      "text": "г. Москва, пр. Кутузовский, д. 32, к.1",
+      "width": 265,
+      "x": 60.25570297241211,
+      "y": 26
+    },
+    {
+      "height": 18,
+      "id": "dom-2",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 600
+      },
+      "text": "Мои заказы",
+      "width": 253,
+      "x": 76.25569915771484,
+      "y": 85
+    },
+    {
+      "height": 18,
+      "id": "dom-3",
+      "style": {
+        "color": "#ffffff",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Для вас",
+      "width": 49.648433685302734,
+      "x": 24.42757797241211,
+      "y": 609
+    },
+    {
+      "height": 18,
+      "id": "dom-4",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Кофе",
+      "width": 33.82032012939453,
+      "x": 114.34163665771484,
+      "y": 609
+    },
+    {
+      "height": 18,
+      "id": "dom-5",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Авторское",
+      "width": 67.5234375,
+      "x": 188.25570678710935,
+      "y": 609
+    },
+    {
+      "height": 18,
+      "id": "dom-6",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Фраппе",
+      "width": 50.4140625,
+      "x": 287.7791442871094,
+      "y": 609
+    },
+    {
+      "height": 20,
+      "id": "dom-7",
+      "style": {
+        "color": "#ffffff",
+        "fontFamily": "sbsans",
+        "fontSize": 12,
+        "fontWeight": 500
+      },
+      "text": "new",
+      "width": 23.8515625,
+      "x": 32.25570297241211,
+      "y": 684
+    },
+    {
+      "height": 20,
+      "id": "dom-8",
+      "style": {
+        "color": "#ffffff",
+        "fontFamily": "sbsans",
+        "fontSize": 12,
+        "fontWeight": 500
+      },
+      "text": "-5%",
+      "width": 23.390625,
+      "x": 32.25570297241211,
+      "y": 712
+    },
+    {
+      "height": 22.5,
+      "id": "dom-9",
+      "style": {
+        "fontFamily": "sbsansdisplay",
+        "fontSize": 15,
+        "fontWeight": 600
+      },
+      "text": "Поиск",
+      "width": 46.3828125,
+      "x": 188.87289428710935,
+      "y": 698.75
+    }
+  ],
+  "textCaptureLimited": true,
+  "texts": [
+    {
+      "height": 22,
+      "width": 221,
+      "x": 82.25569915771484,
+      "y": 4
+    },
+    {
+      "height": 18,
+      "width": 265,
+      "x": 60.25570297241211,
+      "y": 26
+    },
+    {
+      "height": 18,
+      "width": 253,
+      "x": 76.25569915771484,
+      "y": 85
+    },
+    {
+      "height": 18,
+      "width": 49.648433685302734,
+      "x": 24.42757797241211,
+      "y": 609
+    },
+    {
+      "height": 18,
+      "width": 33.82032012939453,
+      "x": 114.34163665771484,
+      "y": 609
+    },
+    {
+      "height": 18,
+      "width": 67.5234375,
+      "x": 188.25570678710935,
+      "y": 609
+    },
+    {
+      "height": 18,
+      "width": 50.4140625,
+      "x": 287.7791442871094,
+      "y": 609
+    },
+    {
+      "height": 20,
+      "width": 23.8515625,
+      "x": 32.25570297241211,
+      "y": 684
+    },
+    {
+      "height": 20,
+      "width": 23.390625,
+      "x": 32.25570297241211,
+      "y": 712
+    },
+    {
+      "height": 22.5,
+      "width": 46.3828125,
+      "x": 188.87289428710935,
+      "y": 698.75
+    }
+  ],
+  "title": "Crossover",
+  "width": 393
+}

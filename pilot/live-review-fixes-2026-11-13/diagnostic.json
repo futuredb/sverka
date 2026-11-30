@@ -1,0 +1,468 @@
+{
+  "items": [
+    {
+      "imageDiagnostics": [
+        {
+          "tag": "DIV",
+          "cls": "flex flex-col gap-0 items-stretch justify-start relative shrink-0 bg-[linear-gradient(to_bottom,var(--background-header)_50%,var(--background)_50%)]",
+          "rect": {
+            "x": 0,
+            "y": 140,
+            "width": 393,
+            "height": 440
+          },
+          "painted": true,
+          "background": "linear-gradient(rgb(241, 241, 241) 50%, rgb(255, 255, 255) 50%)",
+          "html": "<div class=\"flex flex-col gap-0 items-stretch justify-start relative shrink-0 bg-[linear-gradient(to_bottom,var(--background-header)_50%,var(--background)_50%)]\" data-catalog-hero=\"true\"><section aria-label=\"Предложение торговой точки\" aria-busy=\"false\" class=\"relative isolate w-full overflow-hidden rounded-[20px] bg-background aspect-[393/440]\"><div class=\"absolute inset-0 overflow-hidden\"><div class=\"flex h-full touch-pan-y\" style=\"transform: translate3d(0px, 0px, 0px);\"><div class=\"relative min-w-0 flex-[0_0_100%]\"><div class=\"overflow-hidden flex items-center justify-center bg-image-placeholder absolute inset-0\"><img alt=\"Предложение Stars Coffee\" loading=\"eager\" fetchpriority=\"high\" draggable=\"false\" class=\"w-full h-full transition-opacity duration-150 ease-in-out opacity-100 object-cover\" src=\"/assets/stars-banner-v2-BJvjeCzw.webp\" style=\"visibility: visible;\"></div><button aria-label=\"Открыть товар из баннера\" type=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all disabled:opacity-50 disabled:pointer-events-none select-none touch-manipulation bg-transparent text-base absolute inset-0 size-full rounded-[20px] p-0 active:scale-100 a",
+          "parent": "<div class=\"shrink-0 bg-background-header\"><div class=\"bg-background-header px-4 pb-4\"><button aria-label=\"Мои заказы\" type=\"button\" class=\"inline-flex items-center whitespace-nowrap transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none select-none touch-manipulation text-base h-[60px] w-full shrink-0 justify-start gap-3 rounded-[10px] p-2 bg-background text-content dark:bg-background-secondary focus-visible:ring-2 focus-visible:ring-ring\"><span class=\"flex size-11 shrink-0 items-center justify-center rounded-lg bg-field\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"24\" height=\"24\" fill=\"none\" aria-hidden=\"true\" class=\"size-6 text-content\"><rect id=\"icon 24px\" width=\"24\" height=\"24\" x=\"0\" y=\"0\"></rect><path id=\"Subtract\" d=\"M18.7837 5.1275C17.6202 4 15.7734 4 12.08 4L11.92 4C8.22656 4 6.37984 4 5.21634 5.1275C5.18626 5.15664 5.15664 5.18626 5.1275 5.21634C4 6.37984 4 8.22656 4 11.92L4 12.08C4 15.7735 4 17.6202 5.1275 18.7837C5.15664 18.8137 5.18626 18.8434 5.21634 18.8725C6.37982 20 8.22656 20 11.92 20L12.08 20C15.7734 20 17.6202 20 18.7837 18.8725C18.8137 18.8434 18.8434 18.8137 18.8725 18.7837C20 17.6202 20 15.7734 20 12.08L20 11.92C20 8.22658 20 6.37986 18.8725 5.21634C18.8434 5.18626 18.8137 5.15664 18.7837 5.1275ZM15.5355 11.7355C16.5118 10.7592 17 9.58066 17 8.19996C17 7.53328 16.6667 7.19996 16 7.19996C15.3333 7.19996 15 7.53328 15 8.19996C15 9.02838 14.7071 9.73548 14.1213 10.3213C13.5355 10.9071 12.8284 11.2 12 11.2C11.1716 11.2 10.4645 10.9071 9.87868 10.3213C9.2929 9.73548 9 9.02838 9 8.19996C9 7.53328 8.66666 7.19996 8 7.19996C7.33334 7.19996 7 7.53328 7 8.19996C7 9.5806"
+        },
+        {
+          "tag": "IMG",
+          "cls": "w-full h-full transition-opacity duration-150 ease-in-out opacity-100 object-cover",
+          "rect": {
+            "x": 0,
+            "y": 140,
+            "width": 393,
+            "height": 440
+          },
+          "painted": false,
+          "background": "none",
+          "html": "<img alt=\"Предложение Stars Coffee\" loading=\"eager\" fetchpriority=\"high\" draggable=\"false\" class=\"w-full h-full transition-opacity duration-150 ease-in-out opacity-100 object-cover\" src=\"/assets/stars-banner-v2-BJvjeCzw.webp\" style=\"visibility: visible;\">",
+          "parent": "<div class=\"overflow-hidden flex items-center justify-center bg-image-placeholder absolute inset-0\"><img alt=\"Предложение Stars Coffee\" loading=\"eager\" fetchpriority=\"high\" draggable=\"false\" class=\"w-full h-full transition-opacity duration-150 ease-in-out opacity-100 object-cover\" src=\"/assets/stars-banner-v2-BJvjeCzw.webp\" style=\"visibility: visible;\"></div>"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex flex-col gap-0 items-stretch justify-start sticky! top-0 z-20 w-full rounded-t-[20px] pointer-events-none mt-1 h-[76px] shrink-0 pb-5 bg-[linear-gradient(to_bottom,var(--background)_calc(100%_-_24px),transparent_calc(100%_-_8px))] transform-gpu [backface-visibility:hidden]",
+          "rect": {
+            "x": 0,
+            "y": 584,
+            "width": 393,
+            "height": 76
+          },
+          "painted": true,
+          "background": "linear-gradient(rgb(255, 255, 255) calc(100% - 24px), rgba(0, 0, 0, 0) calc(100% - 8px))",
+          "html": "<div class=\"flex flex-col gap-0 items-stretch justify-start sticky! top-0 z-20 w-full rounded-t-[20px] pointer-events-none mt-1 h-[76px] shrink-0 pb-5 bg-[linear-gradient(to_bottom,var(--background)_calc(100%_-_24px),transparent_calc(100%_-_8px))] transform-gpu [backface-visibility:hidden]\" id=\"category-sticky-header\"><div class=\"flex flex-row gap-2 items-center justify-start pointer-events-auto h-full overflow-x-auto overflow-y-hidden px-4 pt-4 pb-1\"><div class=\"animate-content-fade-in shrink-0\"><button type=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none select-none touch-manipulation text-base shadow-[0_2px_6px_rgba(0,0,0,0.06)] h-9 min-w-[74px] rounded-[10px] px-3 bg-background-chip-category-selected text-content-inverted\"><span class=\"font-sb-sans text-[13px] font-medium leading-[18px] tracking-[-0.023em] max-[321px]:text-[12px] max-[321px]:leading-[16px]\">Для вас</span></button></div><div class=\"animate-content-fade-in shrink-0\"><button type=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all active:scale-95 disabled:opacit",
+          "parent": "<div class=\"flow-root rounded-t-[20px] bg-background group-has-[[data-catalog-hero]]/catalog:rounded-none\"><div class=\"flex flex-col gap-0 items-stretch justify-start sticky! top-0 z-20 w-full rounded-t-[20px] pointer-events-none mt-1 h-[76px] shrink-0 pb-5 bg-[linear-gradient(to_bottom,var(--background)_calc(100%_-_24px),transparent_calc(100%_-_8px))] transform-gpu [backface-visibility:hidden]\" id=\"category-sticky-header\"><div class=\"flex flex-row gap-2 items-center justify-start pointer-events-auto h-full overflow-x-auto overflow-y-hidden px-4 pt-4 pb-1\"><div class=\"animate-content-fade-in shrink-0\"><button type=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none select-none touch-manipulation text-base shadow-[0_2px_6px_rgba(0,0,0,0.06)] h-9 min-w-[74px] rounded-[10px] px-3 bg-background-chip-category-selected text-content-inverted\"><span class=\"font-sb-sans text-[13px] font-medium leading-[18px] tracking-[-0.023em] max-[321px]:text-[12px] max-[321px]:leading-[16px]\">Для вас</span></button></div><div class=\"animate-content-fade-in shrink-0\"><button type=\"button\" class=\"inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none select-none touch-manipulation text-base bg-background-chip-category text-content shadow-[0_2px_6px_rgba(0,0,0,0.06)] h-9 min-w-[74px] rounded-[10px] px-3\"><span class=\"font-sb-sans text-[13px] font-medium leading-[18px] tracking-[-0.023em] max-[321px]:text-[12px] max-[321px]:leading-[16px]\">Кофе</span></button></div><div class=\"animate-content-fade-in shri"
+        },
+        {
+          "tag": "IMG",
+          "cls": "transition-opacity duration-150 ease-in-out opacity-100 size-full object-cover",
+          "rect": {
+            "x": 16,
+            "y": 670,
+            "width": 176.5,
+            "height": 176.5
+          },
+          "painted": false,
+          "background": "none",
+          "html": "<img alt=\"Латте Крем-Брюле с Бананом\" loading=\"lazy\" fetchpriority=\"auto\" draggable=\"false\" class=\"transition-opacity duration-150 ease-in-out opacity-100 size-full object-cover\" src=\"https://global.s3.cloud.ru/b2b.image/034b514c-fbe4-4d77-a26d-b6fde640ce42.png\" style=\"visibility: visible;\">",
+          "parent": "<div class=\"flex items-center justify-center relative aspect-square w-full overflow-hidden bg-product-image text-product-image-content rounded-[20px]\"><img alt=\"Латте Крем-Брюле с Бананом\" loading=\"lazy\" fetchpriority=\"auto\" draggable=\"false\" class=\"transition-opacity duration-150 ease-in-out opacity-100 size-full object-cover\" src=\"https://global.s3.cloud.ru/b2b.image/034b514c-fbe4-4d77-a26d-b6fde640ce42.png\" style=\"visibility: visible;\"></div>"
+        },
+        {
+          "tag": "IMG",
+          "cls": "transition-opacity duration-150 ease-in-out opacity-100 size-full object-cover",
+          "rect": {
+            "x": 200.5,
+            "y": 670,
+            "width": 176.5,
+            "height": 176.5
+          },
+          "painted": false,
+          "background": "none",
+          "html": "<img alt=\"Латте Кленовый Тарт с Соленой Карамелью\" loading=\"lazy\" fetchpriority=\"auto\" draggable=\"false\" class=\"transition-opacity duration-150 ease-in-out opacity-100 size-full object-cover\" src=\"https://global.s3.cloud.ru/b2b.image/29a04741-f8d7-4fcc-b213-80aa79c0d0bb.png\" style=\"visibility: visible;\">",
+          "parent": "<div class=\"flex items-center justify-center relative aspect-square w-full overflow-hidden bg-product-image text-product-image-content rounded-[20px]\"><img alt=\"Латте Кленовый Тарт с Соленой Карамелью\" loading=\"lazy\" fetchpriority=\"auto\" draggable=\"false\" class=\"transition-opacity duration-150 ease-in-out opacity-100 size-full object-cover\" src=\"https://global.s3.cloud.ru/b2b.image/29a04741-f8d7-4fcc-b213-80aa79c0d0bb.png\" style=\"visibility: visible;\"></div>"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex flex-row items-center justify-center fixed inset-x-0 bottom-0 z-50 gap-3 px-4 pt-5 pb-[calc(var(--safe-area-bottom)+20px)] pointer-events-none bg-[linear-gradient(to_top,var(--background),transparent_50%)]",
+          "rect": {
+            "x": 0,
+            "y": 660,
+            "width": 393,
+            "height": 100
+          },
+          "painted": true,
+          "background": "linear-gradient(to top, rgb(255, 255, 255), rgba(0, 0, 0, 0) 50%)",
+          "html": "<div class=\"flex flex-row items-center justify-center fixed inset-x-0 bottom-0 z-50 gap-3 px-4 pt-5 pb-[calc(var(--safe-area-bottom)+20px)] pointer-events-none bg-[linear-gradient(to_top,var(--background),transparent_50%)]\"><button aria-label=\"Поиск\" type=\"button\" class=\"inline-flex items-center gap-2 whitespace-nowrap transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none select-none touch-manipulation text-base h-[60px] shrink-0 rounded-[100px] p-[18px] w-[121px] justify-between pointer-events-auto bg-button-neutral text-button-neutral-secondary shadow-[0_8px_25px_-2px_rgba(0,0,0,0.23)]\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\" class=\"size-6 shrink-0 text-button-neutral-content opacity-[0.32]\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M11 3C15.4183 3 19 6.58172 19 11C19 12.667 18.4885 14.2137 17.6162 15.4951L20.0605 17.9395L20.1641 18.0537C20.6442 18.6429 20.6096 19.5115 20.0605 20.0605C19.5115 20.6096 18.6429 20.6442 18.0537 20.1641L17.9395 20.0605L15.4951 17.6162C14.2137 18.4885 12.667 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3ZM11 5C7.68629 5 5 7.68629 5 11C5 14.3137 7.68629 17 1",
+          "parent": "<div class=\"flex flex-col gap-0 items-stretch justify-start h-dvh overflow-hidden bg-background-header\"><div class=\"flex flex-col gap-0 items-stretch justify-start shrink-0 pt-[calc(var(--safe-area-top)+4px)] pb-5 bg-background-header\"><div class=\"flex flex-col gap-0 items-stretch justify-start relative h-10 px-16\" role=\"banner\"><button type=\"button\" aria-label=\"Закрыть\" class=\"inline-flex items-center justify-center text-content transition-transform active:scale-95 absolute left-4 top-2 z-10 size-6 p-0\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\"><desc>\n\t\t\tCreated with Pixso.\n\t</desc><defs><clipPath id=\"clip3228_44156\"><rect width=\"24\" height=\"24\" fill=\"white\" fill-opacity=\"0\"></rect></clipPath></defs><g clip-path=\"url(#clip3228_44156)\"><path d=\"M18.3 5.71C17.91 5.32 17.28 5.32 16.89 5.71L12 10.59L7.11 5.7C6.72 5.31 6.08 5.31 5.7 5.7C5.31 6.09 5.31 6.72 5.7 7.11L10.58 12L5.7 16.89C5.31 17.28 5.31 17.91 5.7 18.3C6.08 18.69 6.72 18.69 7.11 18.3L12 13.41L16.89 18.3C17.28 18.69 17.91 18.69 18.3 18.3C18.69 17.91 18.69 17.28 18.3 16.89L13.41 12L18.3 7.11C18.68 6.72 18.68 6.09 18.3 5.71Z\" fill=\"currentColor\" fill-opacity=\"1\" fill-rule=\"evenodd\"></path></g></svg></button><div class=\"flex flex-col gap-0 items-stretch justify-start min-w-0\"><div class=\"flex flex-row gap-0 items-center justify-start relative h-[22px] min-w-0\"><div class=\"min-w-0 flex-1 px-[22px]\"><span title=\"Stars Coffee\" class=\"font-sb-sans text-[16px] font-semibold leading-[1.28] tracking-[-0.025em] block h-[22px] w-full truncate text-center text-content\">Stars Coffee</span></div><button aria-label=\"Сменить торговую точ"
+        }
+      ],
+      "metadataVersion": 3,
+      "images": [],
+      "texts": [
+        {
+          "x": 147.78125,
+          "y": 4,
+          "width": 97.421875,
+          "height": 20
+        },
+        {
+          "x": 85.59375,
+          "y": 27,
+          "width": 221.796875,
+          "height": 15
+        },
+        {
+          "x": 80,
+          "y": 85,
+          "width": 77.84375,
+          "height": 17
+        },
+        {
+          "x": 28.171875,
+          "y": 609,
+          "width": 49.65625,
+          "height": 17
+        },
+        {
+          "x": 118.078125,
+          "y": 609,
+          "width": 33.828125,
+          "height": 17
+        },
+        {
+          "x": 192,
+          "y": 609,
+          "width": 67.53125,
+          "height": 17
+        },
+        {
+          "x": 291.53125,
+          "y": 609,
+          "width": 50.421875,
+          "height": 17
+        },
+        {
+          "x": 36,
+          "y": 686,
+          "width": 23.859375,
+          "height": 15
+        },
+        {
+          "x": 36,
+          "y": 714,
+          "width": 23.390625,
+          "height": 15
+        },
+        {
+          "x": 192.609375,
+          "y": 699.75,
+          "width": 46.390625,
+          "height": 19
+        }
+      ],
+      "textBlocks": [
+        {
+          "style": {
+            "fontSize": 16,
+            "fontFamily": "sbsans",
+            "fontWeight": 600,
+            "color": "#000000"
+          },
+          "layoutBox": {
+            "x": 86,
+            "y": 4,
+            "width": 221,
+            "height": 22
+          },
+          "id": "dom-0",
+          "x": 147.78125,
+          "y": 4,
+          "width": 97.421875,
+          "height": 20,
+          "text": "Stars Coffee",
+          "lines": [
+            {
+              "x": 147.78125,
+              "y": 4,
+              "width": 97.421875,
+              "height": 20,
+              "text": "Stars Coffee"
+            }
+          ]
+        },
+        {
+          "style": {
+            "fontSize": 12,
+            "fontFamily": "sbsans",
+            "fontWeight": 500
+          },
+          "layoutBox": {
+            "x": 64,
+            "y": 26,
+            "width": 265,
+            "height": 18
+          },
+          "id": "dom-1",
+          "x": 85.59375,
+          "y": 27,
+          "width": 221.796875,
+          "height": 15,
+          "text": "г. Москва, пр. Кутузовский, д. 32, к.1",
+          "lines": [
+            {
+              "x": 85.59375,
+              "y": 27,
+              "width": 221.796875,
+              "height": 15,
+              "text": "г. Москва, пр. Кутузовский, д. 32, к.1"
+            }
+          ]
+        },
+        {
+          "style": {
+            "fontSize": 13,
+            "fontFamily": "sbsans",
+            "fontWeight": 600,
+            "color": "#000000"
+          },
+          "layoutBox": {
+            "x": 80,
+            "y": 85,
+            "width": 253,
+            "height": 18
+          },
+          "id": "dom-2",
+          "x": 80,
+          "y": 85,
+          "width": 77.84375,
+          "height": 17,
+          "text": "Мои заказы",
+          "lines": [
+            {
+              "x": 80,
+              "y": 85,
+              "width": 77.84375,
+              "height": 17,
+              "text": "Мои заказы"
+            }
+          ]
+        },
+        {
+          "style": {
+            "fontSize": 13,
+            "fontFamily": "sbsans",
+            "fontWeight": 500,
+            "color": "#ffffff"
+          },
+          "layoutBox": {
+            "x": 28.171875,
+            "y": 609,
+            "width": 49.65625,
+            "height": 18
+          },
+          "id": "dom-3",
+          "x": 28.171875,
+          "y": 609,
+          "width": 49.65625,
+          "height": 17,
+          "text": "Для вас",
+          "lines": [
+            {
+              "x": 28.171875,
+              "y": 609,
+              "width": 49.65625,
+              "height": 17,
+              "text": "Для вас"
+            }
+          ]
+        },
+        {
+          "style": {
+            "fontSize": 13,
+            "fontFamily": "sbsans",
+            "fontWeight": 500,
+            "color": "#000000"
+          },
+          "layoutBox": {
+            "x": 118.078125,
+            "y": 609,
+            "width": 33.828125,
+            "height": 18
+          },
+          "id": "dom-4",
+          "x": 118.078125,
+          "y": 609,
+          "width": 33.828125,
+          "height": 17,
+          "text": "Кофе",
+          "lines": [
+            {
+              "x": 118.078125,
+              "y": 609,
+              "width": 33.828125,
+              "height": 17,
+              "text": "Кофе"
+            }
+          ]
+        },
+        {
+          "style": {
+            "fontSize": 13,
+            "fontFamily": "sbsans",
+            "fontWeight": 500,
+            "color": "#000000"
+          },
+          "layoutBox": {
+            "x": 192,
+            "y": 609,
+            "width": 67.53125,
+            "height": 18
+          },
+          "id": "dom-5",
+          "x": 192,
+          "y": 609,
+          "width": 67.53125,
+          "height": 17,
+          "text": "Авторское",
+          "lines": [
+            {
+              "x": 192,
+              "y": 609,
+              "width": 67.53125,
+              "height": 17,
+              "text": "Авторское"
+            }
+          ]
+        },
+        {
+          "style": {
+            "fontSize": 13,
+            "fontFamily": "sbsans",
+            "fontWeight": 500,
+            "color": "#000000"
+          },
+          "layoutBox": {
+            "x": 291.53125,
+            "y": 609,
+            "width": 50.421875,
+            "height": 18
+          },
+          "id": "dom-6",
+          "x": 291.53125,
+          "y": 609,
+          "width": 50.421875,
+          "height": 17,
+          "text": "Фраппе",
+          "lines": [
+            {
+              "x": 291.53125,
+              "y": 609,
+              "width": 50.421875,
+              "height": 17,
+              "text": "Фраппе"
+            }
+          ]
+        },
+        {
+          "style": {
+            "fontSize": 12,
+            "fontFamily": "sbsans",
+            "fontWeight": 500,
+            "color": "#ffffff"
+          },
+          "layoutBox": {
+            "x": 36,
+            "y": 684,
+            "width": 23.859375,
+            "height": 20
+          },
+          "id": "dom-7",
+          "x": 36,
+          "y": 686,
+          "width": 23.859375,
+          "height": 15,
+          "text": "new",
+          "lines": [
+            {
+              "x": 36,
+              "y": 686,
+              "width": 23.859375,
+              "height": 15,
+              "text": "new"
+            }
+          ]
+        },
+        {
+          "style": {
+            "fontSize": 12,
+            "fontFamily": "sbsans",
+            "fontWeight": 500,
+            "color": "#ffffff"
+          },
+          "layoutBox": {
+            "x": 36,
+            "y": 712,
+            "width": 23.390625,
+            "height": 20
+          },
+          "id": "dom-8",
+          "x": 36,
+          "y": 714,
+          "width": 23.390625,
+          "height": 15,
+          "text": "-5%",
+          "lines": [
+            {
+              "x": 36,
+              "y": 714,
+              "width": 23.390625,
+              "height": 15,
+              "text": "-5%"
+            }
+          ]
+        },
+        {
+          "style": {
+            "fontSize": 15,
+            "fontFamily": "sbsansdisplay",
+            "fontWeight": 600
+          },
+          "layoutBox": {
+            "x": 192.609375,
+            "y": 698.75,
+            "width": 46.390625,
+            "height": 22.5
+          },
+          "id": "dom-9",
+          "x": 192.609375,
+          "y": 699.75,
+          "width": 46.390625,
+          "height": 19,
+          "text": "Поиск",
+          "lines": [
+            {
+              "x": 192.609375,
+              "y": 699.75,
+              "width": 46.390625,
+              "height": 19,
+              "text": "Поиск"
+            }
+          ]
+        }
+      ],
+      "textCaptureLimited": false,
+      "title": "Crossover",
+      "headings": [],
+      "id": "84957d76-eb7c-4c26-bd96-de986b83b231",
+      "filename": "84957d76-eb7c-4c26-bd96-de986b83b231.png",
+      "name": "Crossover",
+      "source": "url",
+      "url": "https://crossover-studio.online/",
+      "startUrl": "https://crossover-studio.online/",
+      "replayActions": [],
+      "width": 393,
+      "height": 760,
+      "steps": [],
+      "browserEngine": "chromium",
+      "transport": "compatible-https",
+      "capturedAt": "2026-11-13T14:03:04.058Z"
+    }
+  ],
+  "events": [],
+  "blocked": [],
+  "limited": false,
+  "attempts": 1,
+  "browserEngine": "chromium",
+  "transport": "compatible-https"
+}

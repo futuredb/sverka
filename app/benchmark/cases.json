@@ -1,0 +1,172 @@
+[
+  {
+    "id": "01",
+    "screen": "home",
+    "title": "Главная без изменений",
+    "control": true,
+    "change": {},
+    "expected": "Ошибок нет"
+  },
+  {
+    "id": "02",
+    "screen": "search",
+    "title": "Другие изображения и имя того же шрифта",
+    "control": true,
+    "change": {
+      "art": "b",
+      "fontAlias": true
+    },
+    "expected": "Допустимая замена содержимого изображений и SB Sans Text → sbsans; ошибок нет"
+  },
+  {
+    "id": "03",
+    "screen": "home",
+    "title": "Баннер выше на 40 px",
+    "change": {
+      "css": ".hero{height:300px}"
+    },
+    "target": "hero",
+    "expected": "Высота баннера 260 → 300 px; следующие блоки сдвигаются вниз",
+    "diagnostic": "geometry",
+    "property": "Высота",
+    "allow": [
+      "geometry"
+    ]
+  },
+  {
+    "id": "04",
+    "screen": "home",
+    "title": "Увеличен промежуток категорий",
+    "change": {
+      "css": ".tabs{gap:20px}"
+    },
+    "target": "tabs",
+    "expected": "Промежуток кнопок 8 → 20 px; следующие категории сдвигаются вправо",
+    "diagnostic": "geometry",
+    "property": "Горизонтальный",
+    "allow": [
+      "geometry"
+    ]
+  },
+  {
+    "id": "05",
+    "screen": "search",
+    "title": "Заголовок опущен на 12 px",
+    "change": {
+      "css": ".recommendation{transform:translateY(12px)}"
+    },
+    "target": "recommendation",
+    "expected": "Заголовок «Подобрали для вас» ниже на 12 px",
+    "diagnostic": "geometry",
+    "property": "Положение Y",
+    "allow": [
+      "geometry"
+    ]
+  },
+  {
+    "id": "06",
+    "screen": "product",
+    "title": "Кнопка покупки уже на 36 px",
+    "change": {
+      "css": ".buy{width:120px}"
+    },
+    "target": "buy",
+    "expected": "Ширина кнопки «В корзину» 156 → 120 px, правый край сохранён",
+    "diagnostic": "geometry",
+    "property": "Ширина",
+    "allow": [
+      "geometry"
+    ]
+  },
+  {
+    "id": "07",
+    "screen": "product",
+    "title": "Неверный цвет кнопки",
+    "change": {
+      "css": ".buy{background:#7350ca}"
+    },
+    "target": "buy",
+    "expected": "Зелёный фон кнопки #1db83a заменён фиолетовым #7350ca",
+    "diagnostic": "pixels",
+    "allow": []
+  },
+  {
+    "id": "08",
+    "screen": "product",
+    "title": "Убрано скругление изображения",
+    "change": {
+      "css": ".product-image{border-radius:0}"
+    },
+    "target": "product-image",
+    "expected": "Скругление изображения 24 → 0 px",
+    "diagnostic": "geometry",
+    "allow": [
+      "geometry"
+    ],
+    "property": "Скругление"
+  },
+  {
+    "id": "09",
+    "screen": "search",
+    "title": "Заголовок крупнее на 4 px",
+    "change": {
+      "css": ".recommendation{font-size:24px}"
+    },
+    "target": "recommendation",
+    "expected": "Размер заголовка 20 → 24 px",
+    "diagnostic": "visual-style",
+    "property": "Размер шрифта",
+    "allow": [
+      "visual-style",
+      "geometry"
+    ]
+  },
+  {
+    "id": "10",
+    "screen": "search",
+    "title": "Неверная насыщенность «Отмена»",
+    "change": {
+      "css": ".cancel{font-weight:700}"
+    },
+    "target": "cancel",
+    "expected": "Насыщенность «Отмена» 500 → 700",
+    "diagnostic": "visual-style",
+    "property": "Насыщенность",
+    "allow": [
+      "visual-style",
+      "geometry"
+    ]
+  },
+  {
+    "id": "11",
+    "screen": "home",
+    "title": "Опечатка в «Мои заказы»",
+    "change": {
+      "orders": "Мои закказы"
+    },
+    "target": "orders",
+    "expected": "«заказы» заменено на «закказы»",
+    "diagnostic": "spelling",
+    "property": "закказы",
+    "allow": [
+      "spelling",
+      "difference",
+      "geometry"
+    ]
+  },
+  {
+    "id": "12",
+    "screen": "product",
+    "title": "Висячий предлог",
+    "change": {
+      "hanging": true
+    },
+    "target": "description",
+    "expected": "Неразрывный пробел в «с молоком» заменён обычным; «с» остаётся в конце первой строки",
+    "diagnostic": "hanging",
+    "property": "Предлог «с»",
+    "allow": [
+      "hanging"
+    ]
+  }
+]

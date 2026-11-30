@@ -1,0 +1,95 @@
+{
+  "beforeId": "2026-11-13T14-11-03-107Z",
+  "afterId": "2026-11-13T14-13-18-734Z",
+  "sameFixtures": true,
+  "sameSettings": true,
+  "before": {
+    "localized": 10,
+    "explained": 9,
+    "cleanControls": 1,
+    "extraNotes": 12,
+    "confirmedFalse": null
+  },
+  "after": {
+    "localized": 10,
+    "explained": 9,
+    "cleanControls": 2,
+    "extraNotes": 2,
+    "confirmedFalse": null
+  },
+  "cases": [
+    {
+      "id": "01",
+      "title": "Главная без изменений",
+      "before": "clean",
+      "after": "clean"
+    },
+    {
+      "id": "02",
+      "title": "Другие изображения и имя того же шрифта",
+      "before": "false-positive",
+      "after": "clean"
+    },
+    {
+      "id": "03",
+      "title": "Баннер выше на 40 px",
+      "before": "explained",
+      "after": "explained"
+    },
+    {
+      "id": "04",
+      "title": "Увеличен промежуток категорий",
+      "before": "explained",
+      "after": "explained"
+    },
+    {
+      "id": "05",
+      "title": "Заголовок опущен на 12 px",
+      "before": "explained",
+      "after": "explained"
+    },
+    {
+      "id": "06",
+      "title": "Кнопка покупки уже на 36 px",
+      "before": "explained",
+      "after": "explained"
+    },
+    {
+      "id": "07",
+      "title": "Неверный цвет кнопки",
+      "before": "localized",
+      "after": "localized"
+    },
+    {
+      "id": "08",
+      "title": "Убрано скругление изображения",
+      "before": "explained",
+      "after": "explained"
+    },
+    {
+      "id": "09",
+      "title": "Заголовок крупнее на 4 px",
+      "before": "explained",
+      "after": "explained"
+    },
+    {
+      "id": "10",
+      "title": "Неверная насыщенность «Отмена»",
+      "before": "explained",
+      "after": "explained"
+    },
+    {
+      "id": "11",
+      "title": "Опечатка в «Мои заказы»",
+      "before": "explained",
+      "after": "explained"
+    },
+    {
+      "id": "12",
+      "title": "Висячий предлог",
+      "before": "explained",
+      "after": "explained"
+    }
+  ],
+  "note": "Содержимое экранов, внесённые изменения и настройки одинаковы. Эталоны повторно собираются с данными о радиусах. Критерий 08 теперь учитывает структурное замечание о скруглении; один и тот же обновлённый критерий применён к обоим прогонам. Исходные результаты сохранены."
+}

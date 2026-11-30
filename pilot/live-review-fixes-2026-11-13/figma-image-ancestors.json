@@ -1,0 +1,801 @@
+[
+  {
+    "id": "1:7956",
+    "ancestors": [
+      {
+        "id": "1:7953",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8071,
+          "y": -2059,
+          "width": 393,
+          "height": 370
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          0,
+          0,
+          20,
+          20
+        ]
+      },
+      {
+        "id": "1:7952",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8071,
+          "y": -2089,
+          "width": 393,
+          "height": 400
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      },
+      {
+        "id": "1:7951",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8071,
+          "y": -2089,
+          "width": 393,
+          "height": 4584
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      },
+      {
+        "id": "1:7932",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8071,
+          "y": -2281,
+          "width": 393,
+          "height": 812
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1:7970",
+    "ancestors": [
+      {
+        "id": "1:7953",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8071,
+          "y": -2059,
+          "width": 393,
+          "height": 370
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          0,
+          0,
+          20,
+          20
+        ]
+      },
+      {
+        "id": "1:7952",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8071,
+          "y": -2089,
+          "width": 393,
+          "height": 400
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      },
+      {
+        "id": "1:7951",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8071,
+          "y": -2089,
+          "width": 393,
+          "height": 4584
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      },
+      {
+        "id": "1:7932",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8071,
+          "y": -2281,
+          "width": 393,
+          "height": 812
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1:7977",
+    "ancestors": [
+      {
+        "id": "1:7953",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8071,
+          "y": -2059,
+          "width": 393,
+          "height": 370
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          0,
+          0,
+          20,
+          20
+        ]
+      },
+      {
+        "id": "1:7952",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8071,
+          "y": -2089,
+          "width": 393,
+          "height": 400
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      },
+      {
+        "id": "1:7951",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8071,
+          "y": -2089,
+          "width": 393,
+          "height": 4584
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      },
+      {
+        "id": "1:7932",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8071,
+          "y": -2281,
+          "width": 393,
+          "height": 812
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1:7996",
+    "ancestors": [
+      {
+        "id": "1:7995",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8087,
+          "y": -1605,
+          "width": 176,
+          "height": 176
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      },
+      {
+        "id": "1:7951",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8071,
+          "y": -2089,
+          "width": 393,
+          "height": 4584
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      },
+      {
+        "id": "1:7932",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8071,
+          "y": -2281,
+          "width": 393,
+          "height": 812
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1:8008",
+    "ancestors": [
+      {
+        "id": "1:8007",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8271,
+          "y": -1605,
+          "width": 176,
+          "height": 176
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      },
+      {
+        "id": "1:7951",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8071,
+          "y": -2089,
+          "width": 393,
+          "height": 4584
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      },
+      {
+        "id": "1:7932",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8071,
+          "y": -2281,
+          "width": 393,
+          "height": 812
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1:14981",
+    "ancestors": [
+      {
+        "id": "1:14980",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 7941,
+          "y": 5651,
+          "width": 115,
+          "height": 115
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      {
+        "id": "1:14949",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 7925,
+          "y": 5479,
+          "width": 393,
+          "height": 806
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1:14992",
+    "ancestors": [
+      {
+        "id": "1:14991",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8064,
+          "y": 5651,
+          "width": 115,
+          "height": 115
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      {
+        "id": "1:14949",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 7925,
+          "y": 5479,
+          "width": 393,
+          "height": 806
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1:15003",
+    "ancestors": [
+      {
+        "id": "1:15002",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8187,
+          "y": 5651,
+          "width": 115,
+          "height": 115
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      {
+        "id": "1:14949",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 7925,
+          "y": 5479,
+          "width": 393,
+          "height": 806
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1:15015",
+    "ancestors": [
+      {
+        "id": "1:15014",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 7941,
+          "y": 5862,
+          "width": 115,
+          "height": 115
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      {
+        "id": "1:14949",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 7925,
+          "y": 5479,
+          "width": 393,
+          "height": 806
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1:15026",
+    "ancestors": [
+      {
+        "id": "1:15025",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8064,
+          "y": 5862,
+          "width": 115,
+          "height": 115
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      {
+        "id": "1:14949",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 7925,
+          "y": 5479,
+          "width": 393,
+          "height": 806
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1:15037",
+    "ancestors": [
+      {
+        "id": "1:15036",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8187,
+          "y": 5862,
+          "width": 115,
+          "height": 115
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      {
+        "id": "1:14949",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 7925,
+          "y": 5479,
+          "width": 393,
+          "height": 806
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1:15049",
+    "ancestors": [
+      {
+        "id": "1:15048",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 7941,
+          "y": 6073,
+          "width": 115,
+          "height": 115
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      {
+        "id": "1:14949",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 7925,
+          "y": 5479,
+          "width": 393,
+          "height": 806
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1:15060",
+    "ancestors": [
+      {
+        "id": "1:15059",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8064,
+          "y": 6073,
+          "width": 115,
+          "height": 115
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      {
+        "id": "1:14949",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 7925,
+          "y": 5479,
+          "width": 393,
+          "height": 806
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1:15071",
+    "ancestors": [
+      {
+        "id": "1:15070",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8187,
+          "y": 6073,
+          "width": 115,
+          "height": 115
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      {
+        "id": "1:14949",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 7925,
+          "y": 5479,
+          "width": 393,
+          "height": 806
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1:19123",
+    "ancestors": [
+      {
+        "id": "1:19122",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8507,
+          "y": 9088,
+          "width": 377,
+          "height": 308
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      {
+        "id": "1:19095",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 8499,
+          "y": 8967,
+          "width": 393,
+          "height": 812
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1:1239",
+    "ancestors": [
+      {
+        "id": "1:1238",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 10562,
+          "y": -2101,
+          "width": 80,
+          "height": 80
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          12,
+          12,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "1:1232",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 10538,
+          "y": -2281,
+          "width": 393,
+          "height": 812
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1:1285",
+    "ancestors": [
+      {
+        "id": "1:1284",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 10562,
+          "y": -1997,
+          "width": 80,
+          "height": 80
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          12,
+          12,
+          12,
+          12
+        ]
+      },
+      {
+        "id": "1:1232",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 10538,
+          "y": -2281,
+          "width": 393,
+          "height": 812
+        },
+        "clipsContent": true,
+        "rectangleCornerRadii": [
+          20,
+          20,
+          20,
+          20
+        ]
+      }
+    ]
+  }
+]

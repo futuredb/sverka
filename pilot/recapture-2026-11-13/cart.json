@@ -1,0 +1,567 @@
+{
+  "height": 760,
+  "images": [
+    {
+      "height": 80,
+      "width": 80,
+      "x": 24,
+      "y": 126
+    }
+  ],
+  "textBlocks": [
+    {
+      "height": 20.4765625,
+      "id": "dom-0",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 16,
+        "fontWeight": 600
+      },
+      "text": "Заказ",
+      "width": 45.4453125,
+      "x": 173.7734375,
+      "y": 2.8828125
+    },
+    {
+      "height": 17.7578125,
+      "id": "dom-1",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 12,
+        "fontWeight": 500
+      },
+      "text": "г. Москва, пр. Кутузовский, д. 32, к.1",
+      "width": 221.796875,
+      "x": 85.6015625,
+      "y": 23.359375
+    },
+    {
+      "height": 20,
+      "id": "dom-2",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsansdisplay",
+        "fontSize": 17,
+        "fontWeight": 600
+      },
+      "text": "Забрать на месте через 15 минут",
+      "width": 345,
+      "x": 24,
+      "y": 82
+    },
+    {
+      "height": 16,
+      "id": "dom-3",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Латте Крем-Брюле с Бананом",
+      "width": 249,
+      "x": 120,
+      "y": 126
+    },
+    {
+      "height": 22.1953125,
+      "id": "dom-4",
+      "style": {
+        "color": "#22c83f",
+        "fontFamily": "sbsans",
+        "fontSize": 15,
+        "fontWeight": 500
+      },
+      "text": "465 ₽",
+      "width": 39.09375,
+      "x": 120,
+      "y": 178.8984375
+    },
+    {
+      "height": 18,
+      "id": "dom-5",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 600
+      },
+      "text": "1",
+      "width": 7.75,
+      "x": 320.125,
+      "y": 181
+    },
+    {
+      "height": 16.5,
+      "id": "dom-6",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "С собой",
+      "width": 50.3046875,
+      "x": 44,
+      "y": 292.5
+    },
+    {
+      "height": 16.5,
+      "id": "dom-7",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Погорячее",
+      "width": 69.4140625,
+      "x": 134.3046875,
+      "y": 292.5
+    },
+    {
+      "height": 16.5,
+      "id": "dom-8",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "На месте",
+      "width": 58.1953125,
+      "x": 243.71875,
+      "y": 292.5
+    },
+    {
+      "height": 22,
+      "id": "dom-9",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 17,
+        "fontWeight": 600
+      },
+      "text": "Оставить чаевые",
+      "width": 345,
+      "x": 24,
+      "y": 356
+    },
+    {
+      "height": 18,
+      "id": "dom-10",
+      "style": {
+        "color": "#1eba3c",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Добавили 50 ₽ — немного поддержки команде",
+      "width": 345,
+      "x": 24,
+      "y": 382
+    },
+    {
+      "height": 18,
+      "id": "dom-11",
+      "style": {
+        "color": "#ffffff",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "50 ₽",
+      "width": 26.25,
+      "x": 113.171875,
+      "y": 426
+    },
+    {
+      "height": 16,
+      "id": "dom-12",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 12,
+        "fontWeight": 500
+      },
+      "text": "11%",
+      "width": 24.7265625,
+      "x": 113.9296875,
+      "y": 444
+    },
+    {
+      "height": 18,
+      "id": "dom-13",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "100 ₽",
+      "width": 33.625,
+      "x": 179.6796875,
+      "y": 426
+    },
+    {
+      "height": 16,
+      "id": "dom-14",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 12,
+        "fontWeight": 500
+      },
+      "text": "22%",
+      "width": 25.0859375,
+      "x": 183.953125,
+      "y": 444
+    },
+    {
+      "height": 18,
+      "id": "dom-15",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "150 ₽",
+      "width": 33.625,
+      "x": 249.8828125,
+      "y": 426
+    },
+    {
+      "height": 16,
+      "id": "dom-16",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 12,
+        "fontWeight": 500
+      },
+      "text": "32%",
+      "width": 25.0859375,
+      "x": 254.1484375,
+      "y": 444
+    },
+    {
+      "height": 18,
+      "id": "dom-17",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Товары в корзине",
+      "width": 114.4296875,
+      "x": 24,
+      "y": 511
+    },
+    {
+      "height": 20,
+      "id": "dom-18",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 15,
+        "fontWeight": 500
+      },
+      "text": "489,50 ₽",
+      "width": 61.890625,
+      "x": 307.109375,
+      "y": 510
+    },
+    {
+      "height": 18,
+      "id": "dom-19",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Скидка",
+      "width": 46.375,
+      "x": 24,
+      "y": 536
+    },
+    {
+      "height": 20,
+      "id": "dom-20",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 15,
+        "fontWeight": 500
+      },
+      "text": "−24,50 ₽",
+      "width": 60.828125,
+      "x": 308.171875,
+      "y": 535
+    },
+    {
+      "height": 18,
+      "id": "dom-21",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Чаевые",
+      "width": 47.9453125,
+      "x": 24,
+      "y": 561
+    },
+    {
+      "height": 20,
+      "id": "dom-22",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 15,
+        "fontWeight": 500
+      },
+      "text": "50 ₽",
+      "width": 30.2890625,
+      "x": 338.7109375,
+      "y": 560
+    },
+    {
+      "height": 20,
+      "id": "dom-23",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsansdisplay",
+        "fontSize": 17,
+        "fontWeight": 600
+      },
+      "text": "Итого",
+      "width": 50.34375,
+      "x": 24,
+      "y": 592
+    },
+    {
+      "height": 20,
+      "id": "dom-24",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsansdisplay",
+        "fontSize": 17,
+        "fontWeight": 600
+      },
+      "text": "515 ₽",
+      "width": 40.6875,
+      "x": 328.3125,
+      "y": 592
+    },
+    {
+      "height": 18,
+      "id": "dom-25",
+      "style": {
+        "fontFamily": "sbsans",
+        "fontSize": 13,
+        "fontWeight": 500
+      },
+      "text": "Способ оплаты",
+      "width": 289,
+      "x": 64,
+      "y": 629
+    },
+    {
+      "height": 20,
+      "id": "dom-26",
+      "style": {
+        "color": "#000000",
+        "fontFamily": "sbsans",
+        "fontSize": 15,
+        "fontWeight": 500
+      },
+      "text": "Платёжный счёт •• 2452",
+      "width": 289,
+      "x": 64,
+      "y": 647
+    },
+    {
+      "height": 22,
+      "id": "dom-27",
+      "style": {
+        "color": "#ffffff",
+        "fontFamily": "sbsans",
+        "fontSize": 16,
+        "fontWeight": 600
+      },
+      "text": "Оплатить 515 ₽",
+      "width": 121.890625,
+      "x": 135.5546875,
+      "y": 707
+    }
+  ],
+  "textCaptureLimited": true,
+  "texts": [
+    {
+      "height": 20.4765625,
+      "width": 45.4453125,
+      "x": 173.7734375,
+      "y": 2.8828125
+    },
+    {
+      "height": 17.7578125,
+      "width": 221.796875,
+      "x": 85.6015625,
+      "y": 23.359375
+    },
+    {
+      "height": 20,
+      "width": 345,
+      "x": 24,
+      "y": 82
+    },
+    {
+      "height": 16,
+      "width": 249,
+      "x": 120,
+      "y": 126
+    },
+    {
+      "height": 22.1953125,
+      "width": 39.09375,
+      "x": 120,
+      "y": 178.8984375
+    },
+    {
+      "height": 18,
+      "width": 7.75,
+      "x": 320.125,
+      "y": 181
+    },
+    {
+      "height": 16.5,
+      "width": 50.3046875,
+      "x": 44,
+      "y": 292.5
+    },
+    {
+      "height": 16.5,
+      "width": 69.4140625,
+      "x": 134.3046875,
+      "y": 292.5
+    },
+    {
+      "height": 16.5,
+      "width": 58.1953125,
+      "x": 243.71875,
+      "y": 292.5
+    },
+    {
+      "height": 22,
+      "width": 345,
+      "x": 24,
+      "y": 356
+    },
+    {
+      "height": 18,
+      "width": 345,
+      "x": 24,
+      "y": 382
+    },
+    {
+      "height": 18,
+      "width": 26.25,
+      "x": 113.171875,
+      "y": 426
+    },
+    {
+      "height": 16,
+      "width": 24.7265625,
+      "x": 113.9296875,
+      "y": 444
+    },
+    {
+      "height": 18,
+      "width": 33.625,
+      "x": 179.6796875,
+      "y": 426
+    },
+    {
+      "height": 16,
+      "width": 25.0859375,
+      "x": 183.953125,
+      "y": 444
+    },
+    {
+      "height": 18,
+      "width": 33.625,
+      "x": 249.8828125,
+      "y": 426
+    },
+    {
+      "height": 16,
+      "width": 25.0859375,
+      "x": 254.1484375,
+      "y": 444
+    },
+    {
+      "height": 18,
+      "width": 114.4296875,
+      "x": 24,
+      "y": 511
+    },
+    {
+      "height": 20,
+      "width": 61.890625,
+      "x": 307.109375,
+      "y": 510
+    },
+    {
+      "height": 18,
+      "width": 46.375,
+      "x": 24,
+      "y": 536
+    },
+    {
+      "height": 20,
+      "width": 60.828125,
+      "x": 308.171875,
+      "y": 535
+    },
+    {
+      "height": 18,
+      "width": 47.9453125,
+      "x": 24,
+      "y": 561
+    },
+    {
+      "height": 20,
+      "width": 30.2890625,
+      "x": 338.7109375,
+      "y": 560
+    },
+    {
+      "height": 20,
+      "width": 50.34375,
+      "x": 24,
+      "y": 592
+    },
+    {
+      "height": 20,
+      "width": 40.6875,
+      "x": 328.3125,
+      "y": 592
+    },
+    {
+      "height": 18,
+      "width": 289,
+      "x": 64,
+      "y": 629
+    },
+    {
+      "height": 20,
+      "width": 289,
+      "x": 64,
+      "y": 647
+    },
+    {
+      "height": 22,
+      "width": 121.890625,
+      "x": 135.5546875,
+      "y": 707
+    }
+  ],
+  "title": "Crossover",
+  "width": 393
+}

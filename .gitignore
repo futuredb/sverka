@@ -1,0 +1,7 @@
+.DS_Store
+app/node_modules/
+app/.browsers/
+app/.env
+app/data/oauth/
+app/data/last-job.json
+npm-debug.log*

@@ -1,0 +1,4694 @@
+[
+  {
+    "key": "search",
+    "referenceId": "406a531f-ae91-4136-a1d6-86b2caf9b271",
+    "captureId": "634f0979-1775-40a4-8c9b-b376a5e05a15",
+    "before": {
+      "id": "67d62422-5707-44de-889a-6821e5651d26",
+      "referenceId": "406a531f-ae91-4136-a1d6-86b2caf9b271",
+      "captureId": "634f0979-1775-40a4-8c9b-b376a5e05a15",
+      "referenceName": "Экран поиска · геометрия v4",
+      "captureName": "Поиск · сопоставление товаров",
+      "config": {
+        "width": 393,
+        "height": 806,
+        "designTop": 52,
+        "designBottom": 0,
+        "captureTop": 0,
+        "captureBottom": 0,
+        "tolerance": 24,
+        "maxStates": 8,
+        "variableProducts": false,
+        "ignoreImages": true,
+        "ignoreText": false,
+        "checkText": true,
+        "textAllowlist": "",
+        "menuDictionary": true,
+        "fontAliases": "SB Sans Text = sbsans\nSB Sans Display = sbsansdisplay",
+        "adaptViewport": true,
+        "allowPartialHeight": false,
+        "separateText": true,
+        "browserEngine": "chromium",
+        "compatibleHttps": true,
+        "allowCart": false,
+        "pageName": ""
+      },
+      "createdAt": "2026-11-13T16:53:52.953Z",
+      "viewport": {
+        "expected": {
+          "width": 393,
+          "height": 754
+        },
+        "actual": {
+          "width": 393,
+          "height": 754
+        },
+        "recaptured": true
+      },
+      "analysisVersion": 4,
+      "productReview": {
+        "enabled": false,
+        "matchedCards": 0,
+        "matchedFields": 0,
+        "allowedDifferences": 0,
+        "missingFields": 0,
+        "methods": [],
+        "warnings": [],
+        "message": "Сопоставление по роли и структуре карточки, а не по названию товара. Фото и значения полей исключаются только у распознанных пар; геометрия проверяется отдельно. Неоднозначные области остаются в проверке."
+      },
+      "geometryReview": {
+        "status": "partial",
+        "issues": [
+          {
+            "id": "geometry-0",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 16,
+              "y": 112,
+              "width": 115,
+              "height": 115
+            },
+            "referenceRect": {
+              "x": 16,
+              "y": 120,
+              "width": 115,
+              "height": 115
+            },
+            "message": "Положение Y: 120 → 112 px.",
+            "properties": [
+              "Положение Y: 120 → 112 px"
+            ]
+          },
+          {
+            "id": "geometry-1",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 139,
+              "y": 112,
+              "width": 115,
+              "height": 115
+            },
+            "referenceRect": {
+              "x": 139,
+              "y": 120,
+              "width": 115,
+              "height": 115
+            },
+            "message": "Положение Y: 120 → 112 px.",
+            "properties": [
+              "Положение Y: 120 → 112 px"
+            ]
+          },
+          {
+            "id": "geometry-2",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 262,
+              "y": 112,
+              "width": 115,
+              "height": 115
+            },
+            "referenceRect": {
+              "x": 262,
+              "y": 120,
+              "width": 115,
+              "height": 115
+            },
+            "message": "Положение Y: 120 → 112 px.",
+            "properties": [
+              "Положение Y: 120 → 112 px"
+            ]
+          },
+          {
+            "id": "geometry-3",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 16,
+              "y": 323,
+              "width": 115,
+              "height": 115
+            },
+            "referenceRect": {
+              "x": 16,
+              "y": 331,
+              "width": 115,
+              "height": 115
+            },
+            "message": "Положение Y: 331 → 323 px.",
+            "properties": [
+              "Положение Y: 331 → 323 px"
+            ]
+          },
+          {
+            "id": "geometry-4",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 139,
+              "y": 323,
+              "width": 115,
+              "height": 115
+            },
+            "referenceRect": {
+              "x": 139,
+              "y": 331,
+              "width": 115,
+              "height": 115
+            },
+            "message": "Положение Y: 331 → 323 px.",
+            "properties": [
+              "Положение Y: 331 → 323 px"
+            ]
+          },
+          {
+            "id": "geometry-5",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 262,
+              "y": 323,
+              "width": 115,
+              "height": 115
+            },
+            "referenceRect": {
+              "x": 262,
+              "y": 331,
+              "width": 115,
+              "height": 115
+            },
+            "message": "Положение Y: 331 → 323 px.",
+            "properties": [
+              "Положение Y: 331 → 323 px"
+            ]
+          },
+          {
+            "id": "geometry-6",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 16,
+              "y": 534,
+              "width": 115,
+              "height": 115
+            },
+            "referenceRect": {
+              "x": 16,
+              "y": 542,
+              "width": 115,
+              "height": 115
+            },
+            "message": "Положение Y: 542 → 534 px.",
+            "properties": [
+              "Положение Y: 542 → 534 px"
+            ]
+          },
+          {
+            "id": "geometry-7",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 139,
+              "y": 534,
+              "width": 115,
+              "height": 115
+            },
+            "referenceRect": {
+              "x": 139,
+              "y": 542,
+              "width": 115,
+              "height": 115
+            },
+            "message": "Положение Y: 542 → 534 px.",
+            "properties": [
+              "Положение Y: 542 → 534 px"
+            ]
+          },
+          {
+            "id": "geometry-8",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 262,
+              "y": 534,
+              "width": 115,
+              "height": 115
+            },
+            "referenceRect": {
+              "x": 262,
+              "y": 542,
+              "width": 115,
+              "height": 115
+            },
+            "message": "Положение Y: 542 → 534 px.",
+            "properties": [
+              "Положение Y: 542 → 534 px"
+            ]
+          },
+          {
+            "id": "geometry-9",
+            "kind": "geometry",
+            "title": "Геометрия текста",
+            "rect": {
+              "x": 317,
+              "y": 10,
+              "width": 63.4375,
+              "height": 20
+            },
+            "referenceRect": {
+              "x": 317,
+              "y": 18,
+              "width": 60,
+              "height": 20
+            },
+            "message": "Положение текста Y: 18 → 10 px.",
+            "properties": [
+              "Положение текста Y: 18 → 10 px"
+            ]
+          },
+          {
+            "id": "geometry-10",
+            "kind": "geometry",
+            "title": "Геометрия текста",
+            "rect": {
+              "x": 16,
+              "y": 68,
+              "width": 361,
+              "height": 24
+            },
+            "referenceRect": {
+              "x": 16,
+              "y": 76,
+              "width": 361,
+              "height": 24
+            },
+            "message": "Положение текста Y: 76 → 68 px.",
+            "properties": [
+              "Положение текста Y: 76 → 68 px"
+            ]
+          },
+          {
+            "id": "geometry-11",
+            "kind": "geometry",
+            "title": "Геометрия текста",
+            "rect": {
+              "x": 16,
+              "y": 485.86,
+              "width": 115,
+              "height": 16.279999999999973
+            },
+            "referenceRect": {
+              "x": 20,
+              "y": 510,
+              "width": 111,
+              "height": 16
+            },
+            "message": "Положение X: 20 → 16 px; Положение текста Y: 510 → 485.9 px; Ширина блока: 111 → 115 px.",
+            "properties": [
+              "Положение X: 20 → 16 px",
+              "Положение текста Y: 510 → 485.9 px",
+              "Ширина блока: 111 → 115 px"
+            ]
+          },
+          {
+            "id": "geometry-12",
+            "kind": "geometry",
+            "title": "Отступ между элементами",
+            "rect": {
+              "x": 16,
+              "y": 485.86,
+              "width": 115,
+              "height": 16.279999999999973
+            },
+            "referenceRect": {
+              "x": 20,
+              "y": 510,
+              "width": 111,
+              "height": 16
+            },
+            "message": "Вертикальный промежуток: 64 → 47.9 px.",
+            "properties": [
+              "Вертикальный промежуток: 64 → 47.9 px"
+            ]
+          },
+          {
+            "id": "geometry-13",
+            "kind": "geometry",
+            "title": "Отступ между элементами",
+            "rect": {
+              "x": 16,
+              "y": 534,
+              "width": 115,
+              "height": 115
+            },
+            "referenceRect": {
+              "x": 16,
+              "y": 542,
+              "width": 115,
+              "height": 115
+            },
+            "message": "Вертикальный промежуток: 16 → 31.9 px.",
+            "properties": [
+              "Вертикальный промежуток: 16 → 31.9 px"
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 16,
+              "y": 120,
+              "width": 115,
+              "height": 115
+            },
+            "rect": {
+              "x": 16,
+              "y": 112,
+              "width": 115,
+              "height": 115
+            },
+            "changed": true
+          },
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 139,
+              "y": 120,
+              "width": 115,
+              "height": 115
+            },
+            "rect": {
+              "x": 139,
+              "y": 112,
+              "width": 115,
+              "height": 115
+            },
+            "changed": true
+          },
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 262,
+              "y": 120,
+              "width": 115,
+              "height": 115
+            },
+            "rect": {
+              "x": 262,
+              "y": 112,
+              "width": 115,
+              "height": 115
+            },
+            "changed": true
+          },
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 16,
+              "y": 331,
+              "width": 115,
+              "height": 115
+            },
+            "rect": {
+              "x": 16,
+              "y": 323,
+              "width": 115,
+              "height": 115
+            },
+            "changed": true
+          },
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 139,
+              "y": 331,
+              "width": 115,
+              "height": 115
+            },
+            "rect": {
+              "x": 139,
+              "y": 323,
+              "width": 115,
+              "height": 115
+            },
+            "changed": true
+          },
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 262,
+              "y": 331,
+              "width": 115,
+              "height": 115
+            },
+            "rect": {
+              "x": 262,
+              "y": 323,
+              "width": 115,
+              "height": 115
+            },
+            "changed": true
+          },
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 16,
+              "y": 542,
+              "width": 115,
+              "height": 115
+            },
+            "rect": {
+              "x": 16,
+              "y": 534,
+              "width": 115,
+              "height": 115
+            },
+            "changed": true
+          },
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 139,
+              "y": 542,
+              "width": 115,
+              "height": 115
+            },
+            "rect": {
+              "x": 139,
+              "y": 534,
+              "width": 115,
+              "height": 115
+            },
+            "changed": true
+          },
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 262,
+              "y": 542,
+              "width": 115,
+              "height": 115
+            },
+            "rect": {
+              "x": 262,
+              "y": 534,
+              "width": 115,
+              "height": 115
+            },
+            "changed": true
+          },
+          {
+            "kind": "text-lines",
+            "referenceRect": {
+              "x": 317,
+              "y": 18,
+              "width": 60,
+              "height": 20
+            },
+            "rect": {
+              "x": 317,
+              "y": 10,
+              "width": 63.4375,
+              "height": 20
+            },
+            "changed": true,
+            "dimensions": "line-position",
+            "sameCopy": true
+          },
+          {
+            "kind": "text-lines",
+            "referenceRect": {
+              "x": 16,
+              "y": 76,
+              "width": 361,
+              "height": 24
+            },
+            "rect": {
+              "x": 16,
+              "y": 68,
+              "width": 361,
+              "height": 24
+            },
+            "changed": true,
+            "dimensions": "text-frame",
+            "sameCopy": true
+          },
+          {
+            "kind": "text-lines",
+            "referenceRect": {
+              "x": 20,
+              "y": 510,
+              "width": 111,
+              "height": 16
+            },
+            "rect": {
+              "x": 16,
+              "y": 485.86,
+              "width": 115,
+              "height": 16.279999999999973
+            },
+            "changed": true,
+            "dimensions": "text-frame",
+            "sameCopy": true
+          }
+        ],
+        "gaps": [
+          {
+            "axis": "x",
+            "expected": 8,
+            "actual": 8
+          },
+          {
+            "axis": "y",
+            "expected": 96,
+            "actual": 96
+          },
+          {
+            "axis": "x",
+            "expected": 8,
+            "actual": 8
+          },
+          {
+            "axis": "y",
+            "expected": 96,
+            "actual": 96
+          },
+          {
+            "axis": "y",
+            "expected": 96,
+            "actual": 96
+          },
+          {
+            "axis": "x",
+            "expected": 8,
+            "actual": 8
+          },
+          {
+            "axis": "y",
+            "expected": 64,
+            "actual": 47.9
+          },
+          {
+            "axis": "x",
+            "expected": 8,
+            "actual": 8
+          },
+          {
+            "axis": "y",
+            "expected": 96,
+            "actual": 96
+          },
+          {
+            "axis": "y",
+            "expected": 96,
+            "actual": 96
+          },
+          {
+            "axis": "x",
+            "expected": 8,
+            "actual": 8
+          },
+          {
+            "axis": "x",
+            "expected": 8,
+            "actual": 8
+          },
+          {
+            "axis": "y",
+            "expected": 38,
+            "actual": 38
+          },
+          {
+            "axis": "y",
+            "expected": 20,
+            "actual": 20
+          },
+          {
+            "axis": "y",
+            "expected": 16,
+            "actual": 31.9
+          }
+        ],
+        "warnings": [
+          "Текстовые строки отделены от размеров кнопок и контейнеров. Ширина проверяется только у сопоставимых фиксированных текстовых рамок; для надписей проверяются положение, высота строк и доступные промежутки. Неоднозначные пары разного текста пропущены.",
+          "Текст: не сопоставлено 4 блоков в макете и 12 в сборке."
+        ],
+        "radiusChecks": 9,
+        "matchedImages": 9,
+        "matchedText": 26,
+        "layoutText": 2,
+        "lineText": 3,
+        "message": "Геометрия проверяется отдельно от содержимого. Сопоставление эвристическое; радиусы проверяются у сопоставленных изображений с данными о границах. Сглаживание углов Figma, тени и все вложенные контейнеры этим анализом не покрыты."
+      },
+      "maskWarnings": [
+        "Текст: часть областей не сопоставлена и не исключена из пиксельной карты."
+      ],
+      "status": "compared",
+      "pixelStatus": "checked",
+      "similarity": 86.5,
+      "changedPixels": 27181,
+      "comparedPixels": 201200,
+      "excludedPixels": 95122,
+      "coverage": 100,
+      "unmaskedArea": 67.9,
+      "width": 393,
+      "height": 754,
+      "textSeparation": "structured",
+      "regions": [
+        {
+          "x": 12,
+          "y": 228,
+          "width": 372,
+          "height": 156
+        },
+        {
+          "x": 12,
+          "y": 444,
+          "width": 348,
+          "height": 84
+        },
+        {
+          "x": 252,
+          "y": 636,
+          "width": 120,
+          "height": 108
+        },
+        {
+          "x": 0,
+          "y": 660,
+          "width": 108,
+          "height": 94
+        },
+        {
+          "x": 12,
+          "y": 60,
+          "width": 192,
+          "height": 48
+        },
+        {
+          "x": 132,
+          "y": 660,
+          "width": 84,
+          "height": 84
+        },
+        {
+          "x": 24,
+          "y": 0,
+          "width": 180,
+          "height": 36
+        },
+        {
+          "x": 24,
+          "y": 120,
+          "width": 48,
+          "height": 60
+        },
+        {
+          "x": 216,
+          "y": 168,
+          "width": 48,
+          "height": 60
+        },
+        {
+          "x": 144,
+          "y": 324,
+          "width": 48,
+          "height": 60
+        },
+        {
+          "x": 312,
+          "y": 12,
+          "width": 72,
+          "height": 24
+        },
+        {
+          "x": 84,
+          "y": 180,
+          "width": 36,
+          "height": 48
+        },
+        {
+          "x": 348,
+          "y": 192,
+          "width": 24,
+          "height": 36
+        },
+        {
+          "x": 216,
+          "y": 396,
+          "width": 24,
+          "height": 36
+        },
+        {
+          "x": 96,
+          "y": 612,
+          "width": 24,
+          "height": 36
+        },
+        {
+          "x": 216,
+          "y": 612,
+          "width": 24,
+          "height": 36
+        },
+        {
+          "x": 348,
+          "y": 612,
+          "width": 24,
+          "height": 36
+        },
+        {
+          "x": 96,
+          "y": 408,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "x": 348,
+          "y": 408,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "x": 372,
+          "y": 732,
+          "width": 21,
+          "height": 22
+        },
+        {
+          "x": 60,
+          "y": 432,
+          "width": 24,
+          "height": 12
+        }
+      ],
+      "message": "Общий процент соответствия не рассчитывается. Сходство пикселей относится только к площади вне масок; геометрия и текст проверяются отдельно.",
+      "diffMask": "/assets/67d62422-5707-44de-889a-6821e5651d26-mask.png",
+      "diff": "/assets/67d62422-5707-44de-889a-6821e5651d26-diff.png",
+      "designPreview": "/assets/67d62422-5707-44de-889a-6821e5651d26-design.png",
+      "capturePreview": "/assets/67d62422-5707-44de-889a-6821e5651d26-capture.png",
+      "textReview": {
+        "productReview": {
+          "enabled": false,
+          "matchedCards": 0,
+          "matchedFields": 0,
+          "allowedDifferences": 0,
+          "missingFields": 0,
+          "methods": [],
+          "warnings": [],
+          "message": "Сопоставление по роли и структуре карточки, а не по названию товара. Фото и значения полей исключаются только у распознанных пар; геометрия проверяется отдельно. Неоднозначные области остаются в проверке."
+        },
+        "status": "checked",
+        "issues": [
+          {
+            "id": "text-1",
+            "kind": "hanging",
+            "message": "Предлог «с» остался в конце строки. Свяжите его со следующим словом неразрывным пробелом.",
+            "actual": "Сэндвич с\nМортаделлой и",
+            "rect": {
+              "x": 262,
+              "y": 256,
+              "width": 64.265625,
+              "height": 17
+            }
+          },
+          {
+            "id": "text-2",
+            "kind": "visual-style",
+            "message": "Насыщенность шрифта: 500 → 600; Шрифт: sb sans text → sbsansdisplay. Сопоставление элементов приблизительное.",
+            "actual": "Отмена",
+            "rect": {
+              "x": 317,
+              "y": 9,
+              "width": 63.4375,
+              "height": 22
+            },
+            "referenceRect": {
+              "x": 317,
+              "y": 18,
+              "width": 60,
+              "height": 20
+            },
+            "visualProperties": [
+              "Насыщенность шрифта: 500 → 600",
+              "Шрифт: sb sans text → sbsansdisplay"
+            ]
+          },
+          {
+            "id": "text-3",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "465 ₽",
+            "rect": {
+              "x": 16,
+              "y": 235,
+              "width": 39.484375,
+              "height": 19
+            },
+            "expected": "255 ₽",
+            "referenceRect": {
+              "x": 20,
+              "y": 243,
+              "width": 40,
+              "height": 20
+            }
+          },
+          {
+            "id": "text-4",
+            "kind": "visual-style",
+            "message": "Цвет текста: #000000 → #22c83f. Сопоставление элементов приблизительное.",
+            "actual": "465 ₽",
+            "rect": {
+              "x": 16,
+              "y": 235,
+              "width": 39.484375,
+              "height": 19
+            },
+            "referenceRect": {
+              "x": 20,
+              "y": 243,
+              "width": 40,
+              "height": 20
+            },
+            "visualProperties": [
+              "Цвет текста: #000000 → #22c83f"
+            ]
+          },
+          {
+            "id": "text-5",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "Латте Крем-Брюле с Бананом",
+            "rect": {
+              "x": 16,
+              "y": 256,
+              "width": 112.234375,
+              "height": 33
+            },
+            "expected": "Круассан Классический",
+            "referenceRect": {
+              "x": 20,
+              "y": 265,
+              "width": 111,
+              "height": 32
+            }
+          },
+          {
+            "id": "text-6",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "450 мл",
+            "rect": {
+              "x": 16,
+              "y": 292,
+              "width": 36.953125,
+              "height": 14
+            },
+            "expected": "60 г",
+            "referenceRect": {
+              "x": 20,
+              "y": 299,
+              "width": 111,
+              "height": 16
+            }
+          },
+          {
+            "id": "text-7",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "485 ₽",
+            "rect": {
+              "x": 139,
+              "y": 235,
+              "width": 39.484375,
+              "height": 19
+            },
+            "expected": "515 ₽",
+            "referenceRect": {
+              "x": 143,
+              "y": 243,
+              "width": 40,
+              "height": 20
+            }
+          },
+          {
+            "id": "text-8",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "Латте Кленовый\nТарт с Соленой",
+            "rect": {
+              "x": 139,
+              "y": 256,
+              "width": 105.578125,
+              "height": 33
+            },
+            "expected": "Фокачча с курицей и печеным перцем",
+            "referenceRect": {
+              "x": 143,
+              "y": 265,
+              "width": 111,
+              "height": 48
+            }
+          },
+          {
+            "id": "text-9",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "450 мл",
+            "rect": {
+              "x": 139,
+              "y": 292,
+              "width": 36.953125,
+              "height": 14
+            },
+            "expected": "200 г",
+            "referenceRect": {
+              "x": 143,
+              "y": 299,
+              "width": 111,
+              "height": 16
+            }
+          },
+          {
+            "id": "text-10",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "540 ₽",
+            "rect": {
+              "x": 262,
+              "y": 235,
+              "width": 39.484375,
+              "height": 19
+            },
+            "expected": "295 ₽",
+            "referenceRect": {
+              "x": 266,
+              "y": 243,
+              "width": 40,
+              "height": 20
+            }
+          },
+          {
+            "id": "text-11",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "Сэндвич с\nМортаделлой и",
+            "rect": {
+              "x": 262,
+              "y": 256,
+              "width": 99.25,
+              "height": 33
+            },
+            "expected": "Трубочка вафельная с вареной сгущенкой",
+            "referenceRect": {
+              "x": 266,
+              "y": 265,
+              "width": 111,
+              "height": 64
+            }
+          },
+          {
+            "id": "text-12",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "1 шт",
+            "rect": {
+              "x": 262,
+              "y": 292,
+              "width": 23.6875,
+              "height": 14
+            },
+            "expected": "85 г",
+            "referenceRect": {
+              "x": 266,
+              "y": 299,
+              "width": 111,
+              "height": 16
+            }
+          },
+          {
+            "id": "text-13",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "415 ₽",
+            "rect": {
+              "x": 16,
+              "y": 446,
+              "width": 38.890625,
+              "height": 19
+            },
+            "expected": "350 ₽",
+            "referenceRect": {
+              "x": 20,
+              "y": 454,
+              "width": 40,
+              "height": 20
+            }
+          },
+          {
+            "id": "text-14",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "395 ₽",
+            "rect": {
+              "x": 139,
+              "y": 446,
+              "width": 39.484375,
+              "height": 19
+            },
+            "expected": "450 ₽",
+            "referenceRect": {
+              "x": 143,
+              "y": 454,
+              "width": 40,
+              "height": 20
+            }
+          },
+          {
+            "id": "text-15",
+            "kind": "visual-style",
+            "message": "Цвет текста: #000000 → #22c83f. Сопоставление элементов приблизительное.",
+            "actual": "395 ₽",
+            "rect": {
+              "x": 139,
+              "y": 446,
+              "width": 39.484375,
+              "height": 19
+            },
+            "referenceRect": {
+              "x": 143,
+              "y": 454,
+              "width": 40,
+              "height": 20
+            },
+            "visualProperties": [
+              "Цвет текста: #000000 → #22c83f"
+            ]
+          },
+          {
+            "id": "text-16",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "Черный чай\nКлюквенный с",
+            "rect": {
+              "x": 139,
+              "y": 467,
+              "width": 94.0625,
+              "height": 33
+            },
+            "expected": "Тарталетка с голубикой",
+            "referenceRect": {
+              "x": 143,
+              "y": 476,
+              "width": 111,
+              "height": 32
+            }
+          },
+          {
+            "id": "text-17",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "450 мл",
+            "rect": {
+              "x": 139,
+              "y": 503,
+              "width": 36.953125,
+              "height": 14
+            },
+            "expected": "110 г",
+            "referenceRect": {
+              "x": 143,
+              "y": 510,
+              "width": 111,
+              "height": 16
+            }
+          },
+          {
+            "id": "text-18",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "240 ₽",
+            "rect": {
+              "x": 262,
+              "y": 446,
+              "width": 39.1875,
+              "height": 19
+            },
+            "expected": "435 ₽",
+            "referenceRect": {
+              "x": 266,
+              "y": 454,
+              "width": 40,
+              "height": 20
+            }
+          },
+          {
+            "id": "text-19",
+            "kind": "visual-style",
+            "message": "Цвет текста: #000000 → #22c83f. Сопоставление элементов приблизительное.",
+            "actual": "240 ₽",
+            "rect": {
+              "x": 262,
+              "y": 446,
+              "width": 39.1875,
+              "height": 19
+            },
+            "referenceRect": {
+              "x": 266,
+              "y": 454,
+              "width": 40,
+              "height": 20
+            },
+            "visualProperties": [
+              "Цвет текста: #000000 → #22c83f"
+            ]
+          },
+          {
+            "id": "text-20",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "Печенье шоколадное",
+            "rect": {
+              "x": 262,
+              "y": 467,
+              "width": 80.171875,
+              "height": 33
+            },
+            "expected": "Фраппе сочная малина",
+            "referenceRect": {
+              "x": 266,
+              "y": 476,
+              "width": 111,
+              "height": 32
+            }
+          },
+          {
+            "id": "text-21",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "1 шт",
+            "rect": {
+              "x": 262,
+              "y": 503,
+              "width": 23.6875,
+              "height": 14
+            },
+            "expected": "350 мл",
+            "referenceRect": {
+              "x": 266,
+              "y": 510,
+              "width": 111,
+              "height": 16
+            }
+          },
+          {
+            "id": "text-22",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "50 ₽",
+            "rect": {
+              "x": 16,
+              "y": 657,
+              "width": 30.546875,
+              "height": 19
+            },
+            "expected": "110 ₽",
+            "referenceRect": {
+              "x": 20,
+              "y": 665,
+              "width": 40,
+              "height": 20
+            }
+          },
+          {
+            "id": "text-23",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "Сироп Карамельный",
+            "rect": {
+              "x": 16,
+              "y": 678,
+              "width": 88.890625,
+              "height": 33
+            },
+            "expected": "Ириска Розмарин-грецкий орех",
+            "referenceRect": {
+              "x": 20,
+              "y": 687,
+              "width": 111,
+              "height": 48
+            }
+          },
+          {
+            "id": "text-24",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "1 шт",
+            "rect": {
+              "x": 16,
+              "y": 714,
+              "width": 23.6875,
+              "height": 14
+            },
+            "expected": "27 г",
+            "referenceRect": {
+              "x": 20,
+              "y": 721,
+              "width": 111,
+              "height": 16
+            }
+          },
+          {
+            "id": "text-25",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "245 ₽",
+            "rect": {
+              "x": 139,
+              "y": 657,
+              "width": 39.1875,
+              "height": 19
+            },
+            "expected": "690 ₽",
+            "referenceRect": {
+              "x": 143,
+              "y": 665,
+              "width": 40,
+              "height": 20
+            }
+          },
+          {
+            "id": "text-26",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "50 ₽",
+            "rect": {
+              "x": 262,
+              "y": 657,
+              "width": 30.546875,
+              "height": 19
+            },
+            "expected": "155 ₽",
+            "referenceRect": {
+              "x": 266,
+              "y": 665,
+              "width": 40,
+              "height": 20
+            }
+          },
+          {
+            "id": "text-27",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "Сироп Соленая карамель",
+            "rect": {
+              "x": 262,
+              "y": 678,
+              "width": 97.78125,
+              "height": 33
+            },
+            "expected": "Вода Аква Минерале Негазированная",
+            "referenceRect": {
+              "x": 266,
+              "y": 687,
+              "width": 111,
+              "height": 48
+            }
+          },
+          {
+            "id": "text-28",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "1 шт",
+            "rect": {
+              "x": 262,
+              "y": 714,
+              "width": 23.6875,
+              "height": 14
+            },
+            "expected": "500 мл",
+            "referenceRect": {
+              "x": 266,
+              "y": 721,
+              "width": 111,
+              "height": 16
+            }
+          },
+          {
+            "id": "text-29",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "new",
+            "rect": {
+              "x": 32,
+              "y": 124,
+              "width": 23.859375,
+              "height": 15
+            }
+          },
+          {
+            "id": "text-30",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "-5%",
+            "rect": {
+              "x": 32,
+              "y": 152,
+              "width": 23.390625,
+              "height": 15
+            }
+          },
+          {
+            "id": "text-31",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "489,50 ₽",
+            "rect": {
+              "x": 57.484375,
+              "y": 237,
+              "width": 53.640625,
+              "height": 17
+            }
+          },
+          {
+            "id": "text-32",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "Флэт Уайт",
+            "rect": {
+              "x": 16,
+              "y": 467,
+              "width": 65.09375,
+              "height": 17
+            }
+          },
+          {
+            "id": "text-33",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "new",
+            "rect": {
+              "x": 155,
+              "y": 335,
+              "width": 23.859375,
+              "height": 15
+            }
+          },
+          {
+            "id": "text-34",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "-15%",
+            "rect": {
+              "x": 155,
+              "y": 363,
+              "width": 29.59375,
+              "height": 15
+            }
+          },
+          {
+            "id": "text-35",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "464,50 ₽",
+            "rect": {
+              "x": 180.484375,
+              "y": 448,
+              "width": 53.640625,
+              "height": 17
+            }
+          },
+          {
+            "id": "text-36",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "new",
+            "rect": {
+              "x": 278,
+              "y": 335,
+              "width": 23.859375,
+              "height": 15
+            }
+          },
+          {
+            "id": "text-37",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "-10%",
+            "rect": {
+              "x": 278,
+              "y": 363,
+              "width": 29.59375,
+              "height": 15
+            }
+          },
+          {
+            "id": "text-38",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "266,50 ₽",
+            "rect": {
+              "x": 303.1875,
+              "y": 448,
+              "width": 53.640625,
+              "height": 17
+            }
+          },
+          {
+            "id": "text-39",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "Эспрессо",
+            "rect": {
+              "x": 139,
+              "y": 678,
+              "width": 59.84375,
+              "height": 17
+            }
+          },
+          {
+            "id": "text-40",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "46 мл",
+            "rect": {
+              "x": 139,
+              "y": 698,
+              "width": 30.5,
+              "height": 14
+            }
+          },
+          {
+            "id": "text-41",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "Поиск в Stars",
+            "rect": {
+              "x": 52,
+              "y": 18,
+              "width": 101,
+              "height": 20
+            },
+            "side": "reference",
+            "expected": "Поиск в Stars"
+          },
+          {
+            "id": "text-42",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "Охлажденный Мятный Чай Малина Маракуйя",
+            "rect": {
+              "x": 20,
+              "y": 476,
+              "width": 111,
+              "height": 48
+            },
+            "side": "reference",
+            "expected": "Охлажденный Мятный Чай Малина Маракуйя"
+          },
+          {
+            "id": "text-43",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "Дрип-кофе Колумбия",
+            "rect": {
+              "x": 143,
+              "y": 687,
+              "width": 111,
+              "height": 32
+            },
+            "side": "reference",
+            "expected": "Дрип-кофе Колумбия"
+          },
+          {
+            "id": "text-44",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "72 г",
+            "rect": {
+              "x": 143,
+              "y": 721,
+              "width": 111,
+              "height": 16
+            },
+            "side": "reference",
+            "expected": "72 г"
+          }
+        ],
+        "checkedBlocks": 38,
+        "matchedBlocks": 26,
+        "referenceBlocks": 30,
+        "limited": false,
+        "message": "Сопоставление элементов по тексту и положению приблизительное. Орфография RU/EN — локальные словари и словарь меню. Пунктуация — базовые правила пробелов и повторов, не полная проверка грамматики. Висячие предлоги проверяются по переносу строк в DOM. Текст внутри картинок, canvas и недоступных iframe не проверяется."
+      }
+    },
+    "after": {
+      "id": "4f42acf0-ab6d-405b-a920-7de8675cc8c5",
+      "referenceId": "406a531f-ae91-4136-a1d6-86b2caf9b271",
+      "captureId": "634f0979-1775-40a4-8c9b-b376a5e05a15",
+      "referenceName": "Экран поиска · геометрия v4",
+      "captureName": "Поиск · сопоставление товаров",
+      "config": {
+        "width": 393,
+        "height": 806,
+        "designTop": 52,
+        "designBottom": 0,
+        "captureTop": 0,
+        "captureBottom": 0,
+        "tolerance": 24,
+        "maxStates": 8,
+        "variableProducts": true,
+        "ignoreImages": true,
+        "ignoreText": false,
+        "checkText": true,
+        "textAllowlist": "",
+        "menuDictionary": true,
+        "fontAliases": "SB Sans Text = sbsans\nSB Sans Display = sbsansdisplay",
+        "adaptViewport": true,
+        "allowPartialHeight": false,
+        "separateText": true,
+        "browserEngine": "chromium",
+        "compatibleHttps": true,
+        "allowCart": false,
+        "pageName": ""
+      },
+      "createdAt": "2026-11-13T16:53:53.012Z",
+      "viewport": {
+        "expected": {
+          "width": 393,
+          "height": 754
+        },
+        "actual": {
+          "width": 393,
+          "height": 754
+        },
+        "recaptured": true
+      },
+      "analysisVersion": 4,
+      "productReview": {
+        "enabled": true,
+        "matchedCards": 9,
+        "matchedFields": 27,
+        "allowedDifferences": 26,
+        "missingFields": 0,
+        "methods": [
+          "repeated-card"
+        ],
+        "warnings": [
+          "Есть разные состояния акции: значения скидок и старые цены допускаются; цвет и насыщенность акционной цены между разными состояниями не сравниваются."
+        ],
+        "message": "Сопоставление по роли и структуре карточки, а не по названию товара. Фото и значения полей исключаются только у распознанных пар; геометрия проверяется отдельно. Неоднозначные области остаются в проверке."
+      },
+      "geometryReview": {
+        "status": "partial",
+        "issues": [
+          {
+            "id": "geometry-0",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 16,
+              "y": 112,
+              "width": 115,
+              "height": 115
+            },
+            "referenceRect": {
+              "x": 16,
+              "y": 120,
+              "width": 115,
+              "height": 115
+            },
+            "message": "Положение Y: 120 → 112 px.",
+            "properties": [
+              "Положение Y: 120 → 112 px"
+            ]
+          },
+          {
+            "id": "geometry-1",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 139,
+              "y": 112,
+              "width": 115,
+              "height": 115
+            },
+            "referenceRect": {
+              "x": 139,
+              "y": 120,
+              "width": 115,
+              "height": 115
+            },
+            "message": "Положение Y: 120 → 112 px.",
+            "properties": [
+              "Положение Y: 120 → 112 px"
+            ]
+          },
+          {
+            "id": "geometry-2",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 262,
+              "y": 112,
+              "width": 115,
+              "height": 115
+            },
+            "referenceRect": {
+              "x": 262,
+              "y": 120,
+              "width": 115,
+              "height": 115
+            },
+            "message": "Положение Y: 120 → 112 px.",
+            "properties": [
+              "Положение Y: 120 → 112 px"
+            ]
+          },
+          {
+            "id": "geometry-3",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 16,
+              "y": 323,
+              "width": 115,
+              "height": 115
+            },
+            "referenceRect": {
+              "x": 16,
+              "y": 331,
+              "width": 115,
+              "height": 115
+            },
+            "message": "Положение Y: 331 → 323 px.",
+            "properties": [
+              "Положение Y: 331 → 323 px"
+            ]
+          },
+          {
+            "id": "geometry-4",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 139,
+              "y": 323,
+              "width": 115,
+              "height": 115
+            },
+            "referenceRect": {
+              "x": 139,
+              "y": 331,
+              "width": 115,
+              "height": 115
+            },
+            "message": "Положение Y: 331 → 323 px.",
+            "properties": [
+              "Положение Y: 331 → 323 px"
+            ]
+          },
+          {
+            "id": "geometry-5",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 262,
+              "y": 323,
+              "width": 115,
+              "height": 115
+            },
+            "referenceRect": {
+              "x": 262,
+              "y": 331,
+              "width": 115,
+              "height": 115
+            },
+            "message": "Положение Y: 331 → 323 px.",
+            "properties": [
+              "Положение Y: 331 → 323 px"
+            ]
+          },
+          {
+            "id": "geometry-6",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 16,
+              "y": 534,
+              "width": 115,
+              "height": 115
+            },
+            "referenceRect": {
+              "x": 16,
+              "y": 542,
+              "width": 115,
+              "height": 115
+            },
+            "message": "Положение Y: 542 → 534 px.",
+            "properties": [
+              "Положение Y: 542 → 534 px"
+            ]
+          },
+          {
+            "id": "geometry-7",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 139,
+              "y": 534,
+              "width": 115,
+              "height": 115
+            },
+            "referenceRect": {
+              "x": 139,
+              "y": 542,
+              "width": 115,
+              "height": 115
+            },
+            "message": "Положение Y: 542 → 534 px.",
+            "properties": [
+              "Положение Y: 542 → 534 px"
+            ]
+          },
+          {
+            "id": "geometry-8",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 262,
+              "y": 534,
+              "width": 115,
+              "height": 115
+            },
+            "referenceRect": {
+              "x": 262,
+              "y": 542,
+              "width": 115,
+              "height": 115
+            },
+            "message": "Положение Y: 542 → 534 px.",
+            "properties": [
+              "Положение Y: 542 → 534 px"
+            ]
+          },
+          {
+            "id": "geometry-9",
+            "kind": "geometry",
+            "title": "Геометрия текста",
+            "rect": {
+              "x": 317,
+              "y": 10,
+              "width": 63.4375,
+              "height": 20
+            },
+            "referenceRect": {
+              "x": 317,
+              "y": 18,
+              "width": 60,
+              "height": 20
+            },
+            "message": "Положение текста Y: 18 → 10 px.",
+            "properties": [
+              "Положение текста Y: 18 → 10 px"
+            ]
+          },
+          {
+            "id": "geometry-10",
+            "kind": "geometry",
+            "title": "Геометрия текста",
+            "rect": {
+              "x": 16,
+              "y": 68,
+              "width": 361,
+              "height": 24
+            },
+            "referenceRect": {
+              "x": 16,
+              "y": 76,
+              "width": 361,
+              "height": 24
+            },
+            "message": "Положение текста Y: 76 → 68 px.",
+            "properties": [
+              "Положение текста Y: 76 → 68 px"
+            ]
+          },
+          {
+            "id": "geometry-11",
+            "kind": "geometry",
+            "title": "Поле товара · название",
+            "rect": {
+              "x": 16,
+              "y": 257,
+              "width": 115,
+              "height": 32
+            },
+            "referenceRect": {
+              "x": 20,
+              "y": 265,
+              "width": 111,
+              "height": 32
+            },
+            "message": "Отступ поля слева: 4 → 0 px; Ширина блока: 111 → 115 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px",
+              "Ширина блока: 111 → 115 px"
+            ]
+          },
+          {
+            "id": "geometry-12",
+            "kind": "geometry",
+            "title": "Поле товара · цена",
+            "rect": {
+              "x": 16,
+              "y": 235,
+              "width": 39.484375,
+              "height": 20
+            },
+            "referenceRect": {
+              "x": 20,
+              "y": 243,
+              "width": 40,
+              "height": 20
+            },
+            "message": "Отступ поля слева: 4 → 0 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px"
+            ]
+          },
+          {
+            "id": "geometry-13",
+            "kind": "geometry",
+            "title": "Поле товара · объём / размер",
+            "rect": {
+              "x": 16,
+              "y": 291,
+              "width": 115,
+              "height": 16
+            },
+            "referenceRect": {
+              "x": 20,
+              "y": 299,
+              "width": 111,
+              "height": 16
+            },
+            "message": "Отступ поля слева: 4 → 0 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px"
+            ]
+          },
+          {
+            "id": "geometry-14",
+            "kind": "geometry",
+            "title": "Поле товара · название",
+            "rect": {
+              "x": 139,
+              "y": 257,
+              "width": 115,
+              "height": 32
+            },
+            "referenceRect": {
+              "x": 143,
+              "y": 265,
+              "width": 111,
+              "height": 48
+            },
+            "message": "Отступ поля слева: 4 → 0 px; Ширина блока: 111 → 115 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px",
+              "Ширина блока: 111 → 115 px"
+            ]
+          },
+          {
+            "id": "geometry-15",
+            "kind": "geometry",
+            "title": "Поле товара · цена",
+            "rect": {
+              "x": 139,
+              "y": 235,
+              "width": 39.484375,
+              "height": 20
+            },
+            "referenceRect": {
+              "x": 143,
+              "y": 243,
+              "width": 40,
+              "height": 20
+            },
+            "message": "Отступ поля слева: 4 → 0 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px"
+            ]
+          },
+          {
+            "id": "geometry-16",
+            "kind": "geometry",
+            "title": "Поле товара · объём / размер",
+            "rect": {
+              "x": 139,
+              "y": 291,
+              "width": 115,
+              "height": 16
+            },
+            "referenceRect": {
+              "x": 143,
+              "y": 299,
+              "width": 111,
+              "height": 16
+            },
+            "message": "Отступ поля слева: 4 → 0 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px"
+            ]
+          },
+          {
+            "id": "geometry-17",
+            "kind": "geometry",
+            "title": "Поле товара · название",
+            "rect": {
+              "x": 262,
+              "y": 257,
+              "width": 115,
+              "height": 32
+            },
+            "referenceRect": {
+              "x": 266,
+              "y": 265,
+              "width": 111,
+              "height": 64
+            },
+            "message": "Отступ поля слева: 4 → 0 px; Ширина блока: 111 → 115 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px",
+              "Ширина блока: 111 → 115 px"
+            ]
+          },
+          {
+            "id": "geometry-18",
+            "kind": "geometry",
+            "title": "Поле товара · цена",
+            "rect": {
+              "x": 262,
+              "y": 235,
+              "width": 39.484375,
+              "height": 20
+            },
+            "referenceRect": {
+              "x": 266,
+              "y": 243,
+              "width": 40,
+              "height": 20
+            },
+            "message": "Отступ поля слева: 4 → 0 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px"
+            ]
+          },
+          {
+            "id": "geometry-19",
+            "kind": "geometry",
+            "title": "Поле товара · объём / размер",
+            "rect": {
+              "x": 262,
+              "y": 291,
+              "width": 115,
+              "height": 16
+            },
+            "referenceRect": {
+              "x": 266,
+              "y": 299,
+              "width": 111,
+              "height": 16
+            },
+            "message": "Отступ поля слева: 4 → 0 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px"
+            ]
+          },
+          {
+            "id": "geometry-20",
+            "kind": "geometry",
+            "title": "Поле товара · название",
+            "rect": {
+              "x": 16,
+              "y": 468,
+              "width": 115,
+              "height": 16
+            },
+            "referenceRect": {
+              "x": 20,
+              "y": 476,
+              "width": 111,
+              "height": 48
+            },
+            "message": "Отступ поля слева: 4 → 0 px; Ширина блока: 111 → 115 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px",
+              "Ширина блока: 111 → 115 px"
+            ]
+          },
+          {
+            "id": "geometry-21",
+            "kind": "geometry",
+            "title": "Поле товара · цена",
+            "rect": {
+              "x": 16,
+              "y": 446,
+              "width": 38.890625,
+              "height": 20
+            },
+            "referenceRect": {
+              "x": 20,
+              "y": 454,
+              "width": 40,
+              "height": 20
+            },
+            "message": "Отступ поля слева: 4 → 0 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px"
+            ]
+          },
+          {
+            "id": "geometry-22",
+            "kind": "geometry",
+            "title": "Поле товара · объём / размер",
+            "rect": {
+              "x": 16,
+              "y": 486,
+              "width": 115,
+              "height": 16
+            },
+            "referenceRect": {
+              "x": 20,
+              "y": 510,
+              "width": 111,
+              "height": 16
+            },
+            "message": "Отступ поля слева: 4 → 0 px; Отступ поля сверху: 36 → 20 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px",
+              "Отступ поля сверху: 36 → 20 px"
+            ]
+          },
+          {
+            "id": "geometry-23",
+            "kind": "geometry",
+            "title": "Поле товара · название",
+            "rect": {
+              "x": 139,
+              "y": 468,
+              "width": 115,
+              "height": 32
+            },
+            "referenceRect": {
+              "x": 143,
+              "y": 476,
+              "width": 111,
+              "height": 32
+            },
+            "message": "Отступ поля слева: 4 → 0 px; Ширина блока: 111 → 115 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px",
+              "Ширина блока: 111 → 115 px"
+            ]
+          },
+          {
+            "id": "geometry-24",
+            "kind": "geometry",
+            "title": "Поле товара · цена",
+            "rect": {
+              "x": 139,
+              "y": 446,
+              "width": 39.484375,
+              "height": 20
+            },
+            "referenceRect": {
+              "x": 143,
+              "y": 454,
+              "width": 40,
+              "height": 20
+            },
+            "message": "Отступ поля слева: 4 → 0 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px"
+            ]
+          },
+          {
+            "id": "geometry-25",
+            "kind": "geometry",
+            "title": "Поле товара · объём / размер",
+            "rect": {
+              "x": 139,
+              "y": 502,
+              "width": 115,
+              "height": 16
+            },
+            "referenceRect": {
+              "x": 143,
+              "y": 510,
+              "width": 111,
+              "height": 16
+            },
+            "message": "Отступ поля слева: 4 → 0 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px"
+            ]
+          },
+          {
+            "id": "geometry-26",
+            "kind": "geometry",
+            "title": "Поле товара · название",
+            "rect": {
+              "x": 262,
+              "y": 468,
+              "width": 115,
+              "height": 32
+            },
+            "referenceRect": {
+              "x": 266,
+              "y": 476,
+              "width": 111,
+              "height": 32
+            },
+            "message": "Отступ поля слева: 4 → 0 px; Ширина блока: 111 → 115 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px",
+              "Ширина блока: 111 → 115 px"
+            ]
+          },
+          {
+            "id": "geometry-27",
+            "kind": "geometry",
+            "title": "Поле товара · цена",
+            "rect": {
+              "x": 262,
+              "y": 446,
+              "width": 39.1875,
+              "height": 20
+            },
+            "referenceRect": {
+              "x": 266,
+              "y": 454,
+              "width": 40,
+              "height": 20
+            },
+            "message": "Отступ поля слева: 4 → 0 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px"
+            ]
+          },
+          {
+            "id": "geometry-28",
+            "kind": "geometry",
+            "title": "Поле товара · объём / размер",
+            "rect": {
+              "x": 262,
+              "y": 502,
+              "width": 115,
+              "height": 16
+            },
+            "referenceRect": {
+              "x": 266,
+              "y": 510,
+              "width": 111,
+              "height": 16
+            },
+            "message": "Отступ поля слева: 4 → 0 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px"
+            ]
+          },
+          {
+            "id": "geometry-29",
+            "kind": "geometry",
+            "title": "Поле товара · название",
+            "rect": {
+              "x": 16,
+              "y": 679,
+              "width": 115,
+              "height": 32
+            },
+            "referenceRect": {
+              "x": 20,
+              "y": 687,
+              "width": 111,
+              "height": 48
+            },
+            "message": "Отступ поля слева: 4 → 0 px; Ширина блока: 111 → 115 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px",
+              "Ширина блока: 111 → 115 px"
+            ]
+          },
+          {
+            "id": "geometry-30",
+            "kind": "geometry",
+            "title": "Поле товара · цена",
+            "rect": {
+              "x": 16,
+              "y": 657,
+              "width": 30.546875,
+              "height": 20
+            },
+            "referenceRect": {
+              "x": 20,
+              "y": 665,
+              "width": 40,
+              "height": 20
+            },
+            "message": "Отступ поля слева: 4 → 0 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px"
+            ]
+          },
+          {
+            "id": "geometry-31",
+            "kind": "geometry",
+            "title": "Поле товара · объём / размер",
+            "rect": {
+              "x": 16,
+              "y": 713,
+              "width": 115,
+              "height": 16
+            },
+            "referenceRect": {
+              "x": 20,
+              "y": 721,
+              "width": 111,
+              "height": 16
+            },
+            "message": "Отступ поля слева: 4 → 0 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px"
+            ]
+          },
+          {
+            "id": "geometry-32",
+            "kind": "geometry",
+            "title": "Поле товара · название",
+            "rect": {
+              "x": 139,
+              "y": 679,
+              "width": 115,
+              "height": 16
+            },
+            "referenceRect": {
+              "x": 143,
+              "y": 687,
+              "width": 111,
+              "height": 32
+            },
+            "message": "Отступ поля слева: 4 → 0 px; Ширина блока: 111 → 115 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px",
+              "Ширина блока: 111 → 115 px"
+            ]
+          },
+          {
+            "id": "geometry-33",
+            "kind": "geometry",
+            "title": "Поле товара · цена",
+            "rect": {
+              "x": 139,
+              "y": 657,
+              "width": 39.1875,
+              "height": 20
+            },
+            "referenceRect": {
+              "x": 143,
+              "y": 665,
+              "width": 40,
+              "height": 20
+            },
+            "message": "Отступ поля слева: 4 → 0 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px"
+            ]
+          },
+          {
+            "id": "geometry-34",
+            "kind": "geometry",
+            "title": "Поле товара · объём / размер",
+            "rect": {
+              "x": 139,
+              "y": 697,
+              "width": 115,
+              "height": 16
+            },
+            "referenceRect": {
+              "x": 143,
+              "y": 721,
+              "width": 111,
+              "height": 16
+            },
+            "message": "Отступ поля слева: 4 → 0 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px"
+            ]
+          },
+          {
+            "id": "geometry-35",
+            "kind": "geometry",
+            "title": "Поле товара · название",
+            "rect": {
+              "x": 262,
+              "y": 679,
+              "width": 115,
+              "height": 32
+            },
+            "referenceRect": {
+              "x": 266,
+              "y": 687,
+              "width": 111,
+              "height": 48
+            },
+            "message": "Отступ поля слева: 4 → 0 px; Ширина блока: 111 → 115 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px",
+              "Ширина блока: 111 → 115 px"
+            ]
+          },
+          {
+            "id": "geometry-36",
+            "kind": "geometry",
+            "title": "Поле товара · цена",
+            "rect": {
+              "x": 262,
+              "y": 657,
+              "width": 30.546875,
+              "height": 20
+            },
+            "referenceRect": {
+              "x": 266,
+              "y": 665,
+              "width": 40,
+              "height": 20
+            },
+            "message": "Отступ поля слева: 4 → 0 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px"
+            ]
+          },
+          {
+            "id": "geometry-37",
+            "kind": "geometry",
+            "title": "Поле товара · объём / размер",
+            "rect": {
+              "x": 262,
+              "y": 713,
+              "width": 115,
+              "height": 16
+            },
+            "referenceRect": {
+              "x": 266,
+              "y": 721,
+              "width": 111,
+              "height": 16
+            },
+            "message": "Отступ поля слева: 4 → 0 px.",
+            "properties": [
+              "Отступ поля слева: 4 → 0 px"
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 16,
+              "y": 120,
+              "width": 115,
+              "height": 115
+            },
+            "rect": {
+              "x": 16,
+              "y": 112,
+              "width": 115,
+              "height": 115
+            },
+            "changed": true
+          },
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 139,
+              "y": 120,
+              "width": 115,
+              "height": 115
+            },
+            "rect": {
+              "x": 139,
+              "y": 112,
+              "width": 115,
+              "height": 115
+            },
+            "changed": true
+          },
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 262,
+              "y": 120,
+              "width": 115,
+              "height": 115
+            },
+            "rect": {
+              "x": 262,
+              "y": 112,
+              "width": 115,
+              "height": 115
+            },
+            "changed": true
+          },
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 16,
+              "y": 331,
+              "width": 115,
+              "height": 115
+            },
+            "rect": {
+              "x": 16,
+              "y": 323,
+              "width": 115,
+              "height": 115
+            },
+            "changed": true
+          },
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 139,
+              "y": 331,
+              "width": 115,
+              "height": 115
+            },
+            "rect": {
+              "x": 139,
+              "y": 323,
+              "width": 115,
+              "height": 115
+            },
+            "changed": true
+          },
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 262,
+              "y": 331,
+              "width": 115,
+              "height": 115
+            },
+            "rect": {
+              "x": 262,
+              "y": 323,
+              "width": 115,
+              "height": 115
+            },
+            "changed": true
+          },
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 16,
+              "y": 542,
+              "width": 115,
+              "height": 115
+            },
+            "rect": {
+              "x": 16,
+              "y": 534,
+              "width": 115,
+              "height": 115
+            },
+            "changed": true
+          },
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 139,
+              "y": 542,
+              "width": 115,
+              "height": 115
+            },
+            "rect": {
+              "x": 139,
+              "y": 534,
+              "width": 115,
+              "height": 115
+            },
+            "changed": true
+          },
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 262,
+              "y": 542,
+              "width": 115,
+              "height": 115
+            },
+            "rect": {
+              "x": 262,
+              "y": 534,
+              "width": 115,
+              "height": 115
+            },
+            "changed": true
+          },
+          {
+            "kind": "text-lines",
+            "referenceRect": {
+              "x": 317,
+              "y": 18,
+              "width": 60,
+              "height": 20
+            },
+            "rect": {
+              "x": 317,
+              "y": 10,
+              "width": 63.4375,
+              "height": 20
+            },
+            "changed": true,
+            "dimensions": "line-position",
+            "sameCopy": true
+          },
+          {
+            "kind": "text-lines",
+            "referenceRect": {
+              "x": 16,
+              "y": 76,
+              "width": 361,
+              "height": 24
+            },
+            "rect": {
+              "x": 16,
+              "y": 68,
+              "width": 361,
+              "height": 24
+            },
+            "changed": true,
+            "dimensions": "text-frame",
+            "sameCopy": true
+          },
+          {
+            "kind": "product-field",
+            "role": "name",
+            "referenceRect": {
+              "x": 20,
+              "y": 265,
+              "width": 111,
+              "height": 32
+            },
+            "rect": {
+              "x": 16,
+              "y": 257,
+              "width": 115,
+              "height": 32
+            },
+            "changed": true,
+            "dimensions": "text-frame"
+          },
+          {
+            "kind": "product-field",
+            "role": "price",
+            "referenceRect": {
+              "x": 20,
+              "y": 243,
+              "width": 40,
+              "height": 20
+            },
+            "rect": {
+              "x": 16,
+              "y": 235,
+              "width": 39.484375,
+              "height": 20
+            },
+            "changed": true,
+            "dimensions": "flow-gap"
+          },
+          {
+            "kind": "product-field",
+            "role": "unit",
+            "referenceRect": {
+              "x": 20,
+              "y": 299,
+              "width": 111,
+              "height": 16
+            },
+            "rect": {
+              "x": 16,
+              "y": 291,
+              "width": 115,
+              "height": 16
+            },
+            "changed": true,
+            "dimensions": "flow-gap"
+          },
+          {
+            "kind": "product-field",
+            "role": "name",
+            "referenceRect": {
+              "x": 143,
+              "y": 265,
+              "width": 111,
+              "height": 48
+            },
+            "rect": {
+              "x": 139,
+              "y": 257,
+              "width": 115,
+              "height": 32
+            },
+            "changed": true,
+            "dimensions": "text-frame"
+          },
+          {
+            "kind": "product-field",
+            "role": "price",
+            "referenceRect": {
+              "x": 143,
+              "y": 243,
+              "width": 40,
+              "height": 20
+            },
+            "rect": {
+              "x": 139,
+              "y": 235,
+              "width": 39.484375,
+              "height": 20
+            },
+            "changed": true,
+            "dimensions": "flow-gap"
+          },
+          {
+            "kind": "product-field",
+            "role": "unit",
+            "referenceRect": {
+              "x": 143,
+              "y": 299,
+              "width": 111,
+              "height": 16
+            },
+            "rect": {
+              "x": 139,
+              "y": 291,
+              "width": 115,
+              "height": 16
+            },
+            "changed": true,
+            "dimensions": "flow-gap"
+          },
+          {
+            "kind": "product-field",
+            "role": "name",
+            "referenceRect": {
+              "x": 266,
+              "y": 265,
+              "width": 111,
+              "height": 64
+            },
+            "rect": {
+              "x": 262,
+              "y": 257,
+              "width": 115,
+              "height": 32
+            },
+            "changed": true,
+            "dimensions": "text-frame"
+          },
+          {
+            "kind": "product-field",
+            "role": "price",
+            "referenceRect": {
+              "x": 266,
+              "y": 243,
+              "width": 40,
+              "height": 20
+            },
+            "rect": {
+              "x": 262,
+              "y": 235,
+              "width": 39.484375,
+              "height": 20
+            },
+            "changed": true,
+            "dimensions": "flow-gap"
+          },
+          {
+            "kind": "product-field",
+            "role": "unit",
+            "referenceRect": {
+              "x": 266,
+              "y": 299,
+              "width": 111,
+              "height": 16
+            },
+            "rect": {
+              "x": 262,
+              "y": 291,
+              "width": 115,
+              "height": 16
+            },
+            "changed": true,
+            "dimensions": "flow-gap"
+          },
+          {
+            "kind": "product-field",
+            "role": "name",
+            "referenceRect": {
+              "x": 20,
+              "y": 476,
+              "width": 111,
+              "height": 48
+            },
+            "rect": {
+              "x": 16,
+              "y": 468,
+              "width": 115,
+              "height": 16
+            },
+            "changed": true,
+            "dimensions": "text-frame"
+          },
+          {
+            "kind": "product-field",
+            "role": "price",
+            "referenceRect": {
+              "x": 20,
+              "y": 454,
+              "width": 40,
+              "height": 20
+            },
+            "rect": {
+              "x": 16,
+              "y": 446,
+              "width": 38.890625,
+              "height": 20
+            },
+            "changed": true,
+            "dimensions": "flow-gap"
+          },
+          {
+            "kind": "product-field",
+            "role": "unit",
+            "referenceRect": {
+              "x": 20,
+              "y": 510,
+              "width": 111,
+              "height": 16
+            },
+            "rect": {
+              "x": 16,
+              "y": 486,
+              "width": 115,
+              "height": 16
+            },
+            "changed": true,
+            "dimensions": "flow-gap"
+          },
+          {
+            "kind": "product-field",
+            "role": "name",
+            "referenceRect": {
+              "x": 143,
+              "y": 476,
+              "width": 111,
+              "height": 32
+            },
+            "rect": {
+              "x": 139,
+              "y": 468,
+              "width": 115,
+              "height": 32
+            },
+            "changed": true,
+            "dimensions": "text-frame"
+          },
+          {
+            "kind": "product-field",
+            "role": "price",
+            "referenceRect": {
+              "x": 143,
+              "y": 454,
+              "width": 40,
+              "height": 20
+            },
+            "rect": {
+              "x": 139,
+              "y": 446,
+              "width": 39.484375,
+              "height": 20
+            },
+            "changed": true,
+            "dimensions": "flow-gap"
+          },
+          {
+            "kind": "product-field",
+            "role": "unit",
+            "referenceRect": {
+              "x": 143,
+              "y": 510,
+              "width": 111,
+              "height": 16
+            },
+            "rect": {
+              "x": 139,
+              "y": 502,
+              "width": 115,
+              "height": 16
+            },
+            "changed": true,
+            "dimensions": "flow-gap"
+          },
+          {
+            "kind": "product-field",
+            "role": "name",
+            "referenceRect": {
+              "x": 266,
+              "y": 476,
+              "width": 111,
+              "height": 32
+            },
+            "rect": {
+              "x": 262,
+              "y": 468,
+              "width": 115,
+              "height": 32
+            },
+            "changed": true,
+            "dimensions": "text-frame"
+          },
+          {
+            "kind": "product-field",
+            "role": "price",
+            "referenceRect": {
+              "x": 266,
+              "y": 454,
+              "width": 40,
+              "height": 20
+            },
+            "rect": {
+              "x": 262,
+              "y": 446,
+              "width": 39.1875,
+              "height": 20
+            },
+            "changed": true,
+            "dimensions": "flow-gap"
+          },
+          {
+            "kind": "product-field",
+            "role": "unit",
+            "referenceRect": {
+              "x": 266,
+              "y": 510,
+              "width": 111,
+              "height": 16
+            },
+            "rect": {
+              "x": 262,
+              "y": 502,
+              "width": 115,
+              "height": 16
+            },
+            "changed": true,
+            "dimensions": "flow-gap"
+          },
+          {
+            "kind": "product-field",
+            "role": "name",
+            "referenceRect": {
+              "x": 20,
+              "y": 687,
+              "width": 111,
+              "height": 48
+            },
+            "rect": {
+              "x": 16,
+              "y": 679,
+              "width": 115,
+              "height": 32
+            },
+            "changed": true,
+            "dimensions": "text-frame"
+          },
+          {
+            "kind": "product-field",
+            "role": "price",
+            "referenceRect": {
+              "x": 20,
+              "y": 665,
+              "width": 40,
+              "height": 20
+            },
+            "rect": {
+              "x": 16,
+              "y": 657,
+              "width": 30.546875,
+              "height": 20
+            },
+            "changed": true,
+            "dimensions": "flow-gap"
+          },
+          {
+            "kind": "product-field",
+            "role": "unit",
+            "referenceRect": {
+              "x": 20,
+              "y": 721,
+              "width": 111,
+              "height": 16
+            },
+            "rect": {
+              "x": 16,
+              "y": 713,
+              "width": 115,
+              "height": 16
+            },
+            "changed": true,
+            "dimensions": "flow-gap"
+          },
+          {
+            "kind": "product-field",
+            "role": "name",
+            "referenceRect": {
+              "x": 143,
+              "y": 687,
+              "width": 111,
+              "height": 32
+            },
+            "rect": {
+              "x": 139,
+              "y": 679,
+              "width": 115,
+              "height": 16
+            },
+            "changed": true,
+            "dimensions": "text-frame"
+          },
+          {
+            "kind": "product-field",
+            "role": "price",
+            "referenceRect": {
+              "x": 143,
+              "y": 665,
+              "width": 40,
+              "height": 20
+            },
+            "rect": {
+              "x": 139,
+              "y": 657,
+              "width": 39.1875,
+              "height": 20
+            },
+            "changed": true,
+            "dimensions": "flow-gap"
+          },
+          {
+            "kind": "product-field",
+            "role": "unit",
+            "referenceRect": {
+              "x": 143,
+              "y": 721,
+              "width": 111,
+              "height": 16
+            },
+            "rect": {
+              "x": 139,
+              "y": 697,
+              "width": 115,
+              "height": 16
+            },
+            "changed": true,
+            "dimensions": "flow-gap"
+          },
+          {
+            "kind": "product-field",
+            "role": "name",
+            "referenceRect": {
+              "x": 266,
+              "y": 687,
+              "width": 111,
+              "height": 48
+            },
+            "rect": {
+              "x": 262,
+              "y": 679,
+              "width": 115,
+              "height": 32
+            },
+            "changed": true,
+            "dimensions": "text-frame"
+          },
+          {
+            "kind": "product-field",
+            "role": "price",
+            "referenceRect": {
+              "x": 266,
+              "y": 665,
+              "width": 40,
+              "height": 20
+            },
+            "rect": {
+              "x": 262,
+              "y": 657,
+              "width": 30.546875,
+              "height": 20
+            },
+            "changed": true,
+            "dimensions": "flow-gap"
+          },
+          {
+            "kind": "product-field",
+            "role": "unit",
+            "referenceRect": {
+              "x": 266,
+              "y": 721,
+              "width": 111,
+              "height": 16
+            },
+            "rect": {
+              "x": 262,
+              "y": 713,
+              "width": 115,
+              "height": 16
+            },
+            "changed": true,
+            "dimensions": "flow-gap"
+          }
+        ],
+        "gaps": [
+          {
+            "axis": "x",
+            "expected": 8,
+            "actual": 8
+          },
+          {
+            "axis": "y",
+            "expected": 96,
+            "actual": 96
+          },
+          {
+            "axis": "x",
+            "expected": 8,
+            "actual": 8
+          },
+          {
+            "axis": "y",
+            "expected": 96,
+            "actual": 96
+          },
+          {
+            "axis": "y",
+            "expected": 96,
+            "actual": 96
+          },
+          {
+            "axis": "x",
+            "expected": 8,
+            "actual": 8
+          },
+          {
+            "axis": "y",
+            "expected": 96,
+            "actual": 96
+          },
+          {
+            "axis": "x",
+            "expected": 8,
+            "actual": 8
+          },
+          {
+            "axis": "y",
+            "expected": 96,
+            "actual": 96
+          },
+          {
+            "axis": "y",
+            "expected": 96,
+            "actual": 96
+          },
+          {
+            "axis": "x",
+            "expected": 8,
+            "actual": 8
+          },
+          {
+            "axis": "x",
+            "expected": 8,
+            "actual": 8
+          },
+          {
+            "axis": "y",
+            "expected": 38,
+            "actual": 38
+          },
+          {
+            "axis": "y",
+            "expected": 20,
+            "actual": 20
+          }
+        ],
+        "warnings": [
+          "Есть разные состояния акции: значения скидок и старые цены допускаются; цвет и насыщенность акционной цены между разными состояниями не сравниваются.",
+          "Текстовые строки отделены от размеров кнопок и контейнеров. Ширина проверяется только у сопоставимых фиксированных текстовых рамок; для надписей проверяются положение, высота строк и доступные промежутки. Неоднозначные пары разного текста пропущены.",
+          "Текст: не сопоставлено 1 блоков в макете и 0 в сборке."
+        ],
+        "radiusChecks": 9,
+        "matchedImages": 9,
+        "matchedText": 29,
+        "layoutText": 10,
+        "lineText": 2,
+        "message": "Геометрия проверяется отдельно от содержимого. Сопоставление эвристическое; радиусы проверяются у сопоставленных изображений с данными о границах. Сглаживание углов Figma, тени и все вложенные контейнеры этим анализом не покрыты."
+      },
+      "maskWarnings": [
+        "Текст: часть областей не сопоставлена и не исключена из пиксельной карты.",
+        "Есть разные состояния акции: значения скидок и старые цены допускаются; цвет и насыщенность акционной цены между разными состояниями не сравниваются."
+      ],
+      "status": "compared",
+      "pixelStatus": "checked",
+      "similarity": 96.7,
+      "changedPixels": 3331,
+      "comparedPixels": 101072,
+      "excludedPixels": 195250,
+      "coverage": 100,
+      "unmaskedArea": 34.1,
+      "width": 393,
+      "height": 754,
+      "textSeparation": "structured",
+      "regions": [
+        {
+          "x": 12,
+          "y": 60,
+          "width": 192,
+          "height": 48
+        },
+        {
+          "x": 24,
+          "y": 0,
+          "width": 180,
+          "height": 36
+        },
+        {
+          "x": 312,
+          "y": 12,
+          "width": 72,
+          "height": 24
+        },
+        {
+          "x": 84,
+          "y": 180,
+          "width": 36,
+          "height": 48
+        },
+        {
+          "x": 216,
+          "y": 180,
+          "width": 36,
+          "height": 48
+        },
+        {
+          "x": 0,
+          "y": 732,
+          "width": 60,
+          "height": 22
+        },
+        {
+          "x": 348,
+          "y": 192,
+          "width": 24,
+          "height": 36
+        },
+        {
+          "x": 216,
+          "y": 396,
+          "width": 24,
+          "height": 36
+        },
+        {
+          "x": 96,
+          "y": 612,
+          "width": 24,
+          "height": 36
+        },
+        {
+          "x": 216,
+          "y": 612,
+          "width": 24,
+          "height": 36
+        },
+        {
+          "x": 348,
+          "y": 612,
+          "width": 24,
+          "height": 36
+        },
+        {
+          "x": 96,
+          "y": 408,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "x": 348,
+          "y": 408,
+          "width": 24,
+          "height": 24
+        },
+        {
+          "x": 372,
+          "y": 732,
+          "width": 21,
+          "height": 22
+        }
+      ],
+      "message": "Общий процент соответствия не рассчитывается. Сходство пикселей относится только к площади вне масок; геометрия и текст проверяются отдельно.",
+      "diffMask": "/assets/4f42acf0-ab6d-405b-a920-7de8675cc8c5-mask.png",
+      "diff": "/assets/4f42acf0-ab6d-405b-a920-7de8675cc8c5-diff.png",
+      "designPreview": "/assets/4f42acf0-ab6d-405b-a920-7de8675cc8c5-design.png",
+      "capturePreview": "/assets/4f42acf0-ab6d-405b-a920-7de8675cc8c5-capture.png",
+      "textReview": {
+        "productReview": {
+          "enabled": true,
+          "matchedCards": 9,
+          "matchedFields": 27,
+          "allowedDifferences": 26,
+          "missingFields": 0,
+          "methods": [
+            "repeated-card"
+          ],
+          "warnings": [
+            "Есть разные состояния акции: значения скидок и старые цены допускаются; цвет и насыщенность акционной цены между разными состояниями не сравниваются."
+          ],
+          "message": "Сопоставление по роли и структуре карточки, а не по названию товара. Фото и значения полей исключаются только у распознанных пар; геометрия проверяется отдельно. Неоднозначные области остаются в проверке."
+        },
+        "status": "checked",
+        "issues": [
+          {
+            "id": "text-1",
+            "kind": "hanging",
+            "message": "Предлог «с» остался в конце строки. Свяжите его со следующим словом неразрывным пробелом.",
+            "actual": "Сэндвич с\nМортаделлой и",
+            "rect": {
+              "x": 262,
+              "y": 256,
+              "width": 64.265625,
+              "height": 17
+            }
+          },
+          {
+            "id": "text-2",
+            "kind": "visual-style",
+            "message": "Насыщенность шрифта: 500 → 600; Шрифт: sb sans text → sbsansdisplay. Сопоставление элементов приблизительное.",
+            "actual": "Отмена",
+            "rect": {
+              "x": 317,
+              "y": 9,
+              "width": 63.4375,
+              "height": 22
+            },
+            "referenceRect": {
+              "x": 317,
+              "y": 18,
+              "width": 60,
+              "height": 20
+            },
+            "visualProperties": [
+              "Насыщенность шрифта: 500 → 600",
+              "Шрифт: sb sans text → sbsansdisplay"
+            ]
+          },
+          {
+            "id": "text-3",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "Поиск в Stars",
+            "rect": {
+              "x": 52,
+              "y": 18,
+              "width": 101,
+              "height": 20
+            },
+            "side": "reference",
+            "expected": "Поиск в Stars"
+          }
+        ],
+        "checkedBlocks": 38,
+        "matchedBlocks": 29,
+        "referenceBlocks": 30,
+        "limited": false,
+        "message": "Сопоставление элементов по тексту и положению приблизительное. Орфография RU/EN — локальные словари и словарь меню. Пунктуация — базовые правила пробелов и повторов, не полная проверка грамматики. Висячие предлоги проверяются по переносу строк в DOM. Текст внутри картинок, canvas и недоступных iframe не проверяется."
+      }
+    }
+  },
+  {
+    "key": "product",
+    "referenceId": "0aeb9be6-5de7-4df1-9b1b-967cc5d310db",
+    "captureId": "bea3f338-cd17-45ea-b52e-82c2c55cfd98",
+    "before": {
+      "id": "7dbca043-7ce1-4dd1-81cd-45f49b40969b",
+      "referenceId": "0aeb9be6-5de7-4df1-9b1b-967cc5d310db",
+      "captureId": "bea3f338-cd17-45ea-b52e-82c2c55cfd98",
+      "referenceName": "Карточка товара · геометрия v4",
+      "captureName": "Открыть товар из баннера · сопоставление товаров",
+      "config": {
+        "width": 393,
+        "height": 812,
+        "designTop": 52,
+        "designBottom": 0,
+        "captureTop": 0,
+        "captureBottom": 0,
+        "tolerance": 24,
+        "maxStates": 8,
+        "variableProducts": false,
+        "ignoreImages": true,
+        "ignoreText": false,
+        "checkText": true,
+        "textAllowlist": "",
+        "menuDictionary": true,
+        "fontAliases": "SB Sans Text = sbsans\nSB Sans Display = sbsansdisplay",
+        "adaptViewport": true,
+        "allowPartialHeight": false,
+        "separateText": true,
+        "browserEngine": "chromium",
+        "compatibleHttps": true,
+        "allowCart": false,
+        "pageName": ""
+      },
+      "createdAt": "2026-11-13T16:53:53.041Z",
+      "viewport": {
+        "expected": {
+          "width": 393,
+          "height": 760
+        },
+        "actual": {
+          "width": 393,
+          "height": 760
+        },
+        "recaptured": true
+      },
+      "analysisVersion": 4,
+      "productReview": {
+        "enabled": false,
+        "matchedCards": 0,
+        "matchedFields": 0,
+        "allowedDifferences": 0,
+        "missingFields": 0,
+        "methods": [],
+        "warnings": [],
+        "message": "Сопоставление по роли и структуре карточки, а не по названию товара. Фото и значения полей исключаются только у распознанных пар; геометрия проверяется отдельно. Неоднозначные области остаются в проверке."
+      },
+      "geometryReview": {
+        "status": "partial",
+        "issues": [
+          {
+            "id": "geometry-0",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 8,
+              "y": 108,
+              "width": 377,
+              "height": 308
+            },
+            "referenceRect": {
+              "x": 8,
+              "y": 69,
+              "width": 377,
+              "height": 308
+            },
+            "message": "Скругление (верхний левый): 16 → 18 px; Скругление (верхний правый): 16 → 18 px; Скругление (нижний правый): 16 → 18 px; Скругление (нижний левый): 16 → 18 px; Положение Y: 69 → 108 px.",
+            "properties": [
+              "Скругление (верхний левый): 16 → 18 px",
+              "Скругление (верхний правый): 16 → 18 px",
+              "Скругление (нижний правый): 16 → 18 px",
+              "Скругление (нижний левый): 16 → 18 px",
+              "Положение Y: 69 → 108 px"
+            ]
+          },
+          {
+            "id": "geometry-1",
+            "kind": "geometry",
+            "title": "Геометрия текста",
+            "rect": {
+              "x": 44,
+              "y": 648.5,
+              "width": 87.109375,
+              "height": 18
+            },
+            "referenceRect": {
+              "x": 44,
+              "y": 605,
+              "width": 88,
+              "height": 18
+            },
+            "message": "Положение текста Y: 605 → 648.5 px.",
+            "properties": [
+              "Положение текста Y: 605 → 648.5 px"
+            ]
+          },
+          {
+            "id": "geometry-2",
+            "kind": "geometry",
+            "title": "Геометрия текста",
+            "rect": {
+              "x": 163.109375,
+              "y": 648.5,
+              "width": 100.078125,
+              "height": 18
+            },
+            "referenceRect": {
+              "x": 164,
+              "y": 605,
+              "width": 101,
+              "height": 18
+            },
+            "message": "Положение текста Y: 605 → 648.5 px.",
+            "properties": [
+              "Положение текста Y: 605 → 648.5 px"
+            ]
+          },
+          {
+            "id": "geometry-3",
+            "kind": "geometry",
+            "title": "Геометрия текста",
+            "rect": {
+              "x": 24,
+              "y": 711.5,
+              "width": 60.3125,
+              "height": 28
+            },
+            "referenceRect": {
+              "x": 24,
+              "y": 680,
+              "width": 204,
+              "height": 28
+            },
+            "message": "Положение текста Y: 680 → 711.5 px.",
+            "properties": [
+              "Положение текста Y: 680 → 711.5 px"
+            ]
+          },
+          {
+            "id": "geometry-4",
+            "kind": "geometry",
+            "title": "Геометрия текста",
+            "rect": {
+              "x": 16,
+              "y": 531.5,
+              "width": 361,
+              "height": 60
+            },
+            "referenceRect": {
+              "x": 16,
+              "y": 529,
+              "width": 361,
+              "height": 20
+            },
+            "message": "Положение текста Y: 529 → 531.5 px.",
+            "properties": [
+              "Положение текста Y: 529 → 531.5 px"
+            ]
+          },
+          {
+            "id": "geometry-5",
+            "kind": "geometry",
+            "title": "Отступ между элементами",
+            "rect": {
+              "x": 24,
+              "y": 711.5,
+              "width": 60.3125,
+              "height": 28
+            },
+            "referenceRect": {
+              "x": 24,
+              "y": 680,
+              "width": 204,
+              "height": 28
+            },
+            "message": "Вертикальный промежуток: 57 → 45 px.",
+            "properties": [
+              "Вертикальный промежуток: 57 → 45 px"
+            ]
+          },
+          {
+            "id": "geometry-6",
+            "kind": "geometry",
+            "title": "Отступ между элементами",
+            "rect": {
+              "x": 24,
+              "y": 711.5,
+              "width": 60.3125,
+              "height": 28
+            },
+            "referenceRect": {
+              "x": 24,
+              "y": 680,
+              "width": 204,
+              "height": 28
+            },
+            "message": "Вертикальный промежуток: 57 → 45 px.",
+            "properties": [
+              "Вертикальный промежуток: 57 → 45 px"
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 8,
+              "y": 69,
+              "width": 377,
+              "height": 308
+            },
+            "rect": {
+              "x": 8,
+              "y": 108,
+              "width": 377,
+              "height": 308
+            },
+            "changed": true
+          },
+          {
+            "kind": "text-lines",
+            "referenceRect": {
+              "x": 44,
+              "y": 605,
+              "width": 88,
+              "height": 18
+            },
+            "rect": {
+              "x": 44,
+              "y": 648.5,
+              "width": 87.109375,
+              "height": 18
+            },
+            "changed": true,
+            "dimensions": "line-position",
+            "sameCopy": true
+          },
+          {
+            "kind": "text-lines",
+            "referenceRect": {
+              "x": 164,
+              "y": 605,
+              "width": 101,
+              "height": 18
+            },
+            "rect": {
+              "x": 163.109375,
+              "y": 648.5,
+              "width": 100.078125,
+              "height": 18
+            },
+            "changed": true,
+            "dimensions": "line-position",
+            "sameCopy": true
+          },
+          {
+            "kind": "text-lines",
+            "referenceRect": {
+              "x": 24,
+              "y": 680,
+              "width": 204,
+              "height": 28
+            },
+            "rect": {
+              "x": 24,
+              "y": 711.5,
+              "width": 60.3125,
+              "height": 28
+            },
+            "changed": true,
+            "dimensions": "line-position",
+            "sameCopy": true
+          },
+          {
+            "kind": "text-lines",
+            "referenceRect": {
+              "x": 16,
+              "y": 529,
+              "width": 361,
+              "height": 20
+            },
+            "rect": {
+              "x": 16,
+              "y": 531.5,
+              "width": 361,
+              "height": 60
+            },
+            "changed": true,
+            "dimensions": "text-frame",
+            "sameCopy": false
+          }
+        ],
+        "gaps": [
+          {
+            "axis": "x",
+            "expected": 32,
+            "actual": 32
+          },
+          {
+            "axis": "y",
+            "expected": 57,
+            "actual": 45
+          },
+          {
+            "axis": "y",
+            "expected": 57,
+            "actual": 45
+          }
+        ],
+        "warnings": [
+          "На снимке 1 изображений не загрузились или ещё загружаются. Проверены рамки и доступные радиусы; содержимое заглушек не подтверждает загрузку фотографий.",
+          "Изображения: не сопоставлено 1 в макете и 0 в сборке. Это может быть неполная разметка; отсутствие элемента не доказано.",
+          "Текстовые строки отделены от размеров кнопок и контейнеров. Ширина проверяется только у сопоставимых фиксированных текстовых рамок; для надписей проверяются положение, высота строк и доступные промежутки. Неоднозначные пары разного текста пропущены.",
+          "Текст: не сопоставлено 15 блоков в макете и 6 в сборке."
+        ],
+        "radiusChecks": 1,
+        "matchedImages": 1,
+        "matchedText": 5,
+        "layoutText": 1,
+        "lineText": 4,
+        "message": "Геометрия проверяется отдельно от содержимого. Сопоставление эвристическое; радиусы проверяются у сопоставленных изображений с данными о границах. Сглаживание углов Figma, тени и все вложенные контейнеры этим анализом не покрыты."
+      },
+      "maskWarnings": [
+        "Изображения: часть областей не сопоставлена и не исключена из пиксельной карты.",
+        "Текст: часть областей не сопоставлена и не исключена из пиксельной карты."
+      ],
+      "status": "compared",
+      "pixelStatus": "checked",
+      "similarity": 64.4,
+      "changedPixels": 75303,
+      "comparedPixels": 211506,
+      "excludedPixels": 87174,
+      "coverage": 100,
+      "unmaskedArea": 70.8,
+      "width": 393,
+      "height": 760,
+      "textSeparation": "structured",
+      "regions": [
+        {
+          "x": 12,
+          "y": 372,
+          "width": 381,
+          "height": 388
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 393,
+          "height": 156
+        },
+        {
+          "x": 24,
+          "y": 120,
+          "width": 12,
+          "height": 60
+        },
+        {
+          "x": 0,
+          "y": 732,
+          "width": 24,
+          "height": 28
+        }
+      ],
+      "message": "Общий процент соответствия не рассчитывается. Сходство пикселей относится только к площади вне масок; геометрия и текст проверяются отдельно.",
+      "diffMask": "/assets/7dbca043-7ce1-4dd1-81cd-45f49b40969b-mask.png",
+      "diff": "/assets/7dbca043-7ce1-4dd1-81cd-45f49b40969b-diff.png",
+      "designPreview": "/assets/7dbca043-7ce1-4dd1-81cd-45f49b40969b-design.png",
+      "capturePreview": "/assets/7dbca043-7ce1-4dd1-81cd-45f49b40969b-capture.png",
+      "textReview": {
+        "productReview": {
+          "enabled": false,
+          "matchedCards": 0,
+          "matchedFields": 0,
+          "allowedDifferences": 0,
+          "missingFields": 0,
+          "methods": [],
+          "warnings": [],
+          "message": "Сопоставление по роли и структуре карточки, а не по названию товара. Фото и значения полей исключаются только у распознанных пар; геометрия проверяется отдельно. Неоднозначные области остаются в проверке."
+        },
+        "status": "checked",
+        "issues": [
+          {
+            "id": "text-1",
+            "kind": "visual-style",
+            "message": "Цвет текста: #000000 → #1eba3c. Сопоставление элементов приблизительное.",
+            "actual": "410 ₽",
+            "rect": {
+              "x": 24,
+              "y": 710,
+              "width": 60.3125,
+              "height": 31
+            },
+            "referenceRect": {
+              "x": 24,
+              "y": 680,
+              "width": 204,
+              "height": 28
+            },
+            "visualProperties": [
+              "Цвет текста: #000000 → #1eba3c"
+            ]
+          },
+          {
+            "id": "text-2",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "Маленький",
+            "rect": {
+              "x": 149.125,
+              "y": 432,
+              "width": 94.75,
+              "height": 22
+            },
+            "expected": "Фирменный напиток представляет собой прекрасное сочетание нежного молока, шоколада и прохладного измельчеРазвернуть",
+            "referenceRect": {
+              "x": 16,
+              "y": 433,
+              "width": 361,
+              "height": 60
+            }
+          },
+          {
+            "id": "text-3",
+            "kind": "visual-style",
+            "message": "Размер шрифта: 15 → 17; Насыщенность шрифта: 500 → 600; Шрифт: sb sans text → sbsansdisplay. Сопоставление элементов приблизительное.",
+            "actual": "Маленький",
+            "rect": {
+              "x": 149.125,
+              "y": 432,
+              "width": 94.75,
+              "height": 22
+            },
+            "referenceRect": {
+              "x": 16,
+              "y": 433,
+              "width": 361,
+              "height": 60
+            },
+            "visualProperties": [
+              "Размер шрифта: 15 → 17",
+              "Насыщенность шрифта: 500 → 600",
+              "Шрифт: sb sans text → sbsansdisplay"
+            ]
+          },
+          {
+            "id": "text-4",
+            "kind": "difference",
+            "message": "Текст отличается от ближайшего элемента макета. Проверьте соответствие пары.",
+            "actual": "Готовим из свежих продуктов сразу после заказа. Состав и способ приготовления уточняйте у сотрудника торговой точки.",
+            "rect": {
+              "x": 16,
+              "y": 532,
+              "width": 314.4375,
+              "height": 59
+            },
+            "expected": "молоко, темный шоколад, лёд, взбитые сливки",
+            "referenceRect": {
+              "x": 16,
+              "y": 529,
+              "width": 361,
+              "height": 20
+            }
+          },
+          {
+            "id": "text-5",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "new",
+            "rect": {
+              "x": 32,
+              "y": 128,
+              "width": 23.859375,
+              "height": 15
+            }
+          },
+          {
+            "id": "text-6",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "-20%",
+            "rect": {
+              "x": 32,
+              "y": 156,
+              "width": 30.421875,
+              "height": 15
+            }
+          },
+          {
+            "id": "text-7",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "350 мл",
+            "rect": {
+              "x": 176.34375,
+              "y": 455,
+              "width": 40.3125,
+              "height": 15
+            }
+          },
+          {
+            "id": "text-8",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "Эспрессо-Тоник",
+            "rect": {
+              "x": 16,
+              "y": 494,
+              "width": 190.015625,
+              "height": 31
+            }
+          },
+          {
+            "id": "text-9",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "512,50 ₽",
+            "rect": {
+              "x": 92.3125,
+              "y": 714,
+              "width": 78.28125,
+              "height": 23
+            }
+          },
+          {
+            "id": "text-10",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "В корзину",
+            "rect": {
+              "x": 268.46875,
+              "y": 715,
+              "width": 84.0625,
+              "height": 22
+            }
+          },
+          {
+            "id": "text-11",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "Stars",
+            "rect": {
+              "x": 56,
+              "y": 4,
+              "width": 281,
+              "height": 22
+            },
+            "side": "reference",
+            "expected": "Stars"
+          },
+          {
+            "id": "text-12",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "пр. Кутузовский, д.32, к.1",
+            "rect": {
+              "x": 56,
+              "y": 26,
+              "width": 281,
+              "height": 18
+            },
+            "side": "reference",
+            "expected": "пр. Кутузовский, д.32, к.1"
+          },
+          {
+            "id": "text-13",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "Фраппе шоколадный",
+            "rect": {
+              "x": 16,
+              "y": 397,
+              "width": 247,
+              "height": 28
+            },
+            "side": "reference",
+            "expected": "Фраппе шоколадный"
+          },
+          {
+            "id": "text-14",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "350 мл",
+            "rect": {
+              "x": 271,
+              "y": 397,
+              "width": 80,
+              "height": 28
+            },
+            "side": "reference",
+            "expected": "350 мл"
+          },
+          {
+            "id": "text-15",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "Состав",
+            "rect": {
+              "x": 16,
+              "y": 505,
+              "width": 361,
+              "height": 20
+            },
+            "side": "reference",
+            "expected": "Состав"
+          },
+          {
+            "id": "text-16",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "ккал",
+            "rect": {
+              "x": 36,
+              "y": 649,
+              "width": 77.25,
+              "height": 20
+            },
+            "side": "reference",
+            "expected": "ккал"
+          },
+          {
+            "id": "text-17",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "53.0",
+            "rect": {
+              "x": 36,
+              "y": 673,
+              "width": 77.25,
+              "height": 24
+            },
+            "side": "reference",
+            "expected": "53.0"
+          },
+          {
+            "id": "text-18",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "белки",
+            "rect": {
+              "x": 117.25,
+              "y": 649,
+              "width": 77.25,
+              "height": 20
+            },
+            "side": "reference",
+            "expected": "белки"
+          },
+          {
+            "id": "text-19",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "2.6",
+            "rect": {
+              "x": 117.25,
+              "y": 673,
+              "width": 77.25,
+              "height": 24
+            },
+            "side": "reference",
+            "expected": "2.6"
+          },
+          {
+            "id": "text-20",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "жиры",
+            "rect": {
+              "x": 198.5,
+              "y": 649,
+              "width": 77.25,
+              "height": 20
+            },
+            "side": "reference",
+            "expected": "жиры"
+          },
+          {
+            "id": "text-21",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "3.0",
+            "rect": {
+              "x": 198.5,
+              "y": 673,
+              "width": 77.25,
+              "height": 24
+            },
+            "side": "reference",
+            "expected": "3.0"
+          },
+          {
+            "id": "text-22",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "углеводы",
+            "rect": {
+              "x": 279.75,
+              "y": 649,
+              "width": 77.25,
+              "height": 20
+            },
+            "side": "reference",
+            "expected": "углеводы"
+          },
+          {
+            "id": "text-23",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "4.0",
+            "rect": {
+              "x": 279.75,
+              "y": 673,
+              "width": 77.25,
+              "height": 24
+            },
+            "side": "reference",
+            "expected": "4.0"
+          },
+          {
+            "id": "text-24",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "Всегда кстати",
+            "rect": {
+              "x": 16,
+              "y": 749,
+              "width": 361,
+              "height": 11
+            },
+            "side": "reference",
+            "expected": "Всегда кстати"
+          },
+          {
+            "id": "text-25",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "1",
+            "rect": {
+              "x": 306.5,
+              "y": 684,
+              "width": 8,
+              "height": 20
+            },
+            "side": "reference",
+            "expected": "1"
+          }
+        ],
+        "checkedBlocks": 11,
+        "matchedBlocks": 5,
+        "referenceBlocks": 20,
+        "limited": false,
+        "message": "Сопоставление элементов по тексту и положению приблизительное. Орфография RU/EN — локальные словари и словарь меню. Пунктуация — базовые правила пробелов и повторов, не полная проверка грамматики. Висячие предлоги проверяются по переносу строк в DOM. Текст внутри картинок, canvas и недоступных iframe не проверяется."
+      }
+    },
+    "after": {
+      "id": "b5054a9f-516f-4e3d-b857-5c5435fadffc",
+      "referenceId": "0aeb9be6-5de7-4df1-9b1b-967cc5d310db",
+      "captureId": "bea3f338-cd17-45ea-b52e-82c2c55cfd98",
+      "referenceName": "Карточка товара · геометрия v4",
+      "captureName": "Открыть товар из баннера · сопоставление товаров",
+      "config": {
+        "width": 393,
+        "height": 812,
+        "designTop": 52,
+        "designBottom": 0,
+        "captureTop": 0,
+        "captureBottom": 0,
+        "tolerance": 24,
+        "maxStates": 8,
+        "variableProducts": true,
+        "ignoreImages": true,
+        "ignoreText": false,
+        "checkText": true,
+        "textAllowlist": "",
+        "menuDictionary": true,
+        "fontAliases": "SB Sans Text = sbsans\nSB Sans Display = sbsansdisplay",
+        "adaptViewport": true,
+        "allowPartialHeight": false,
+        "separateText": true,
+        "browserEngine": "chromium",
+        "compatibleHttps": true,
+        "allowCart": false,
+        "pageName": ""
+      },
+      "createdAt": "2026-11-13T16:53:53.068Z",
+      "viewport": {
+        "expected": {
+          "width": 393,
+          "height": 760
+        },
+        "actual": {
+          "width": 393,
+          "height": 760
+        },
+        "recaptured": true
+      },
+      "analysisVersion": 4,
+      "productReview": {
+        "enabled": true,
+        "matchedCards": 1,
+        "matchedFields": 4,
+        "allowedDifferences": 2,
+        "missingFields": 0,
+        "methods": [
+          "detail-structure"
+        ],
+        "warnings": [
+          "Объём / размер находится в разных частях карточки (например, заголовок и выбор варианта). Содержимое допускается, оформление этого поля между разными состояниями не сравнивается.",
+          "Есть разные состояния акции: значения скидок и старые цены допускаются; цвет и насыщенность акционной цены между разными состояниями не сравниваются."
+        ],
+        "message": "Сопоставление по роли и структуре карточки, а не по названию товара. Фото и значения полей исключаются только у распознанных пар; геометрия проверяется отдельно. Неоднозначные области остаются в проверке."
+      },
+      "geometryReview": {
+        "status": "partial",
+        "issues": [
+          {
+            "id": "geometry-0",
+            "kind": "geometry",
+            "title": "Геометрия изображения",
+            "rect": {
+              "x": 8,
+              "y": 108,
+              "width": 377,
+              "height": 308
+            },
+            "referenceRect": {
+              "x": 8,
+              "y": 69,
+              "width": 377,
+              "height": 308
+            },
+            "message": "Скругление (верхний левый): 16 → 18 px; Скругление (верхний правый): 16 → 18 px; Скругление (нижний правый): 16 → 18 px; Скругление (нижний левый): 16 → 18 px; Положение Y: 69 → 108 px.",
+            "properties": [
+              "Скругление (верхний левый): 16 → 18 px",
+              "Скругление (верхний правый): 16 → 18 px",
+              "Скругление (нижний правый): 16 → 18 px",
+              "Скругление (нижний левый): 16 → 18 px",
+              "Положение Y: 69 → 108 px"
+            ]
+          },
+          {
+            "id": "geometry-1",
+            "kind": "geometry",
+            "title": "Геометрия текста",
+            "rect": {
+              "x": 44,
+              "y": 648.5,
+              "width": 87.109375,
+              "height": 18
+            },
+            "referenceRect": {
+              "x": 44,
+              "y": 605,
+              "width": 88,
+              "height": 18
+            },
+            "message": "Положение текста Y: 605 → 648.5 px.",
+            "properties": [
+              "Положение текста Y: 605 → 648.5 px"
+            ]
+          },
+          {
+            "id": "geometry-2",
+            "kind": "geometry",
+            "title": "Геометрия текста",
+            "rect": {
+              "x": 163.109375,
+              "y": 648.5,
+              "width": 100.078125,
+              "height": 18
+            },
+            "referenceRect": {
+              "x": 164,
+              "y": 605,
+              "width": 101,
+              "height": 18
+            },
+            "message": "Положение текста Y: 605 → 648.5 px.",
+            "properties": [
+              "Положение текста Y: 605 → 648.5 px"
+            ]
+          },
+          {
+            "id": "geometry-3",
+            "kind": "geometry",
+            "title": "Поле товара · название",
+            "rect": {
+              "x": 16,
+              "y": 496,
+              "width": 361,
+              "height": 28
+            },
+            "referenceRect": {
+              "x": 16,
+              "y": 397,
+              "width": 247,
+              "height": 28
+            },
+            "message": "Отступ поля сверху: 20 → 80 px.",
+            "properties": [
+              "Отступ поля сверху: 20 → 80 px"
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "kind": "image",
+            "referenceRect": {
+              "x": 8,
+              "y": 69,
+              "width": 377,
+              "height": 308
+            },
+            "rect": {
+              "x": 8,
+              "y": 108,
+              "width": 377,
+              "height": 308
+            },
+            "changed": true
+          },
+          {
+            "kind": "text-lines",
+            "referenceRect": {
+              "x": 44,
+              "y": 605,
+              "width": 88,
+              "height": 18
+            },
+            "rect": {
+              "x": 44,
+              "y": 648.5,
+              "width": 87.109375,
+              "height": 18
+            },
+            "changed": true,
+            "dimensions": "line-position",
+            "sameCopy": true
+          },
+          {
+            "kind": "text-lines",
+            "referenceRect": {
+              "x": 164,
+              "y": 605,
+              "width": 101,
+              "height": 18
+            },
+            "rect": {
+              "x": 163.109375,
+              "y": 648.5,
+              "width": 100.078125,
+              "height": 18
+            },
+            "changed": true,
+            "dimensions": "line-position",
+            "sameCopy": true
+          },
+          {
+            "kind": "product-field",
+            "role": "name",
+            "referenceRect": {
+              "x": 16,
+              "y": 397,
+              "width": 247,
+              "height": 28
+            },
+            "rect": {
+              "x": 16,
+              "y": 496,
+              "width": 361,
+              "height": 28
+            },
+            "changed": true,
+            "dimensions": "flow-gap"
+          },
+          {
+            "kind": "product-field",
+            "role": "price",
+            "referenceRect": {
+              "x": 24,
+              "y": 680,
+              "width": 204,
+              "height": 28
+            },
+            "rect": {
+              "x": 24,
+              "y": 712,
+              "width": 60.3125,
+              "height": 28
+            },
+            "changed": false,
+            "dimensions": "flow-gap"
+          },
+          {
+            "kind": "product-field",
+            "role": "description",
+            "referenceRect": {
+              "x": 16,
+              "y": 433,
+              "width": 361,
+              "height": 60
+            },
+            "rect": {
+              "x": 16,
+              "y": 532,
+              "width": 361,
+              "height": 60
+            },
+            "changed": false,
+            "dimensions": "text-frame"
+          }
+        ],
+        "gaps": [
+          {
+            "axis": "x",
+            "expected": 32,
+            "actual": 32
+          }
+        ],
+        "warnings": [
+          "На снимке 1 изображений не загрузились или ещё загружаются. Проверены рамки и доступные радиусы; содержимое заглушек не подтверждает загрузку фотографий.",
+          "Изображения: не сопоставлено 1 в макете и 0 в сборке. Это может быть неполная разметка; отсутствие элемента не доказано.",
+          "Объём / размер находится в разных частях карточки (например, заголовок и выбор варианта). Содержимое допускается, оформление этого поля между разными состояниями не сравнивается.",
+          "Есть разные состояния акции: значения скидок и старые цены допускаются; цвет и насыщенность акционной цены между разными состояниями не сравниваются.",
+          "Текстовые строки отделены от размеров кнопок и контейнеров. Ширина проверяется только у сопоставимых фиксированных текстовых рамок; для надписей проверяются положение, высота строк и доступные промежутки. Неоднозначные пары разного текста пропущены.",
+          "Текст: не сопоставлено 14 блоков в макете и 2 в сборке."
+        ],
+        "radiusChecks": 1,
+        "matchedImages": 1,
+        "matchedText": 6,
+        "layoutText": 1,
+        "lineText": 2,
+        "message": "Геометрия проверяется отдельно от содержимого. Сопоставление эвристическое; радиусы проверяются у сопоставленных изображений с данными о границах. Сглаживание углов Figma, тени и все вложенные контейнеры этим анализом не покрыты."
+      },
+      "maskWarnings": [
+        "Изображения: часть областей не сопоставлена и не исключена из пиксельной карты.",
+        "Текст: часть областей не сопоставлена и не исключена из пиксельной карты.",
+        "Объём / размер находится в разных частях карточки (например, заголовок и выбор варианта). Содержимое допускается, оформление этого поля между разными состояниями не сравнивается.",
+        "Есть разные состояния акции: значения скидок и старые цены допускаются; цвет и насыщенность акционной цены между разными состояниями не сравниваются."
+      ],
+      "status": "compared",
+      "pixelStatus": "checked",
+      "similarity": 56.4,
+      "changedPixels": 44714,
+      "comparedPixels": 102644,
+      "excludedPixels": 196036,
+      "coverage": 100,
+      "unmaskedArea": 34.4,
+      "width": 393,
+      "height": 760,
+      "textSeparation": "structured",
+      "regions": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 393,
+          "height": 120
+        },
+        {
+          "x": 120,
+          "y": 648,
+          "width": 273,
+          "height": 112
+        },
+        {
+          "x": 24,
+          "y": 588,
+          "width": 120,
+          "height": 96
+        },
+        {
+          "x": 156,
+          "y": 600,
+          "width": 108,
+          "height": 24
+        },
+        {
+          "x": 0,
+          "y": 732,
+          "width": 24,
+          "height": 28
+        }
+      ],
+      "message": "Общий процент соответствия не рассчитывается. Сходство пикселей относится только к площади вне масок; геометрия и текст проверяются отдельно.",
+      "diffMask": "/assets/b5054a9f-516f-4e3d-b857-5c5435fadffc-mask.png",
+      "diff": "/assets/b5054a9f-516f-4e3d-b857-5c5435fadffc-diff.png",
+      "designPreview": "/assets/b5054a9f-516f-4e3d-b857-5c5435fadffc-design.png",
+      "capturePreview": "/assets/b5054a9f-516f-4e3d-b857-5c5435fadffc-capture.png",
+      "textReview": {
+        "productReview": {
+          "enabled": true,
+          "matchedCards": 1,
+          "matchedFields": 4,
+          "allowedDifferences": 2,
+          "missingFields": 0,
+          "methods": [
+            "detail-structure"
+          ],
+          "warnings": [
+            "Объём / размер находится в разных частях карточки (например, заголовок и выбор варианта). Содержимое допускается, оформление этого поля между разными состояниями не сравнивается.",
+            "Есть разные состояния акции: значения скидок и старые цены допускаются; цвет и насыщенность акционной цены между разными состояниями не сравниваются."
+          ],
+          "message": "Сопоставление по роли и структуре карточки, а не по названию товара. Фото и значения полей исключаются только у распознанных пар; геометрия проверяется отдельно. Неоднозначные области остаются в проверке."
+        },
+        "status": "checked",
+        "issues": [
+          {
+            "id": "text-1",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "Маленький",
+            "rect": {
+              "x": 149.125,
+              "y": 432,
+              "width": 94.75,
+              "height": 22
+            }
+          },
+          {
+            "id": "text-2",
+            "kind": "unmatched",
+            "message": "Не удалось уверенно сопоставить текст с элементом макета.",
+            "actual": "В корзину",
+            "rect": {
+              "x": 268.46875,
+              "y": 715,
+              "width": 84.0625,
+              "height": 22
+            }
+          },
+          {
+            "id": "text-3",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "Stars",
+            "rect": {
+              "x": 56,
+              "y": 4,
+              "width": 281,
+              "height": 22
+            },
+            "side": "reference",
+            "expected": "Stars"
+          },
+          {
+            "id": "text-4",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "пр. Кутузовский, д.32, к.1",
+            "rect": {
+              "x": 56,
+              "y": 26,
+              "width": 281,
+              "height": 18
+            },
+            "side": "reference",
+            "expected": "пр. Кутузовский, д.32, к.1"
+          },
+          {
+            "id": "text-5",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "Состав",
+            "rect": {
+              "x": 16,
+              "y": 505,
+              "width": 361,
+              "height": 20
+            },
+            "side": "reference",
+            "expected": "Состав"
+          },
+          {
+            "id": "text-6",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "молоко, темный шоколад, лёд, взбитые сливки",
+            "rect": {
+              "x": 16,
+              "y": 529,
+              "width": 361,
+              "height": 20
+            },
+            "side": "reference",
+            "expected": "молоко, темный шоколад, лёд, взбитые сливки"
+          },
+          {
+            "id": "text-7",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "ккал",
+            "rect": {
+              "x": 36,
+              "y": 649,
+              "width": 77.25,
+              "height": 20
+            },
+            "side": "reference",
+            "expected": "ккал"
+          },
+          {
+            "id": "text-8",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "53.0",
+            "rect": {
+              "x": 36,
+              "y": 673,
+              "width": 77.25,
+              "height": 24
+            },
+            "side": "reference",
+            "expected": "53.0"
+          },
+          {
+            "id": "text-9",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "белки",
+            "rect": {
+              "x": 117.25,
+              "y": 649,
+              "width": 77.25,
+              "height": 20
+            },
+            "side": "reference",
+            "expected": "белки"
+          },
+          {
+            "id": "text-10",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "2.6",
+            "rect": {
+              "x": 117.25,
+              "y": 673,
+              "width": 77.25,
+              "height": 24
+            },
+            "side": "reference",
+            "expected": "2.6"
+          },
+          {
+            "id": "text-11",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "жиры",
+            "rect": {
+              "x": 198.5,
+              "y": 649,
+              "width": 77.25,
+              "height": 20
+            },
+            "side": "reference",
+            "expected": "жиры"
+          },
+          {
+            "id": "text-12",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "3.0",
+            "rect": {
+              "x": 198.5,
+              "y": 673,
+              "width": 77.25,
+              "height": 24
+            },
+            "side": "reference",
+            "expected": "3.0"
+          },
+          {
+            "id": "text-13",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "углеводы",
+            "rect": {
+              "x": 279.75,
+              "y": 649,
+              "width": 77.25,
+              "height": 20
+            },
+            "side": "reference",
+            "expected": "углеводы"
+          },
+          {
+            "id": "text-14",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "4.0",
+            "rect": {
+              "x": 279.75,
+              "y": 673,
+              "width": 77.25,
+              "height": 24
+            },
+            "side": "reference",
+            "expected": "4.0"
+          },
+          {
+            "id": "text-15",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "Всегда кстати",
+            "rect": {
+              "x": 16,
+              "y": 749,
+              "width": 361,
+              "height": 11
+            },
+            "side": "reference",
+            "expected": "Всегда кстати"
+          },
+          {
+            "id": "text-16",
+            "kind": "unmatched-reference",
+            "message": "Для текста макета не найдено уверенного соответствия в сборке.",
+            "actual": "1",
+            "rect": {
+              "x": 306.5,
+              "y": 684,
+              "width": 8,
+              "height": 20
+            },
+            "side": "reference",
+            "expected": "1"
+          }
+        ],
+        "checkedBlocks": 11,
+        "matchedBlocks": 6,
+        "referenceBlocks": 20,
+        "limited": false,
+        "message": "Сопоставление элементов по тексту и положению приблизительное. Орфография RU/EN — локальные словари и словарь меню. Пунктуация — базовые правила пробелов и повторов, не полная проверка грамматики. Висячие предлоги проверяются по переносу строк в DOM. Текст внутри картинок, canvas и недоступных iframe не проверяется."
+      }
+    }
+  }
+]

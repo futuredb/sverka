@@ -1,0 +1,126 @@
+[
+  {
+    "screen": "home",
+    "reportId": "884ab1ad-0919-441e-a3e3-81ed1f20da13",
+    "size": [
+      393,
+      760
+    ],
+    "similarity": 68.6,
+    "unmaskedArea": 30,
+    "coverage": 100,
+    "regions": 13,
+    "textSeparation": "structured",
+    "textIssues": {
+      "spelling": 1,
+      "visual-style": 6,
+      "difference": 2,
+      "unmatched": 4,
+      "unmatched-reference": 3
+    },
+    "viewport": {
+      "expected": {
+        "width": 393,
+        "height": 760
+      },
+      "actual": {
+        "width": 393,
+        "height": 760
+      },
+      "recaptured": false
+    }
+  },
+  {
+    "screen": "search",
+    "reportId": "d21ba754-d97a-4601-a8e8-c70f57cd1dab",
+    "size": [
+      393,
+      754
+    ],
+    "similarity": 97.9,
+    "unmaskedArea": 32.7,
+    "coverage": 100,
+    "regions": 8,
+    "textSeparation": "structured",
+    "textIssues": {
+      "spelling": 9,
+      "visual-style": 28,
+      "difference": 25,
+      "unmatched": 7,
+      "unmatched-reference": 2
+    },
+    "viewport": {
+      "expected": {
+        "width": 393,
+        "height": 754
+      },
+      "actual": {
+        "width": 393,
+        "height": 754
+      },
+      "recaptured": false
+    }
+  },
+  {
+    "screen": "product",
+    "reportId": "f150d10f-31e9-45e0-801e-60a399539055",
+    "size": [
+      393,
+      760
+    ],
+    "similarity": 65.1,
+    "unmaskedArea": 28.3,
+    "coverage": 100,
+    "regions": 4,
+    "textSeparation": "structured",
+    "textIssues": {
+      "spelling": 2,
+      "visual-style": 10,
+      "difference": 3,
+      "unmatched": 6,
+      "unmatched-reference": 9
+    },
+    "viewport": {
+      "expected": {
+        "width": 393,
+        "height": 760
+      },
+      "actual": {
+        "width": 393,
+        "height": 760
+      },
+      "recaptured": false
+    }
+  },
+  {
+    "screen": "cart",
+    "reportId": "f063e4fb-1275-4c08-88b5-406baa153ecd",
+    "size": [
+      393,
+      760
+    ],
+    "similarity": 89.3,
+    "unmaskedArea": 59.7,
+    "coverage": 100,
+    "regions": 17,
+    "textSeparation": "structured",
+    "textIssues": {
+      "spelling": 2,
+      "visual-style": 17,
+      "difference": 15,
+      "unmatched": 11,
+      "unmatched-reference": 22
+    },
+    "viewport": {
+      "expected": {
+        "width": 393,
+        "height": 760
+      },
+      "actual": {
+        "width": 393,
+        "height": 760
+      },
+      "recaptured": false
+    }
+  }
+]

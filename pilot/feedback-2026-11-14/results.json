@@ -1,0 +1,45 @@
+{
+  "rows": [
+    {
+      "key": "search",
+      "id": "a7b33f17-01fa-469b-bda4-590a5223857f",
+      "new": 54,
+      "saved": 1,
+      "status": "fixes"
+    },
+    {
+      "key": "product",
+      "id": "12be95f9-b0e9-4dec-ad45-e6e194f6cc07",
+      "new": 24,
+      "saved": 1,
+      "status": "fixes"
+    },
+    {
+      "key": "changed-settings",
+      "saved": 0,
+      "previous": 1
+    }
+  ],
+  "events": [
+    {
+      "id": "f89cd9cb-b216-41b5-a2dc-77d9411b8ce2",
+      "decision": "accepted",
+      "createdAt": "2026-11-13T22:42:53.212Z"
+    },
+    {
+      "id": "e20e6770-e709-489a-9159-3c9ac7343fe1",
+      "decision": "incorrect",
+      "createdAt": "2026-11-13T22:43:34.414Z"
+    },
+    {
+      "id": "836de511-5045-4ec3-be0c-39682bb9cda7",
+      "decision": "reset",
+      "createdAt": "2026-11-13T22:44:38.001Z"
+    },
+    {
+      "id": "8f2a3bfb-69ab-45e3-8c23-e45a086bd4e2",
+      "decision": "incorrect",
+      "createdAt": "2026-11-13T22:44:38.681Z"
+    }
+  ]
+}

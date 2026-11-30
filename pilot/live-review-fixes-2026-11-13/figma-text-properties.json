@@ -1,0 +1,2272 @@
+[
+  {
+    "id": "1:7932",
+    "texts": [
+      {
+        "id": "1:7938",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:7947",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:7961",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PERCENT",
+          "value": 81.00000023841858
+        }
+      },
+      {
+        "id": "1:7981",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:7983",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:7985",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:7987",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:7989",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:7991",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8002",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8004",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8005",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8014",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8016",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8017",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8026",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8028",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8029",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8039",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "CENTER",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8051",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "CENTER",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8063",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8065",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8070",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8071",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8073",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 24
+        }
+      },
+      {
+        "id": "1:8083",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8085",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8086",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8095",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8097",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8098",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8107",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8109",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8110",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8119",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8121",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8122",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8124",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 24
+        }
+      },
+      {
+        "id": "1:8134",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8136",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8137",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8146",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8148",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8149",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8158",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8160",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8161",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8170",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8172",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8173",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8182",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8184",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8185",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8194",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8196",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8197",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8206",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8208",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8209",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8218",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8220",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8221",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8230",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8232",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8233",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8235",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 24
+        }
+      },
+      {
+        "id": "1:8245",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8247",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8248",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8257",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8259",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8260",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8269",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8271",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8272",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8281",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8283",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8284",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8293",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8295",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8296",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8305",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8307",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8308",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8317",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8319",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8320",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8329",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8331",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8332",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8341",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8343",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8344",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8353",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8355",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:8356",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8362",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:8365",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:8384",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 22
+        }
+      },
+      {
+        "id": "1:8385",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      }
+    ]
+  },
+  {
+    "id": "1:14949",
+    "texts": [
+      {
+        "id": "1:14953",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:14972",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:14974",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "CENTER",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:14976",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 24
+        }
+      },
+      {
+        "id": "1:14987",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:14988",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:14989",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:14998",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:14999",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:15000",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:15009",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:15010",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:15011",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:15021",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:15022",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:15023",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:15032",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:15033",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:15034",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:15043",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:15044",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:15045",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:15055",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:15056",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:15057",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:15066",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:15067",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:15068",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:15077",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:15078",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:15079",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      }
+    ]
+  },
+  {
+    "id": "1:19095",
+    "texts": [
+      {
+        "id": "1:19098",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:19117",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 22
+        }
+      },
+      {
+        "id": "1:19118",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:19133",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 28
+        }
+      },
+      {
+        "id": "1:19134",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 28
+        }
+      },
+      {
+        "id": "1:19135",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:19137",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "BOTTOM",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:19138",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:19142",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:19144",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:19147",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "BOTTOM",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:19148",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 24
+        }
+      },
+      {
+        "id": "1:19150",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "BOTTOM",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:19151",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 24
+        }
+      },
+      {
+        "id": "1:19153",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "BOTTOM",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:19154",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 24
+        }
+      },
+      {
+        "id": "1:19156",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "BOTTOM",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:19157",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 24
+        }
+      },
+      {
+        "id": "1:19159",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 24
+        }
+      },
+      {
+        "id": "1:19169",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:19171",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:19172",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:19181",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:19183",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:19184",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:19193",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:19195",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:19196",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:19203",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 28
+        }
+      },
+      {
+        "id": "1:19208",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      }
+    ]
+  },
+  {
+    "id": "1:1232",
+    "texts": [
+      {
+        "id": "1:1235",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:1242",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1243",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:1246",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:1247",
+        "textAutoResize": "NONE",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1255",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1265",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "CENTER",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 10
+        }
+      },
+      {
+        "id": "1:1277",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "CENTER",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 10
+        }
+      },
+      {
+        "id": "1:1288",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1289",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:1291",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:1296",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1302",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1316",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1329",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1342",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1355",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1368",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1381",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1394",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1402",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "BOTTOM",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:1403",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "BOTTOM",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1406",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "CENTER",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:1408",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "CENTER",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1409",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "CENTER",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:1411",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "CENTER",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1412",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "CENTER",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:1414",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "CENTER",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1415",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "CENTER",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:1417",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "CENTER",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:1421",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "BOTTOM",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1422",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "RIGHT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:1424",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "BOTTOM",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1425",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "RIGHT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:1427",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "BOTTOM",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1428",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "RIGHT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:1430",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "BOTTOM",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:1431",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "RIGHT",
+        "textAlignVertical": "BOTTOM",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:1433",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "BOTTOM",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:1444",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:1445",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:1446",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:1455",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:1456",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:1457",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:1466",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:1467",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:1468",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:1478",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:1479",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:1480",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:1489",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:1490",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:1491",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:1500",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:1501",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:1502",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 16
+        }
+      },
+      {
+        "id": "1:1505",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1524",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 22
+        }
+      },
+      {
+        "id": "1:1525",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1544",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "CENTER",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:1546",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 18
+        }
+      },
+      {
+        "id": "1:1547",
+        "textAutoResize": "HEIGHT",
+        "textAlignHorizontal": "LEFT",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      },
+      {
+        "id": "1:1556",
+        "textAutoResize": "WIDTH_AND_HEIGHT",
+        "textAlignHorizontal": "CENTER",
+        "textAlignVertical": "TOP",
+        "lineHeight": {
+          "unit": "PIXELS",
+          "value": 20
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "createdAt": "2026-11-13T08:07:51.135Z",
+  "fileKey": "1Y1hcscWYYs70KTiZxgR4Y",
+  "references": [
+    {
+      "key": "home",
+      "id": "75305ee1-cf07-4903-83da-3b6e092122ef",
+      "nodeId": "1:7932"
+    },
+    {
+      "key": "search",
+      "id": "bf878039-2178-4538-be93-38e76c2f60e3",
+      "nodeId": "1:14949"
+    },
+    {
+      "key": "product",
+      "id": "3a34d6a4-f185-4834-9f5f-42ac0d72c483",
+      "nodeId": "1:19095"
+    },
+    {
+      "key": "cart",
+      "id": "1dc75656-4c23-4184-91aa-6d786040af38",
+      "nodeId": "1:1232"
+    }
+  ],
+  "captures": [
+    "0829ccc8-bf69-44a5-a2df-4874d7a43675",
+    "0b848be6-7ea2-4477-9aee-2a74735a183a",
+    "94a3c24e-1467-40e3-8628-f297ff0b1621",
+    "949d47b6-4446-4a97-95bf-310d99ee7fc4"
+  ],
+  "cartFailure": "Загрузка страницы входа: TIMEOUT."
+}

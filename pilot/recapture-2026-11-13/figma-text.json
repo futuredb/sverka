@@ -1,0 +1,1462 @@
+[
+  {
+    "nodeId": "1:7932",
+    "name": "Главная",
+    "width": 393,
+    "height": 812,
+    "textBlocks": [
+      {
+        "id": "1:7938",
+        "x": 186,
+        "y": 752,
+        "width": 47,
+        "height": 20,
+        "text": "Поиск",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:7947",
+        "x": 80,
+        "y": 137,
+        "width": 79,
+        "height": 18,
+        "text": "Мои заказы",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:7981",
+        "x": 28,
+        "y": 624,
+        "width": 50,
+        "height": 18,
+        "text": "Для вас",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#ffffff"
+        }
+      },
+      {
+        "id": "1:7983",
+        "x": 110,
+        "y": 624,
+        "width": 68,
+        "height": 18,
+        "text": "Авторское",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:7985",
+        "x": 210,
+        "y": 624,
+        "width": 35,
+        "height": 18,
+        "text": "Кофе",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:7987",
+        "x": 277,
+        "y": 624,
+        "width": 25,
+        "height": 18,
+        "text": "Чай",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:7989",
+        "x": 334,
+        "y": 624,
+        "width": 56,
+        "height": 18,
+        "text": "Выпечка",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:8362",
+        "x": 186,
+        "y": 752,
+        "width": 47,
+        "height": 20,
+        "text": "Поиск",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:8365",
+        "x": 48,
+        "y": 24,
+        "width": 54,
+        "height": 18,
+        "text": "18:41",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sf pro text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:8384",
+        "x": 56,
+        "y": 56,
+        "width": 281,
+        "height": 22,
+        "text": "Stars",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:8385",
+        "x": 56,
+        "y": 78,
+        "width": 281,
+        "height": 18,
+        "text": "пр. Кутузовский, д.32, к.1",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      }
+    ]
+  },
+  {
+    "nodeId": "1:14949",
+    "name": "Экран поиска",
+    "width": 393,
+    "height": 806,
+    "textBlocks": [
+      {
+        "id": "1:14953",
+        "x": 48,
+        "y": 24,
+        "width": 54,
+        "height": 18,
+        "text": "18:41",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sf pro text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:14972",
+        "x": 52,
+        "y": 70,
+        "width": 101,
+        "height": 20,
+        "text": "Поиск в Stars",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:14974",
+        "x": 317,
+        "y": 70,
+        "width": 60,
+        "height": 20,
+        "text": "Отмена",
+        "style": {
+          "fontSize": 16,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#1eba3c"
+        }
+      },
+      {
+        "id": "1:14976",
+        "x": 16,
+        "y": 128,
+        "width": 361,
+        "height": 24,
+        "text": "Подобрали для вас",
+        "style": {
+          "fontSize": 20,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:14987",
+        "x": 20,
+        "y": 295,
+        "width": 40,
+        "height": 20,
+        "text": "255 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:14988",
+        "x": 20,
+        "y": 317,
+        "width": 111,
+        "height": 32,
+        "text": "Круассан Классический",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:14989",
+        "x": 20,
+        "y": 351,
+        "width": 111,
+        "height": 16,
+        "text": "60 г",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:14998",
+        "x": 143,
+        "y": 295,
+        "width": 40,
+        "height": 20,
+        "text": "515 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:14999",
+        "x": 143,
+        "y": 317,
+        "width": 111,
+        "height": 48,
+        "text": "Фокачча с курицей и печеным перцем",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15000",
+        "x": 143,
+        "y": 351,
+        "width": 111,
+        "height": 16,
+        "text": "200 г",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15009",
+        "x": 266,
+        "y": 295,
+        "width": 40,
+        "height": 20,
+        "text": "295 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15010",
+        "x": 266,
+        "y": 317,
+        "width": 111,
+        "height": 64,
+        "text": "Трубочка вафельная с вареной сгущенкой",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15011",
+        "x": 266,
+        "y": 351,
+        "width": 111,
+        "height": 16,
+        "text": "85 г",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15021",
+        "x": 20,
+        "y": 506,
+        "width": 40,
+        "height": 20,
+        "text": "350 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15022",
+        "x": 20,
+        "y": 528,
+        "width": 111,
+        "height": 48,
+        "text": "Охлажденный Мятный Чай Малина Маракуйя",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15023",
+        "x": 20,
+        "y": 562,
+        "width": 111,
+        "height": 16,
+        "text": "350 мл",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15032",
+        "x": 143,
+        "y": 506,
+        "width": 40,
+        "height": 20,
+        "text": "450 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15033",
+        "x": 143,
+        "y": 528,
+        "width": 111,
+        "height": 32,
+        "text": "Тарталетка с голубикой",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15034",
+        "x": 143,
+        "y": 562,
+        "width": 111,
+        "height": 16,
+        "text": "110 г",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15043",
+        "x": 266,
+        "y": 506,
+        "width": 40,
+        "height": 20,
+        "text": "435 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15044",
+        "x": 266,
+        "y": 528,
+        "width": 111,
+        "height": 32,
+        "text": "Фраппе сочная малина",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15045",
+        "x": 266,
+        "y": 562,
+        "width": 111,
+        "height": 16,
+        "text": "350 мл",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15055",
+        "x": 20,
+        "y": 717,
+        "width": 40,
+        "height": 20,
+        "text": "110 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15056",
+        "x": 20,
+        "y": 739,
+        "width": 111,
+        "height": 48,
+        "text": "Ириска Розмарин-грецкий орех",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15057",
+        "x": 20,
+        "y": 773,
+        "width": 111,
+        "height": 16,
+        "text": "27 г",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15066",
+        "x": 143,
+        "y": 717,
+        "width": 40,
+        "height": 20,
+        "text": "690 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15067",
+        "x": 143,
+        "y": 739,
+        "width": 111,
+        "height": 32,
+        "text": "Дрип-кофе Колумбия",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15068",
+        "x": 143,
+        "y": 773,
+        "width": 111,
+        "height": 16,
+        "text": "72 г",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15077",
+        "x": 266,
+        "y": 717,
+        "width": 40,
+        "height": 20,
+        "text": "155 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15078",
+        "x": 266,
+        "y": 739,
+        "width": 111,
+        "height": 48,
+        "text": "Вода Аква Минерале Негазированная",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:15079",
+        "x": 266,
+        "y": 773,
+        "width": 111,
+        "height": 16,
+        "text": "500 мл",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      }
+    ]
+  },
+  {
+    "nodeId": "1:19095",
+    "name": "Карточка товара",
+    "width": 393,
+    "height": 812,
+    "textBlocks": [
+      {
+        "id": "1:19098",
+        "x": 48,
+        "y": 24,
+        "width": 54,
+        "height": 18,
+        "text": "18:41",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sf pro text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:19117",
+        "x": 56,
+        "y": 56,
+        "width": 281,
+        "height": 22,
+        "text": "Stars",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:19118",
+        "x": 56,
+        "y": 78,
+        "width": 281,
+        "height": 18,
+        "text": "пр. Кутузовский, д.32, к.1",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:19133",
+        "x": 16,
+        "y": 449,
+        "width": 247,
+        "height": 28,
+        "text": "Фраппе шоколадный",
+        "style": {
+          "fontSize": 24,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:19134",
+        "x": 271,
+        "y": 449,
+        "width": 80,
+        "height": 28,
+        "text": "350 мл",
+        "style": {
+          "fontSize": 24,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:19135",
+        "x": 16,
+        "y": 485,
+        "width": 361,
+        "height": 60,
+        "text": "Фирменный напиток представляет собой прекрасное сочетание нежного молока, шоколада и прохладного измельчеРазвернуть",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:19137",
+        "x": 16,
+        "y": 557,
+        "width": 361,
+        "height": 20,
+        "text": "Состав",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:19138",
+        "x": 16,
+        "y": 581,
+        "width": 361,
+        "height": 20,
+        "text": "молоко, темный шоколад, лёд, взбитые сливки",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:19142",
+        "x": 44,
+        "y": 657,
+        "width": 88,
+        "height": 18,
+        "text": "На 100 грамм",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#ffffff"
+        }
+      },
+      {
+        "id": "1:19144",
+        "x": 164,
+        "y": 657,
+        "width": 101,
+        "height": 18,
+        "text": "На всю порцию",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:19147",
+        "x": 36,
+        "y": 701,
+        "width": 77.25,
+        "height": 20,
+        "text": "ккал",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:19148",
+        "x": 36,
+        "y": 725,
+        "width": 77.25,
+        "height": 24,
+        "text": "53.0",
+        "style": {
+          "fontSize": 20,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:19150",
+        "x": 117.25,
+        "y": 701,
+        "width": 77.25,
+        "height": 20,
+        "text": "белки",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:19151",
+        "x": 117.25,
+        "y": 725,
+        "width": 77.25,
+        "height": 24,
+        "text": "2.6",
+        "style": {
+          "fontSize": 20,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:19153",
+        "x": 198.5,
+        "y": 701,
+        "width": 77.25,
+        "height": 20,
+        "text": "жиры",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:19154",
+        "x": 198.5,
+        "y": 725,
+        "width": 77.25,
+        "height": 24,
+        "text": "3.0",
+        "style": {
+          "fontSize": 20,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:19156",
+        "x": 279.75,
+        "y": 701,
+        "width": 77.25,
+        "height": 20,
+        "text": "углеводы",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:19157",
+        "x": 279.75,
+        "y": 725,
+        "width": 77.25,
+        "height": 24,
+        "text": "4.0",
+        "style": {
+          "fontSize": 20,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:19203",
+        "x": 24,
+        "y": 732,
+        "width": 204,
+        "height": 28,
+        "text": "410 ₽ ",
+        "style": {
+          "fontSize": 24,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:19208",
+        "x": 306.5,
+        "y": 736,
+        "width": 8,
+        "height": 20,
+        "text": "1",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#ffffff"
+        }
+      }
+    ]
+  },
+  {
+    "nodeId": "1:1232",
+    "name": "Корзина",
+    "width": 393,
+    "height": 812,
+    "textBlocks": [
+      {
+        "id": "1:1235",
+        "x": 24,
+        "y": 136,
+        "width": 345,
+        "height": 20,
+        "text": "Забрать на месте через 3 минуты",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1242",
+        "x": 120,
+        "y": 180,
+        "width": 249,
+        "height": 18,
+        "text": "Сэндвич Три мяса",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1243",
+        "x": 120,
+        "y": 200,
+        "width": 31,
+        "height": 16,
+        "text": "226 г",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1246",
+        "x": 120,
+        "y": 234,
+        "width": 39,
+        "height": 20,
+        "text": "427 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#1eba3c"
+        }
+      },
+      {
+        "id": "1:1247",
+        "x": 163,
+        "y": 235,
+        "width": 34,
+        "height": 19,
+        "text": "475 ₽",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1255",
+        "x": 320,
+        "y": 235,
+        "width": 9,
+        "height": 18,
+        "text": "1",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1265",
+        "x": 32,
+        "y": 208,
+        "width": 22,
+        "height": 10,
+        "text": "-10%",
+        "style": {
+          "fontSize": 9,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#ffffff"
+        }
+      },
+      {
+        "id": "1:1277",
+        "x": 32,
+        "y": 188,
+        "width": 36,
+        "height": 10,
+        "text": "новинка",
+        "style": {
+          "fontSize": 9,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#ffffff"
+        }
+      },
+      {
+        "id": "1:1288",
+        "x": 120,
+        "y": 284,
+        "width": 249,
+        "height": 18,
+        "text": "Фраппе Шоколадный",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1289",
+        "x": 120,
+        "y": 304,
+        "width": 41,
+        "height": 16,
+        "text": "350 мл",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1291",
+        "x": 120,
+        "y": 338,
+        "width": 39,
+        "height": 20,
+        "text": "410 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1296",
+        "x": 320,
+        "y": 339,
+        "width": 9,
+        "height": 18,
+        "text": "1",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1302",
+        "x": 40,
+        "y": 402,
+        "width": 313,
+        "height": 18,
+        "text": "Комментарий к заказу",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1316",
+        "x": 44,
+        "y": 449,
+        "width": 51,
+        "height": 18,
+        "text": "С собой",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1329",
+        "x": 135,
+        "y": 449,
+        "width": 70,
+        "height": 18,
+        "text": "Погорячее",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1342",
+        "x": 245,
+        "y": 449,
+        "width": 59,
+        "height": 18,
+        "text": "На месте",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1402",
+        "x": 24,
+        "y": 522,
+        "width": 345,
+        "height": 20,
+        "text": "Оставить чаевые",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1403",
+        "x": 24,
+        "y": 546,
+        "width": 345,
+        "height": 18,
+        "text": "Добавили 5% — немного поддержки команде",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#1eba3c"
+        }
+      },
+      {
+        "id": "1:1406",
+        "x": 35.400390625,
+        "y": 591,
+        "width": 43,
+        "height": 32,
+        "text": "Без\nчаевых",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1408",
+        "x": 113.2001953125,
+        "y": 590,
+        "width": 27,
+        "height": 18,
+        "text": "43 ₽",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1409",
+        "x": 117.2001953125,
+        "y": 608,
+        "width": 19,
+        "height": 16,
+        "text": "5%",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1411",
+        "x": 183,
+        "y": 590,
+        "width": 27,
+        "height": 18,
+        "text": "86 ₽",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1412",
+        "x": 183.5,
+        "y": 608,
+        "width": 26,
+        "height": 16,
+        "text": "10%",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1414",
+        "x": 249.2998046875,
+        "y": 590,
+        "width": 34,
+        "height": 18,
+        "text": "129 ₽",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1415",
+        "x": 253.2998046875,
+        "y": 608,
+        "width": 26,
+        "height": 16,
+        "text": "15%",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1417",
+        "x": 317.099609375,
+        "y": 591,
+        "width": 38,
+        "height": 32,
+        "text": "Своя\nсумма",
+        "style": {
+          "fontSize": 12,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1421",
+        "x": 24,
+        "y": 675,
+        "width": 164.5,
+        "height": 18,
+        "text": "Товары в корзине",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1422",
+        "x": 204.5,
+        "y": 674,
+        "width": 164.5,
+        "height": 20,
+        "text": "890 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1424",
+        "x": 24,
+        "y": 699,
+        "width": 164.5,
+        "height": 18,
+        "text": "Скидка",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#1eba3c"
+        }
+      },
+      {
+        "id": "1:1425",
+        "x": 204.5,
+        "y": 698,
+        "width": 164.5,
+        "height": 20,
+        "text": " -48 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#1eba3c"
+        }
+      },
+      {
+        "id": "1:1427",
+        "x": 24,
+        "y": 723,
+        "width": 164.5,
+        "height": 18,
+        "text": "Чаевые",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1428",
+        "x": 204.5,
+        "y": 722,
+        "width": 164.5,
+        "height": 20,
+        "text": "43 ₽",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1430",
+        "x": 24,
+        "y": 754,
+        "width": 164.5,
+        "height": 20,
+        "text": "Итого",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1431",
+        "x": 204.5,
+        "y": 754,
+        "width": 164.5,
+        "height": 20,
+        "text": "885 ₽",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1505",
+        "x": 48,
+        "y": 24,
+        "width": 54,
+        "height": 18,
+        "text": "18:41",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sf pro text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1524",
+        "x": 56,
+        "y": 56,
+        "width": 281,
+        "height": 22,
+        "text": "Stars",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sb sans text",
+          "fontWeight": 600,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1525",
+        "x": 56,
+        "y": 78,
+        "width": 281,
+        "height": 18,
+        "text": "пр. Кутузовский, д.32, к.1",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1546",
+        "x": 64,
+        "y": 675,
+        "width": 281,
+        "height": 18,
+        "text": "Способ оплаты",
+        "style": {
+          "fontSize": 13,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1547",
+        "x": 64,
+        "y": 695,
+        "width": 281,
+        "height": 20,
+        "text": "МИР СберКарта •• 1263",
+        "style": {
+          "fontSize": 15,
+          "fontFamily": "sb sans text",
+          "fontWeight": 500,
+          "color": "#000000"
+        }
+      },
+      {
+        "id": "1:1556",
+        "x": 131.5,
+        "y": 755,
+        "width": 130,
+        "height": 20,
+        "text": "Оплатить 885 ₽",
+        "style": {
+          "fontSize": 17,
+          "fontFamily": "sb sans display",
+          "fontWeight": 600,
+          "color": "#ffffff"
+        }
+      }
+    ]
+  }
+]

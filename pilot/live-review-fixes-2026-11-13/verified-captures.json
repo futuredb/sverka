@@ -1,0 +1,87 @@
+{
+  "items": [
+    {
+      "metadataVersion": 4,
+      "images": [
+        {
+          "x": 116.5,
+          "y": 284,
+          "width": 160,
+          "height": 192,
+          "kind": "img",
+          "clipped": false,
+          "resourceState": "loaded",
+          "cornerRadii": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "radiusSource": "element"
+        }
+      ],
+      "texts": [],
+      "textBlocks": [],
+      "imageDiagnostics": [
+        {
+          "tag": "IMG",
+          "visible": true,
+          "rect": {
+            "x": 116.5,
+            "y": 284,
+            "width": 160,
+            "height": 192
+          },
+          "parent": "<div role=\"status\" aria-label=\"Загрузка\" class=\"fixed inset-0 z-40 flex items-center justify-center bg-background\"><img alt=\"\" aria-hidden=\"true\" width=\"160\" height=\"192\" loading=\"eager\" fetchpriority=\"high\" class=\"h-48 w-40 max-w-[45vw] object-contain\" src=\"/assets/cat-loader-CYzqAo35.svg\"></div>"
+        }
+      ],
+      "textCaptureLimited": false,
+      "title": "Crossover",
+      "headings": [],
+      "id": "f7d91475-a2bb-4551-ade7-3fb15087a8a2",
+      "filename": "f7d91475-a2bb-4551-ade7-3fb15087a8a2.png",
+      "name": "Crossover",
+      "source": "url",
+      "url": "https://crossover-studio.online/",
+      "startUrl": "https://crossover-studio.online/",
+      "replayActions": [],
+      "width": 393,
+      "height": 760,
+      "steps": [],
+      "browserEngine": "chromium",
+      "transport": "compatible-https",
+      "capturedAt": "2026-11-13T14:16:24.487Z"
+    }
+  ],
+  "events": [
+    {
+      "steps": [
+        "Поиск"
+      ],
+      "message": "Переход: TIMEOUT."
+    },
+    {
+      "steps": [
+        "Открыть товар из баннера"
+      ],
+      "message": "Переход: TIMEOUT."
+    }
+  ],
+  "blocked": [],
+  "limited": false,
+  "attempts": 3,
+  "browserEngine": "chromium",
+  "transport": "compatible-https"
+}
