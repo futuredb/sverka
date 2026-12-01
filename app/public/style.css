@@ -83,3 +83,7 @@ textarea{display:block;width:100%;font:inherit;padding:10px 12px;border:1px soli
 #history .older-reports .history-row{padding-left:0;padding-right:0}
 @media(max-width:550px){#history .history-row.panel{padding:12px}#history .history-row .button{padding:7px 10px}}
 .pair-warning{flex-basis:100%;margin:0;color:#94412f;background:#fff4ed;border-radius:7px;padding:8px 10px}
+.codex-marker{position:absolute;z-index:4;display:block;min-width:12px;min-height:12px;border:2px solid #d73749;border-radius:4px;background:#e8465320;color:#fff;padding:0;cursor:pointer;box-shadow:0 0 0 1px #fff8}
+.codex-marker::before{content:attr(data-number);position:absolute;top:-11px;left:-11px;width:22px;height:22px;border-radius:50%;background:#b72f3e;color:#fff;font-size:11px;font-weight:700;line-height:22px;text-align:center;box-shadow:0 0 0 2px #fff}
+.codex-marker:hover,.codex-marker:focus-visible{outline:2px solid #a52334;outline-offset:2px;background:#e8465340}
+.overlay-shifted #overlay-preview .codex-marker{display:none}
