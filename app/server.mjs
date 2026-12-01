@@ -2,6 +2,7 @@ import {feedbackContext,fingerprint,annotateFeedback,recordFeedback,latestDecisi
 import {assessReadiness} from './public/readiness.js';
 import {selectionKey,revision,validateSelections,currentSelections,applySelections} from './lib/region-selections.mjs';
 import {exportReport,exportJob} from './lib/report-export.mjs';
+import {codexStatus,reviewWithCodex} from './lib/codex-review.mjs';
 import {reportCSS,feedbackJournalMarkup,reportDocument,reportIssues} from './public/report-view.js';
 import http from 'node:http';
 import fs from 'node:fs/promises';
@@ -44,7 +45,7 @@ function job(work){if(busy)throw new Error('Дождитесь завершен�
 function publicItem(i){return {...i,image:'/assets/'+i.filename};}
 async function body(req){let size=0,chunks=[];for await(const b of req){size+=b.length;if(size>35*1024*1024)throw new Error('Загрузка больше 35 МБ');chunks.push(b);}return JSON.parse(Buffer.concat(chunks).toString()||'{}');}
 function validateMasks(value,item){if(!Array.isArray(value)||value.length>1500)throw new Error('Неверный список масок');return value.map(r=>{const out={};for(const k of ['x','y','width','height']){if(!Number.isFinite(r[k])||r[k]<0)throw new Error('Некорректная область');out[k]=r[k];}if(out.x+out.width>item.width+1||out.y+out.height>item.height+1)throw new Error('Область выходит за изображение');return out;});}
-async function comparison(referenceId,captureId,config,password){
+async function comparison(referenceId,captureId,config,password,analysisMode='classic'){
  const ref=db.references.find(x=>x.id===referenceId);let cap=db.captures.find(x=>x.id===captureId);
  if(!ref||!cap)throw new Error('Снимок или макет не найден');
  let recaptured=false;
@@ -58,6 +59,10 @@ async function comparison(referenceId,captureId,config,password){
  const saved=db.regionSelections?.[selectionKey(ref,cap)],selected=currentSelections(saved,ref,cap);
  const checkedRef=applySelections(ref,selected?.reference),checkedCap=applySelections(cap,selected?.capture);
  const result=await compare(itemPath(checkedRef),itemPath(checkedCap),config);
+ if(analysisMode==='codex'){
+  result.analysisMode='codex';
+  if(result.status==='compared')result.aiReview=await reviewWithCodex({design:result.designPreview,capture:result.capturePreview,width:result.width,height:result.height,variableProducts:config.variableProducts});
+ }
  result.regionSelections=selected||null;
  if(saved&&!selected)(result.maskWarnings??=[]).push('Разметка устарела после обновления изображения и не применена. Выберите области заново.');
  if(recaptured)(result.maskWarnings??=[]).push('Новый снимок: ручные области прежней пары не перенесены.');
@@ -65,7 +70,7 @@ async function comparison(referenceId,captureId,config,password){
  result.textReview=reviewText(result.status==='width-mismatch'?{}:checkedRef,checkedCap,config,result.status==='compared'?result:{width:cap.width,height:Math.max(0,cap.height-config.captureTop-config.captureBottom)});
  result.viewport={expected:{width:target.width,height:target.height},actual:{width:cap.width,height:cap.height},recaptured};
  const id=randomUUID();for(const [key,suffix] of [['diff','diff'],['diffMask','mask'],['designPreview','design'],['capturePreview','capture']])if(result[key]){const filename=id+'-'+suffix+'.png';await fs.writeFile(path.join(assets,filename),result[key]);result[key]='/assets/'+filename;}
- const report={id,referenceId,captureId:cap.id,referenceName:ref.name,captureName:cap.name,config,createdAt:new Date().toISOString(),...result};report.feedbackContext=feedbackContext(checkedRef,checkedCap,config,selected,analyzerVersion,await Promise.all([ref,cap].map(async i=>fingerprint((await fs.readFile(path.join(assets,i.filename))).toString('base64')))));report.readiness=assessReadiness(report);db.reports.unshift(report);db.reports=db.reports.slice(0,100);if(result.status==='compared')db.mappings[cap.name]=ref.id;await save();return reportWithFeedback(report);
+ const report={id,referenceId,captureId:cap.id,referenceName:ref.name,captureName:cap.name,config,createdAt:new Date().toISOString(),...result};report.feedbackContext=feedbackContext(checkedRef,checkedCap,config,selected,analyzerVersion+(analysisMode==='codex'?':codex-v1':''),await Promise.all([ref,cap].map(async i=>fingerprint((await fs.readFile(path.join(assets,i.filename))).toString('base64')))));report.readiness=analysisMode==='codex'&&result.status==='compared'?{status:result.aiReview.conclusion==='issues'?'fixes':result.aiReview.conclusion==='none'?'ready':'insufficient',label:result.aiReview.conclusion==='issues'?'Есть возможные отличия':result.aiReview.conclusion==='none'?'Явных отличий не найдено':'Нужна ручная оценка',policy:{version:1,minimumSimilarity:80},score:null,fixes:[],gaps:[],notes:[],scope:'selected-screen',releaseApproval:false}:assessReadiness(report);db.reports.unshift(report);db.reports=db.reports.slice(0,100);if(result.status==='compared')db.mappings[cap.name]=ref.id;await save();return reportWithFeedback(report);
 }
 const port=Number(process.env.PORT||4173);const expected=new Set([`127.0.0.1:${port}`,`localhost:${port}`]);
 const server=http.createServer(async(req,res)=>{
@@ -85,6 +90,7 @@ const server=http.createServer(async(req,res)=>{
    res.writeHead(303,{Location:'/?figma='+outcome,'Cache-Control':'no-store','Referrer-Policy':'no-referrer'});return res.end();
  }
  if(req.method==='GET'&&u.pathname==='/api/state')return send(200,{references:db.references.map(publicItem),captures:db.captures.map(publicItem),reports:db.reports.map(reportWithFeedback),feedbackEvents:db.feedbackEvents||[],mappings:db.mappings,regionSelections:db.regionSelections||{},busy,activeJob:[...jobs.values()].find(j=>j.status==='running')||null,lastJob:[...jobs.values()].at(-1)||null});
+ if(req.method==='GET'&&u.pathname==='/api/codex/status')return send(200,await codexStatus());
  if(req.method==='GET'&&u.pathname.startsWith('/api/jobs/'))return send(200,jobs.get(u.pathname.split('/').at(-1))||{status:'error',message:'Задание не найдено'});
  if(req.method==='POST'){
  if(req.headers['content-type']!=='application/json')return send(415,{error:'Нужен application/json'});const b=await body(req);
@@ -109,6 +115,7 @@ const server=http.createServer(async(req,res)=>{
  if(u.pathname==='/api/crawl'){const config=options(b.config);if(typeof b.url!=='string')throw new Error('Введите URL сборки');return send(202,job(async progress=>{const viewport=captureViewport(config);const result=await crawl({url:b.url,password:b.password||'',query:String(b.query||'').slice(0,80),config:{...config,width:viewport.width,height:viewport.height},dir:assets,onProgress:progress});db.captures.push(...result.items);await save();return {count:result.items.length,captureIds:result.items.map(i=>i.id),events:result.events,blocked:result.blocked,limited:result.limited,transport:result.transport};}));}
  if(u.pathname==='/api/rank'){const config=options(b.config),cap=db.captures.find(x=>x.id===b.captureId);if(!cap)throw new Error('Выберите снимок');const candidates=await rank(db.references.map(itemPath),itemPath(cap),config);return send(200,{candidates,savedReferenceId:db.mappings[cap.name]||null});}
  if(u.pathname==='/api/compare')return send(200,await comparison(b.referenceId,b.captureId,options(b.config),b.password||''));
+ if(u.pathname==='/api/ai-review')return send(200,await comparison(b.referenceId,b.captureId,options(b.config),b.password||'','codex'));
  return send(404,{error:'Неизвестный запрос'});
  }
  if(req.method!=='GET')return send(405,{error:'Метод не поддерживается'});

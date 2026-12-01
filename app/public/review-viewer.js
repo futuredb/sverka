@@ -20,11 +20,12 @@ export class ReviewViewer {
  }
  mount(report){
   this.report=report;$('viewer-tools').hidden=false;
+  for(const id of ['hover-diff','pin-diff'])$(id).closest('label').hidden=report.analysisMode==='codex';
   const surface=document.createElement('div');surface.className='image-stack draggable-stack';surface.tabIndex=0;surface.setAttribute('role','group');surface.setAttribute('aria-label','Наложение: перетащите макет или двигайте стрелками');
   const image=(src,cls,alt)=>{const img=document.createElement('img');img.src=src;img.className=cls;img.alt=alt;img.draggable=false;return img;};
   surface.append(image(report.capturePreview,'base-preview','Сборка под макетом'),image(report.designPreview,'design-layer','Наложенный макет'));
   $('overlay-preview').replaceChildren(surface);
-  if(report.diffMask){
+  if(report.diffMask&&report.analysisMode!=='codex'){
    for(const parent of [$('capture-preview').querySelector('.image-stack'),surface])parent.append(image(report.diffMask,'diff-overlay','Красная маска различий'));
   }
   this.issues.mount(report);this.mountText(report,surface);
@@ -38,6 +39,8 @@ export class ReviewViewer {
   Promise.all([...surface.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>{if(this.report===report)this.rescale();});
  }
  mountText(report,surface){
+  if(report.analysisMode==='codex'){$('show-text-issues').closest('label').hidden=true;return;}
+  $('show-text-issues').closest('label').hidden=false;
   const issues=report.textReview?.issues||[];$('text-issues-label').textContent=!report.textReview||report.textReview.status==='unavailable'?'Текст · нет данных':report.textReview.status==='disabled'?'Текст · выключен':'Замечания к тексту · '+issues.length;$('show-text-issues').disabled=!issues.length;
   for(const issue of issues){const index=this.issues.items.findIndex(row=>row.id==='text-'+issue.id);
    const targets=issue.side==='reference'?[$('reference-preview').querySelector('.image-stack')]:[$('capture-preview').querySelector('.image-stack'),surface];
@@ -75,12 +78,12 @@ export class ReviewViewer {
  sync(){
   if(!this.report)return;
   const shifted=this.mode==='overlay'&&(Number($('overlay-x').value)!==0||Number($('overlay-y').value)!==0);
-  const hasMask=!!this.report.diffMask;
+  const hasMask=!!this.report.diffMask&&this.report.analysisMode!=='codex';
   for(const id of ['hover-diff','pin-diff'])$(id).disabled=!hasMask||shifted;
   board().classList.toggle('hover-diff',hasMask&&!shifted&&$('hover-diff').checked);
   board().classList.toggle('pin-diff',hasMask&&!shifted&&$('pin-diff').checked);
   board().classList.toggle('overlay-shifted',shifted);board().classList.toggle('show-text-issues',!shifted&&$('show-text-issues').checked);
-  let hint=shifted?'Макет сдвинут только для просмотра. Маска скрыта до сброса сдвига; оценка не меняется.':!hasMask?'Для красной маски в этом старом отчёте запустите проверку заново.':this.mode==='overlay'?'Сборка снизу, макет сверху. Двигайте макет мышью или стрелками; Shift — шаг 10 px.':'Красный — визуал · янтарный — другая текстовка · фиолетовый — языковые замечания. Выберите замечание в списке для выделения области.';
+  let hint=this.report.analysisMode==='codex'?'Codex отметил возможные отличия. Выберите замечание, чтобы увидеть его область.':shifted?'Макет сдвинут только для просмотра. Маска скрыта до сброса сдвига; оценка не меняется.':!hasMask?'Для красной маски в этом старом отчёте запустите проверку заново.':this.mode==='overlay'?'Сборка снизу, макет сверху. Двигайте макет мышью или стрелками; Shift — шаг 10 px.':'Красный — визуал · янтарный — другая текстовка · фиолетовый — языковые замечания. Выберите замечание в списке для выделения области.';
   if(this.stale)hint+=' Показан предыдущий результат: новые настройки применятся после повторной проверки.';
   $('viewer-hint').textContent=hint;
  }
