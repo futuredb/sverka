@@ -2,7 +2,7 @@ import {feedbackContext,fingerprint,annotateFeedback,recordFeedback,latestDecisi
 import {assessReadiness} from './public/readiness.js';
 import {selectionKey,revision,validateSelections,currentSelections,applySelections} from './lib/region-selections.mjs';
 import {exportReport,exportJob} from './lib/report-export.mjs';
-import {codexStatus,reviewWithCodex} from './lib/codex-review.mjs';
+import {codexStatus,reviewWithCodex,reviewCacheKey} from './lib/codex-review.mjs';
 import {reportCSS,feedbackJournalMarkup,reportDocument,reportIssues} from './public/report-view.js';
 import http from 'node:http';
 import fs from 'node:fs/promises';
@@ -22,6 +22,7 @@ const data=process.env.SVERKA_DATA_DIR?path.resolve(process.env.SVERKA_DATA_DIR)
 const oauth=await new FigmaOAuth({dir:path.join(data,'oauth')}).init();
 const analyzerVersion=fingerprint(await Promise.all(['compare.mjs','geometry.mjs','product-content.mjs','text-review.mjs','regions.mjs','image-policy.mjs','region-selections.mjs','text-settings.mjs'].map(name=>fs.readFile(path.join(root,'lib',name),'utf8'))));
 const stateFile=path.join(data,'state.json');let db={references:[],captures:[],reports:[],mappings:{}};
+const aiReviewFlights=new Map();
 try{db={...db,...JSON.parse(await fs.readFile(stateFile,'utf8'))};}catch{}
 let writeQueue=Promise.resolve();function save(){const snapshot=JSON.stringify(db,null,2);writeQueue=writeQueue.then(async()=>{await fs.writeFile(stateFile+'.tmp',snapshot);await fs.rename(stateFile+'.tmp',stateFile);});return writeQueue;}
 function reportWithFeedback(r){const feedback=annotateFeedback(r,db.feedbackEvents||[]);feedback.decisionIds=Object.fromEntries(reportIssues(r).map(i=>[i.id,latestDecisionId(r,i.id,db.feedbackEvents||[])]));return {...r,feedback};}
@@ -61,7 +62,17 @@ async function comparison(referenceId,captureId,config,password,analysisMode='cl
  const result=await compare(itemPath(checkedRef),itemPath(checkedCap),config);
  if(analysisMode==='codex'){
   result.analysisMode='codex';
-  if(result.status==='compared')result.aiReview=await reviewWithCodex({design:result.designPreview,capture:result.capturePreview,width:result.width,height:result.height,variableProducts:config.variableProducts});
+  if(result.status==='compared'){
+   const input={design:result.designPreview,capture:result.capturePreview,width:result.width,height:result.height,variableProducts:config.variableProducts};
+   const key=reviewCacheKey(input),savedReview=db.reports.find(r=>r.aiCacheKey===key&&r.aiReview);
+   result.aiCacheKey=key;
+   if(savedReview)result.aiReview={...savedReview.aiReview,reused:true};
+   else{
+    let review=aiReviewFlights.get(key),reused=!!review;
+    if(!review){review=reviewWithCodex(input);aiReviewFlights.set(key,review);review.finally(()=>aiReviewFlights.delete(key)).catch(()=>{});}
+    result.aiReview={...await review,reused};
+   }
+  }
  }
  result.regionSelections=selected||null;
  if(saved&&!selected)(result.maskWarnings??=[]).push('Разметка устарела после обновления изображения и не применена. Выберите области заново.');
