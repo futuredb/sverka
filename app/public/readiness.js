@@ -2,14 +2,16 @@
 // preflight, not release approval or a measure of detector accuracy.
 export const readinessPolicy=Object.freeze({version:1,minimumSimilarity:80,maximumTolerance:24});
 export const readinessLabels={ready:'Готово к ревью',fixes:'Нужны исправления',insufficient:'Недостаточно данных'};
+const incompleteLabel=r=>r.status==='height-mismatch'?'Разная высота экранов':r.status==='width-mismatch'?'Разная ширина экранов':null;
+const incompleteTitle=r=>r.status==='height-mismatch'?'Выберите снимок подходящей высоты':r.status==='width-mismatch'?'Выберите снимок подходящей ширины':'Выполните сравнение';
 export function assessReadiness(r){
  const policy={...readinessPolicy},fixes=[],gaps=[],notes=[];
  const add=(list,id,title,message,issueId)=>list.push({id,title,message,...(issueId?{issueId}:{})});
  const score=Number.isFinite(r.similarity)&&r.similarity>=0&&r.similarity<=100?r.similarity:null;
  const compact=items=>{const out=[];for(const item of items){const same=out.find(x=>x.title===item.title&&x.message===item.message);if(same){same.occurrences=(same.occurrences||1)+1;}else out.push({...item});}return out;};
- const finish=()=>{const status=fixes.length?'fixes':gaps.length?'insufficient':'ready';return {status,label:readinessLabels[status],policy,score,fixes:compact(fixes),gaps:compact(gaps),notes:compact(notes),scope:'selected-screen',releaseApproval:false};};
+ const finish=()=>{const status=fixes.length?'fixes':gaps.length?'insufficient':'ready';return {status,label:incompleteLabel(r)||readinessLabels[status],policy,score,fixes:compact(fixes),gaps:compact(gaps),notes:compact(notes),scope:'selected-screen',releaseApproval:false};};
  if(r.status!=='compared'){
-  add(gaps,'comparison','Выполните сравнение',r.message||'Выберите соответствующий макет и снимок одинакового размера, затем запустите проверку.');return finish();
+  add(gaps,'comparison',incompleteTitle(r),r.message||'Выберите соответствующий макет и снимок одинакового размера, затем запустите проверку.');return finish();
  }
  if(r.coverage!==100||r.heightComplete!==true)add(gaps,'height','Проверьте экран целиком','Переснимите экран в размере макета после обрезки. Сравнение только общей части недостаточно.');
  if(score===null||r.pixelStatus!=='checked'||!Number.isFinite(r.unmaskedArea)||r.unmaskedArea<5)add(gaps,'pixels','Недостаточно области для оценки','Проверьте исключения: для пиксельной оценки нужна доступная область и рассчитанный результат.');
@@ -46,8 +48,8 @@ export function assessReadiness(r){
  return finish();
 }
 export function reportReadiness(r){
- if(r.readiness?.policy?.version===readinessPolicy.version)return r.readiness;
+ if(r.readiness?.policy?.version===readinessPolicy.version)return incompleteLabel(r)?{...r.readiness,label:incompleteLabel(r),gaps:[{id:'comparison',title:incompleteTitle(r),message:r.message||'Выберите подходящую пару экранов.'}]}:r.readiness;
  // Historical reports were never evaluated by this policy. Do not silently
  // backdate an approval using newly introduced rules.
- return {status:'insufficient',label:readinessLabels.insufficient,policy:{...readinessPolicy},score:null,fixes:[],gaps:[{id:'old-report',title:'Запустите проверку заново',message:'Этот отчёт создан до введения статусов готовности.'}],notes:[],scope:'selected-screen',releaseApproval:false};
+ return {status:'insufficient',label:incompleteLabel(r)||readinessLabels.insufficient,policy:{...readinessPolicy},score:null,fixes:[],gaps:incompleteLabel(r)?[{id:'comparison',title:incompleteTitle(r),message:r.message||'Выберите подходящую пару экранов.'}]:[{id:'old-report',title:'Запустите проверку заново',message:'Этот отчёт создан до введения статусов готовности.'}],notes:[],scope:'selected-screen',releaseApproval:false};
 }

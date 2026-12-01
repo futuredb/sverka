@@ -82,3 +82,4 @@ textarea{display:block;width:100%;font:inherit;padding:10px 12px;border:1px soli
 #history .older-reports{padding:0 16px;margin:0}
 #history .older-reports .history-row{padding-left:0;padding-right:0}
 @media(max-width:550px){#history .history-row.panel{padding:12px}#history .history-row .button{padding:7px 10px}}
+.pair-warning{flex-basis:100%;margin:0;color:#94412f;background:#fff4ed;border-radius:7px;padding:8px 10px}

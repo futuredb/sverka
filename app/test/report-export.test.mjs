@@ -14,5 +14,5 @@ test('HTML export is standalone and escapes untrusted screen text',async()=>{
 });
 test('failed capture and unavailable review never imply successful comparison',()=>{
  const html=exportJob({status:'error',message:'Вход: шаг 2: TIMEOUT.',stages:[{message:'Вход: шаг 2'}],network:[{method:'GET',path:'<bad>',error:'TIMEOUT'}]});assert.ok(html.includes('Сбор не завершён'));assert.ok(html.includes('на шаге 2'));assert.ok(html.includes('&lt;bad&gt;'));
- const review=reportMarkup({status:'height-mismatch',message:'Нужна новая съёмка',regions:[],config:{}});assert.ok(review.includes('Сравнение не выполнено'));assert.ok(review.includes('текст не проверен'));assert.ok(!review.includes('0% сходства'));
+ const review=reportMarkup({status:'height-mismatch',message:'Нужна новая съёмка',regions:[],config:{}});assert.ok(review.includes('Сравнение не выполнено'));assert.ok(review.includes('Разная высота экранов'));assert.ok(review.includes('Выберите снимок подходящей высоты'));assert.ok(review.includes('текст не проверен'));assert.ok(!review.includes('0% сходства'));
 });
