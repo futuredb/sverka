@@ -126,15 +126,19 @@ const server=http.createServer(async(req,res)=>{
  if(u.pathname==='/api/figma/token/clear'){await oauth.clearPersonalToken(sid);return send(200,{saved:false});}
  if(u.pathname==='/api/studio/agent'){if(b.provider==='codex'&&!(await codexStatus()).available)throw Error('Codex не подключён. Выполните codex login и проверьте подключение.');return send(200,{agent:await studio.configureAgent(b)});}
  if(u.pathname==='/api/studio/projects')return send(200,{project:await studio.create(b.name)});
- const studioAction=/^\/api\/studio\/projects\/([a-f0-9-]{36})\/(sources|frame|findings|suggest|audit|frame-at|agent-findings)$/.exec(u.pathname);
+ const studioAction=/^\/api\/studio\/projects\/([a-f0-9-]{36})\/(sources|frame|findings|suggest|audit|audit-frame|frame-at|agent-findings|prepare-review|review-item|finalize)$/.exec(u.pathname);
  if(studioAction){const [,projectId,action]=studioAction;
   if(action==='sources')return send(200,{project:await studio.addSources(projectId,b)});
   if(action==='frame')return send(200,{frame:await studio.setFrame(projectId,b.frameId,b)});
   if(action==='findings'){const frame=studio.get(projectId).frames.find(f=>f.id===b.frameId);if(!frame?.agentReviewedAt)throw Error('Сначала получите результат проверки агента');return send(200,{frame:await studio.setFindings(projectId,b.frameId,b.findings)});}
   if(action==='frame-at')return send(200,{capture:await studio.frameAt(projectId,b.seconds)});
   if(action==='agent-findings')return send(200,{project:await studio.importAgent(projectId,b)});
+  if(action==='review-item')return send(200,{item:await studio.updateReviewItem(projectId,b.itemId,b)});
+  if(action==='prepare-review')return send(202,job(async progress=>{progress('Собираем список различий для проверки…');const items=await studio.prepareReview(projectId,{force:b.force===true});return {count:items.length};}));
+  if(action==='finalize')return send(202,job(async progress=>{progress('Собираем финальный отчёт…');const audit=await studio.finalize(projectId);return {audit};}));
   if(action==='suggest')return send(202,job(async progress=>{progress('Подбираем макеты к кадрам…');const project=await studio.suggest(projectId);return {count:project.frames.filter(f=>f.suggestions?.length).length};}));
-  if(action==='audit')return send(202,job(async progress=>{if(studio.agentConfig?.provider==='codex'){progress('Codex проверяет подтверждённые пары…');await studio.runCodex(projectId,progress);}progress('Собираем выводы агента в отчёт…');const audit=await studio.audit(projectId);return {audit};}));
+  if(action==='audit')return send(202,job(async progress=>{if(studio.agentConfig?.provider==='codex'){progress('Codex проверяет подтверждённые пары…');await studio.runCodex(projectId,progress);}progress('Готовим список различий для редактора…');const items=await studio.prepareReview(projectId,{force:true});return {count:items.length};}));
+  if(action==='audit-frame')return send(202,job(async progress=>{if(studio.agentConfig?.provider!=='codex')throw Error('Для автоматической проверки подключите Codex');progress('Codex проверяет подтверждённую пару…');await studio.runCodex(projectId,progress,{frameIds:[b.frameId]});progress('Обновляем список различий…');const items=await studio.prepareReview(projectId,{force:true});return {count:items.length};}));
  }
  if(u.pathname==='/api/feedback'){const r=db.reports.find(r=>r.id===b.reportId);if(!r)throw Error('Отчёт не найден');const events=db.feedbackEvents??=[];const event=recordFeedback(r,b,events);if(!events.some(e=>e.id===event.id))events.push(event);await save();return send(200,{report:reportWithFeedback(r),event,feedbackEvents:events});}
  if(u.pathname==='/api/figma/connect'){if('http://'+req.headers.host!==oauth.config().origin)throw new Error('Для авторизации откройте сервис по адресу '+oauth.config().origin+' в обычном браузере.');return send(200,{url:oauth.begin(sid)});}

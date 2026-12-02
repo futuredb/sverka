@@ -4,12 +4,13 @@ import os from 'node:os';
 import path from 'node:path';
 import {existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {comparisonBoard} from './comparison-board.mjs';
 
 function run(command,args,options){return new Promise((resolve,reject)=>{const child=execFile(command,args,options,(error,stdout,stderr)=>{if(error){error.stderr=stderr;reject(error);}else resolve({stdout,stderr});});child.stdin.end();});}
 const macCodex='/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex';
 const bin=()=>process.env.SVERKA_CODEX_BIN||(process.platform==='darwin'&&existsSync(macCodex)?macCodex:'codex');
 export function reviewCacheKey({design,capture,variableProducts=false}){
- return createHash('sha256').update('sverka-codex-v2\0').update(variableProducts?'1\0':'0\0').update(design).update('\0').update(capture).digest('hex');
+ return createHash('sha256').update('sverka-codex-v3\0').update(variableProducts?'1\0':'0\0').update(design).update('\0').update(capture).digest('hex');
 }
 function tokenUsage(output){
  const completed=output.split('\n').flatMap(line=>{try{const event=JSON.parse(line);return event.type==='turn.completed'?[event]:[];}catch{return [];}}).at(-1);
@@ -36,11 +37,12 @@ export async function codexStatus(){
 export async function reviewWithCodex({design,capture,width,height,variableProducts=false}){
  const dir=await mkdtemp(path.join(os.tmpdir(),'sverka-codex-'));
  try{
-  const designPath=path.join(dir,'design.png'),capturePath=path.join(dir,'capture.png');
+  const designPath=path.join(dir,'design.png'),capturePath=path.join(dir,'capture.png'),boardPath=path.join(dir,'comparison.png');
   const schemaPath=path.join(dir,'schema.json'),outputPath=path.join(dir,'result.json');
-  await Promise.all([writeFile(designPath,design),writeFile(capturePath,capture),writeFile(schemaPath,JSON.stringify(schema))]);
-  const prompt=`Сравни два изображения: 1 — макет, 2 — реализация. Общая область ${width} × ${height} px. Найди до 6 главных отличий геометрии, оформления и текста. ${variableProducts?'Товары могут отличаться: сравни их расположение и стиль, не содержимое.':'Разные данные сами по себе не доказывают дефект.'} Для каждого замечания дай короткое объяснение и прямоугольник на изображении 2. Не анализируй скрытые состояния и не разрешай релиз. При сомнении выбери uncertain. Ответь по-русски по JSON-схеме. Не открывай файлы и не запускай команды.`;
-  const {stdout}=await run(bin(),['exec',prompt,'--ephemeral','--ignore-user-config','--ignore-rules','-c','model_reasoning_effort="low"','--sandbox','read-only','--skip-git-repo-check','--json','-C',dir,'--output-schema',schemaPath,'-o',outputPath,'-i',designPath,'-i',capturePath],{cwd:dir,timeout:180000,maxBuffer:2_000_000});
+  const board=await comparisonBoard(design,capture);
+  await Promise.all([writeFile(designPath,design),writeFile(capturePath,capture),writeFile(boardPath,board),writeFile(schemaPath,JSON.stringify(schema))]);
+  const prompt=`Сравни изображения: 1 — макет, 2 — реализация, 3 — оба экрана рядом. Общая область первых двух ${width} × ${height} px; координаты замечаний указывай только по изображению 2, не по уменьшенной общей картинке. Сначала проверь, что это один и тот же экран и состояние; если нет — заключение uncertain, не превращай различия состояний в дефекты. Затем проверь композицию целиком и важные мелкие детали: отсутствующие элементы, геометрию, типографику, цвета, изображения и текст. Найди до 6 главных подтверждаемых отличий. ${variableProducts?'Товары могут отличаться: сравни их расположение и стиль, не содержимое.':'Разные данные сами по себе не доказывают дефект.'} Для каждого замечания назови наблюдаемое отличие макета и реализации, его влияние и конкретное исправление; дай прямоугольник на изображении 2. Не выдавай предположения о CSS или шрифте за точный замер по растру. Не анализируй скрытые состояния и не разрешай релиз. Если данных недостаточно, выбери uncertain и объясни пробел в summary. Ответь по-русски по JSON-схеме. Не открывай файлы и не запускай команды.`;
+  const {stdout}=await run(bin(),['exec',prompt,'--ephemeral','--ignore-user-config','--ignore-rules','-c','model_reasoning_effort="low"','--sandbox','read-only','--skip-git-repo-check','--json','-C',dir,'--output-schema',schemaPath,'-o',outputPath,'-i',designPath,'-i',capturePath,'-i',boardPath],{cwd:dir,timeout:180000,maxBuffer:2_000_000});
   const raw=JSON.parse(await readFile(outputPath,'utf8'));
   if(!['issues','none','uncertain'].includes(raw.conclusion)||!Array.isArray(raw.issues))throw new Error('Некорректный ответ Codex');
   const clamp=(n,min,max)=>Math.max(min,Math.min(max,Number.isFinite(n)?Math.round(n):min));
