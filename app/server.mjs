@@ -4,6 +4,7 @@ import {selectionKey,revision,validateSelections,currentSelections,applySelectio
 import {exportReport,exportJob} from './lib/report-export.mjs';
 import {codexStatus,reviewWithCodex,reviewCacheKey} from './lib/codex-review.mjs';
 import {reportCSS,feedbackJournalMarkup,reportDocument,reportIssues} from './public/report-view.js';
+import {StudioStore} from './lib/studio.mjs';
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -12,6 +13,8 @@ import {randomUUID} from 'node:crypto';
 import sharp from 'sharp';
 import {options,compare,rank} from './lib/compare.mjs';
 import {importFigma} from './lib/figma.mjs';
+import {importFigmaMcp,FigmaMcpClient} from './lib/figma-mcp.mjs';
+import {importPixso,PixsoClient} from './lib/pixso.mjs';
 import {FigmaOAuth} from './lib/figma-oauth.mjs';
 import {crawl} from './lib/crawler.mjs';
 import {reviewText} from './lib/text-review.mjs';
@@ -32,7 +35,7 @@ async function seed(){if(db.references.length||db.captures.length)return;
  for(const r of refs){const id=randomUUID(),filename=id+'.png';await fs.copyFile(path.join(root,'../pilot/assets',r.filename),path.join(assets,filename));db.references.push({...r,id,filename,source:'pilot',page:'Flow (IOS)',link:'https://www.figma.com/design/1Y1hcscWYYs70KTiZxgR4Y/?node-id='+r.nodeId.replace(':','-')});}
  for(const [name,file] of [['Главная','site-home.jpg'],['Поиск · начальное состояние','site-search.jpg'],['Карточка товара','site-product.jpg'],['Корзина','site-cart.jpg']]){const id=randomUUID(),filename=id+'.png',p=path.join(root,'../pilot/assets',file);const m=await sharp(p).metadata();await sharp(p).png().toFile(path.join(assets,filename));db.captures.push({id,filename,name,source:'pilot',width:m.width,height:m.height});}
  await save();}
-await seed();
+if(process.env.SVERKA_SEED_PILOT==='1')await seed();
 function friendlyError(e){
  if(e.safeMessage)return e.safeMessage;
  const message=String(e.message||e);
@@ -83,6 +86,7 @@ async function comparison(referenceId,captureId,config,password,analysisMode='cl
  const id=randomUUID();for(const [key,suffix] of [['diff','diff'],['diffMask','mask'],['designPreview','design'],['capturePreview','capture']])if(result[key]){const filename=id+'-'+suffix+'.png';await fs.writeFile(path.join(assets,filename),result[key]);result[key]='/assets/'+filename;}
  const report={id,referenceId,captureId:cap.id,referenceName:ref.name,captureName:cap.name,config,createdAt:new Date().toISOString(),...result};report.feedbackContext=feedbackContext(checkedRef,checkedCap,config,selected,analyzerVersion+(analysisMode==='codex'?':codex-v1':''),await Promise.all([ref,cap].map(async i=>fingerprint((await fs.readFile(path.join(assets,i.filename))).toString('base64')))));report.readiness=analysisMode==='codex'&&result.status==='compared'?{status:result.aiReview.conclusion==='issues'?'fixes':result.aiReview.conclusion==='none'?'ready':'insufficient',label:result.aiReview.conclusion==='issues'?'Есть возможные отличия':result.aiReview.conclusion==='none'?'Явных отличий не найдено':'Нужна ручная оценка',policy:{version:1,minimumSimilarity:80},score:null,fixes:[],gaps:[],notes:[],scope:'selected-screen',releaseApproval:false}:assessReadiness(report);db.reports.unshift(report);db.reports=db.reports.slice(0,100);if(result.status==='compared')db.mappings[cap.name]=ref.id;await save();return reportWithFeedback(report);
 }
+const studio=await new StudioStore({dataDir:data,db:()=>db,saveDb:save,compare:comparison}).init();
 const port=Number(process.env.PORT||4173);const expected=new Set([`127.0.0.1:${port}`,`localhost:${port}`]);
 const server=http.createServer(async(req,res)=>{
  const send=(code,payload)=>{res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(payload));};
@@ -91,11 +95,22 @@ const server=http.createServer(async(req,res)=>{
  const origin=req.headers.origin;if(origin&&!expected.has(new URL(origin).host))return send(403,{error:'Недопустимый источник запроса'});
  const u=new URL(req.url,`http://127.0.0.1:${port}`);
  if(req.method==='GET'&&u.pathname==='/report.css'){res.writeHead(200,{'Content-Type':'text/css; charset=utf-8'});return res.end(reportCSS);}
+ if(req.method==='GET'&&u.pathname==='/api/studio')return send(200,{...studio.snapshot(),references:db.references.map(publicItem),captures:db.captures.map(publicItem)});
+ const agentRoute=/^\/api\/studio\/projects\/([a-f0-9-]{36})\/agent\.json$/.exec(u.pathname);
+ if(req.method==='GET'&&agentRoute){const payload=JSON.stringify(studio.agentBundle(agentRoute[1]),null,2);res.writeHead(200,{'Content-Type':'application/json; charset=utf-8','Content-Disposition':'attachment; filename="sverka-agent-task.json"'});return res.end(payload);}
+ const studioReportRoute=/^\/studio-reports\/([a-f0-9-]{36})\.html$/.exec(u.pathname);
+ if(req.method==='GET'&&studioReportRoute){const html=await fs.readFile(studio.reportPath(studioReportRoute[1]));res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...(u.searchParams.get('download')==='1'?{'Content-Disposition':`attachment; filename="sverka-audit-${studioReportRoute[1]}.html"`}:{})});return res.end(html);}
+ if(req.method==='GET'&&u.pathname==='/mascot-report.html'){
+  const html=await fs.readFile(path.join(root,'../audits/mascot-2026-12-01/sverka-report.html'));
+  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
+  return res.end(html);
+ }
  const reportRoute=/^\/(reports|jobs)\/([a-zA-Z0-9-]+)\.html$/.exec(u.pathname);
  if(req.method==='GET'&&reportRoute){const [,kind,id]=reportRoute,item=kind==='reports'?db.reports.find(r=>r.id===id):jobs.get(id);if(!item){res.writeHead(404,{'Content-Type':'text/plain; charset=utf-8'});return res.end('Отчёт не найден');}const html=kind==='reports'?await exportReport(reportWithFeedback(item),assets):exportJob(item);res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...(u.searchParams.get('download')==='1'?{'Content-Disposition':`attachment; filename="sverka-${id}.html"`}:{})});return res.end(html);}
  if(req.method==='GET'&&u.pathname==='/feedback.html'){const html=reportDocument('Сохранённые решения',feedbackJournalMarkup(db.feedbackEvents||[]));res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store',...(u.searchParams.get('download')==='1'?{'Content-Disposition':'attachment; filename=feedback.html'}:{})});return res.end(html);}
  const sid=oauth.session(req,res);
- if(req.method==='GET'&&u.pathname==='/api/figma/connection')return send(200,oauth.status(sid));
+ if(req.method==='GET'&&u.pathname==='/api/figma/connection'){const status=oauth.status(sid),personalTokenConfigured=oauth.hasPersonalToken(sid);try{await new FigmaMcpClient().connect();return send(200,{...status,mcpConnected:true,personalTokenConfigured,tokenConfigured:!!process.env.FIGMA_TOKEN});}catch{return send(200,{...status,mcpConnected:false,personalTokenConfigured,tokenConfigured:!!process.env.FIGMA_TOKEN});}}
+ if(req.method==='GET'&&u.pathname==='/api/pixso/connection'){try{const client=new PixsoClient();await client.connect();return send(200,{connected:true,mode:'local-mcp'});}catch(e){return send(200,{connected:false,message:e.message});}}
  if(req.method==='GET'&&u.pathname==='/auth/figma/callback'){
    let outcome='connected';try{await oauth.finish(sid,Object.fromEntries(u.searchParams));}catch{outcome='failed';}
    res.writeHead(303,{Location:'/?figma='+outcome,'Cache-Control':'no-store','Referrer-Policy':'no-referrer'});return res.end();
@@ -103,8 +118,24 @@ const server=http.createServer(async(req,res)=>{
  if(req.method==='GET'&&u.pathname==='/api/state')return send(200,{references:db.references.map(publicItem),captures:db.captures.map(publicItem),reports:db.reports.map(reportWithFeedback),feedbackEvents:db.feedbackEvents||[],mappings:db.mappings,regionSelections:db.regionSelections||{},busy,activeJob:[...jobs.values()].find(j=>j.status==='running')||null,lastJob:[...jobs.values()].at(-1)||null});
  if(req.method==='GET'&&u.pathname==='/api/codex/status')return send(200,await codexStatus());
  if(req.method==='GET'&&u.pathname.startsWith('/api/jobs/'))return send(200,jobs.get(u.pathname.split('/').at(-1))||{status:'error',message:'Задание не найдено'});
+ const studioVideo=/^\/api\/studio\/projects\/([a-f0-9-]{36})\/video$/.exec(u.pathname);
+ if(req.method==='POST'&&studioVideo){const result=await studio.uploadVideo(studioVideo[1],req,{filename:u.searchParams.get('filename'),width:u.searchParams.get('width')});return send(200,result);}
  if(req.method==='POST'){
  if(req.headers['content-type']!=='application/json')return send(415,{error:'Нужен application/json'});const b=await body(req);
+ if(u.pathname==='/api/figma/token'){await oauth.setPersonalToken(sid,b.token);return send(200,{saved:true});}
+ if(u.pathname==='/api/figma/token/clear'){await oauth.clearPersonalToken(sid);return send(200,{saved:false});}
+ if(u.pathname==='/api/studio/agent'){if(b.provider==='codex'&&!(await codexStatus()).available)throw Error('Codex не подключён. Выполните codex login и проверьте подключение.');return send(200,{agent:await studio.configureAgent(b)});}
+ if(u.pathname==='/api/studio/projects')return send(200,{project:await studio.create(b.name)});
+ const studioAction=/^\/api\/studio\/projects\/([a-f0-9-]{36})\/(sources|frame|findings|suggest|audit|frame-at|agent-findings)$/.exec(u.pathname);
+ if(studioAction){const [,projectId,action]=studioAction;
+  if(action==='sources')return send(200,{project:await studio.addSources(projectId,b)});
+  if(action==='frame')return send(200,{frame:await studio.setFrame(projectId,b.frameId,b)});
+  if(action==='findings'){const frame=studio.get(projectId).frames.find(f=>f.id===b.frameId);if(!frame?.agentReviewedAt)throw Error('Сначала получите результат проверки агента');return send(200,{frame:await studio.setFindings(projectId,b.frameId,b.findings)});}
+  if(action==='frame-at')return send(200,{capture:await studio.frameAt(projectId,b.seconds)});
+  if(action==='agent-findings')return send(200,{project:await studio.importAgent(projectId,b)});
+  if(action==='suggest')return send(202,job(async progress=>{progress('Подбираем макеты к кадрам…');const project=await studio.suggest(projectId);return {count:project.frames.filter(f=>f.suggestions?.length).length};}));
+  if(action==='audit')return send(202,job(async progress=>{if(studio.agentConfig?.provider==='codex'){progress('Codex проверяет подтверждённые пары…');await studio.runCodex(projectId,progress);}progress('Собираем выводы агента в отчёт…');const audit=await studio.audit(projectId);return {audit};}));
+ }
  if(u.pathname==='/api/feedback'){const r=db.reports.find(r=>r.id===b.reportId);if(!r)throw Error('Отчёт не найден');const events=db.feedbackEvents??=[];const event=recordFeedback(r,b,events);if(!events.some(e=>e.id===event.id))events.push(event);await save();return send(200,{report:reportWithFeedback(r),event,feedbackEvents:events});}
  if(u.pathname==='/api/figma/connect'){if('http://'+req.headers.host!==oauth.config().origin)throw new Error('Для авторизации откройте сервис по адресу '+oauth.config().origin+' в обычном браузере.');return send(200,{url:oauth.begin(sid)});}
  if(u.pathname==='/api/figma/disconnect'){await oauth.disconnect(sid);return send(200,{ok:true});}
@@ -112,7 +143,7 @@ const server=http.createServer(async(req,res)=>{
  if(u.pathname==='/api/upload'){
  if(!['references','captures'].includes(b.kind)||!Array.isArray(b.files)||b.files.length>30)throw new Error('Некорректная загрузка');
  const items=[];for(const f of b.files){if(typeof f.data!=='string'||!/^data:image\/(png|jpeg|webp);base64,/.test(f.data))throw new Error('Разрешены PNG, JPEG и WebP');const buffer=Buffer.from(f.data.split(',')[1],'base64'),m=await sharp(buffer,{limitInputPixels:30000000}).metadata();const id=randomUUID(),filename=id+'.png';await sharp(buffer).rotate().png().toFile(path.join(assets,filename));const actual=await sharp(path.join(assets,filename)).metadata();items.push({id,filename,name:String(f.name||'Снимок').slice(0,200),source:b.source==='video'?'video':'upload',width:actual.width,height:actual.height});}
- db[b.kind].push(...items);await save();return send(200,{count:items.length});}
+ db[b.kind].push(...items);await save();return send(200,{count:items.length,items:items.map(publicItem)});}
  if(u.pathname==='/api/region-selections'){
  const ref=db.references.find(i=>i.id===b.referenceId),cap=db.captures.find(i=>i.id===b.captureId);if(!ref||!cap)throw new Error('Выберите пару экранов');
  if(b.referenceRevision!==revision(ref)||b.captureRevision!==revision(cap))throw new Error('Изображения обновились. Откройте разметку заново.');
@@ -120,9 +151,10 @@ const server=http.createServer(async(req,res)=>{
  (db.regionSelections??={})[selectionKey(ref,cap)]=selected;await save();return send(200,{ok:true});}
  if(u.pathname==='/api/masks'){
  const item=[...db.references,...db.captures].find(x=>x.id===b.id);if(!item||!['images','texts'].includes(b.kind))throw new Error('Неизвестный снимок или тип маски');item[b.kind]=validateMasks(b.rects,item);await save();return send(200,{ok:true});}
- if(u.pathname==='/api/figma'){const config=options(b.config);return send(202,job(async progress=>{const r=await importFigma({url:b.url,token:b.token||process.env.FIGMA_TOKEN,accessToken:oauth.status(sid).connected?(force=>oauth.access(sid,force)):undefined,pageName:config.pageName,dir:assets,onProgress:progress});
+ if(u.pathname==='/api/figma'){const config=options(b.config);return send(202,job(async progress=>{const accessToken=oauth.status(sid).connected?(force=>oauth.access(sid,force)):undefined;const token=oauth.personalToken(sid)||process.env.FIGMA_TOKEN||b.token;const r=accessToken||token?await importFigma({url:b.url,token,accessToken,pageName:config.pageName,dir:assets,onProgress:progress}):await importFigmaMcp({url:b.url,dir:assets,onProgress:progress});
  // Replace only matching nodes, preserve unrelated projects and uploads.
- for(const item of r.items){const old=db.references.find(x=>x.nodeId===item.nodeId&&x.fileKey===item.fileKey);if(old){item.id=old.id;Object.assign(old,item);}else db.references.push(item);}await save();return {count:r.items.length,failed:r.failed,total:r.total};}));}
+ for(const item of r.items){const old=db.references.find(x=>x.nodeId===item.nodeId&&x.fileKey===item.fileKey);if(old){item.id=old.id;Object.assign(old,item);}else db.references.push(item);}await save();return {count:r.items.length,referenceIds:r.items.map(i=>i.id),failed:r.failed,total:r.total};}));}
+ if(u.pathname==='/api/pixso')return send(202,job(async progress=>{const result=await importPixso({url:b.url,dir:assets,onProgress:progress});for(const item of result.items){const old=db.references.find(x=>x.source==='pixso'&&x.nodeId===item.nodeId&&x.fileKey===item.fileKey);if(old){item.id=old.id;Object.assign(old,item);}else db.references.push(item);}await save();return {count:result.count,referenceIds:result.items.map(x=>x.id)};}));
  if(u.pathname==='/api/crawl'){const config=options(b.config);if(typeof b.url!=='string')throw new Error('Введите URL сборки');return send(202,job(async progress=>{const viewport=captureViewport(config);const result=await crawl({url:b.url,password:b.password||'',query:String(b.query||'').slice(0,80),config:{...config,width:viewport.width,height:viewport.height},dir:assets,onProgress:progress});db.captures.push(...result.items);await save();return {count:result.items.length,captureIds:result.items.map(i=>i.id),events:result.events,blocked:result.blocked,limited:result.limited,transport:result.transport};}));}
  if(u.pathname==='/api/rank'){const config=options(b.config),cap=db.captures.find(x=>x.id===b.captureId);if(!cap)throw new Error('Выберите снимок');const candidates=await rank(db.references.map(itemPath),itemPath(cap),config);return send(200,{candidates,savedReferenceId:db.mappings[cap.name]||null});}
  if(u.pathname==='/api/compare')return send(200,await comparison(b.referenceId,b.captureId,options(b.config),b.password||''));
@@ -130,7 +162,7 @@ const server=http.createServer(async(req,res)=>{
  return send(404,{error:'Неизвестный запрос'});
  }
  if(req.method!=='GET')return send(405,{error:'Метод не поддерживается'});
- let file;if(u.pathname.startsWith('/assets/')){const base=u.pathname.slice(8);if(!/^[a-zA-Z0-9-]+\.(png|jpg)$/.test(base))return send(404,{error:'Не найдено'});file=path.join(assets,base);}else{const name=u.pathname==='/'?'index.html':u.pathname.slice(1);if(!['index.html','app.js','region-editor.js','review-viewer.js','issue-panel.js','report-view.js','readiness.js','feedback.js','style.css'].includes(name))return send(404,{error:'Не найдено'});file=path.join(root,'public',name);}
+ let file;if(u.pathname.startsWith('/assets/')){const base=u.pathname.slice(8);if(!/^[a-zA-Z0-9-]+\.(png|jpg)$/.test(base))return send(404,{error:'Не найдено'});file=path.join(assets,base);}else{const name=u.pathname==='/'?'studio.html':u.pathname.slice(1);if(!['studio.html','index.html','classic.html','studio.js','studio.css','app.js','region-editor.js','review-viewer.js','issue-panel.js','report-view.js','readiness.js','feedback.js','style.css'].includes(name))return send(404,{error:'Не найдено'});file=path.join(root,'public',name);}
  const bytes=await fs.readFile(file),ext=path.extname(file);res.writeHead(200,{'Content-Type':({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg'})[ext],'X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'"});res.end(bytes);
  }catch(e){send(400,{error:e.code==='ENOENT'?'Файл не найден':e.message});}
 });server.listen(port,'127.0.0.1',()=>console.log(`Сверка: http://127.0.0.1:${port}`));

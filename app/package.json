@@ -7,6 +7,8 @@
     "start": "node start.mjs",
     "test": "node --test test/*.test.mjs",
     "browser:install": "node install-browser.mjs",
+    "data:export": "node scripts/data-transfer.mjs export",
+    "data:import": "node scripts/data-transfer.mjs import",
     "demo:text": "node test/preview-text.mjs",
     "benchmark:run": "node benchmark/run.mjs",
     "benchmark:serve": "node benchmark/serve.mjs",

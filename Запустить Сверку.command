@@ -7,8 +7,7 @@ if ! command -v node >/dev/null 2>&1; then
   exit 1
 fi
 if [ ! -d node_modules ]; then
-  echo 'Сначала выполните npm ci и npm run browser:install в папке app.'
-  read -r -p 'Нажмите Enter для закрытия.'
-  exit 1
+  echo 'Устанавливаю зависимости Сверки...'
+  npm ci
 fi
 npm start

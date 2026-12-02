@@ -39,7 +39,11 @@ export async function importFigma({url,token,accessToken,pageName='',dir,onProgr
     let r=await request(false);if(r.status===401&&accessToken)r=await request(true);
     if(!r.ok)throw new Error(`Figma API: HTTP ${r.status}${r.status===429?' — лимит запросов, повторите позже':''}`);return r.json();
   }
-  const file=await api(`files/${key}`);const screens=extractScreens(file.document,pageName);
+  const file=await api(`files/${key}`);const requested=new URL(url).searchParams.get('node-id')?.replace('-',':');
+  function findNode(node,id){if(node.id===id)return node;for(const child of node.children||[]){const found=findNode(child,id);if(found)return found;}return null;}
+  const selection=requested?findNode(file.document,requested):file.document;
+  if(!selection)throw new Error('Указанная страница или фрейм Figma не найдены');
+  const screens=extractScreens(selection,pageName);
   if(!screens.length)throw new Error('В выбранной странице не найдены экранные фреймы');
   if(screens.length>150)throw new Error('Найдено более 150 фреймов. Укажите страницу Figma, чтобы сузить импорт.');
   const imported=[],failed=[];

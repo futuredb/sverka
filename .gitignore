@@ -4,4 +4,13 @@ app/.browsers/
 app/.env
 app/data/oauth/
 app/data/last-job.json
+app/data/
+app/studio-*.png
+share/
+audits/
+pilot/
+PRODUCT_BRIEF.md
+START_HERE_RU.txt
+TRANSFER_TESTS.log
+TRANSFER_VALIDATION.txt
 npm-debug.log*
