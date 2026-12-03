@@ -36,9 +36,10 @@ export class PixsoClient{
 }
 
 export async function importPixso({url,dir,onProgress=()=>{},client=new PixsoClient()}){
- const target=parsePixsoUrl(url);await client.connect();
- const frames=target.itemId?[{pageId:target.pageId,id:target.itemId,name:`Экран ${target.itemId}`}]:await client.frames(target.pageId);
- if(!frames.length)throw Error('В выбранном источнике Pixso нет видимых экранных фреймов.');
+ const target=parsePixsoUrl(url);if(!target.itemId)throw Error('Ссылка ведёт на страницу Pixso. Скопируйте ссылку на конкретный экран с item-id.');await client.connect();
+ const frames=[{pageId:target.pageId,id:target.itemId,name:`Экран ${target.itemId}`}];
+ if(!frames.length)throw Error('На странице Pixso нет видимых фреймов. Откройте нужный экран и скопируйте ссылку на слой с item-id.');
+ if(frames.length>150)throw Error('В странице больше 150 фреймов. Укажите ссылку на конкретный слой.');
  const items=[];for(const [index,frame] of frames.entries()){
   onProgress(`Pixso: ${index+1} из ${frames.length} · ${frame.name}`);
   const bytes=await client.exportPng(frame.id),id=randomUUID(),filename=id+'.png',file=path.join(dir,filename);

@@ -27,12 +27,7 @@ test('Pixso import exports visible frames as project-ready references',async()=>
  }finally{await fs.rm(dir,{recursive:true,force:true});}
 });
 
-test('Pixso page link imports frames from the selected page',async()=>{
- const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-pixso-page-'));
- try{
-  const png=await sharp({create:{width:375,height:812,channels:3,background:'#eee'}}).png().toBuffer(),calls=[];
-  const client={connect:async()=>{},frames:async pageId=>{assert.equal(pageId,'73:1');return[{pageId,id:'1:1',name:'Первый'},{pageId,id:'1:2',name:'Второй'}];},exportPng:async id=>{calls.push(id);return png;}};
-  const result=await importPixso({url:'https://pixso.net/app/design/key?page-id=73%3A1',dir,client});
-  assert.deepEqual(calls,['1:1','1:2']);assert.equal(result.count,2);
- }finally{await fs.rm(dir,{recursive:true,force:true});}
+test('Pixso page link cannot expand into every frame',async()=>{
+ const client={connect:async()=>{},frames:async()=>{throw Error('unexpected page traversal');},exportPng:async()=>{throw Error('unexpected screenshot');}};
+ await assert.rejects(importPixso({url:'https://pixso.net/app/design/key?page-id=73%3A1',dir:os.tmpdir(),client}),/конкретный экран/i);
 });

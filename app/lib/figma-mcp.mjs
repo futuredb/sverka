@@ -38,28 +38,28 @@ export function parseFigmaSelection(url){
 const attr=(line,key)=>new RegExp(`\\b${key}="([^"]*)"`).exec(line)?.[1];
 const decode=s=>String(s||'').replace(/&(?:amp|quot|lt|gt|apos);/g,x=>({'&amp;':'&','&quot;':'"','&lt;':'<','&gt;':'>','&apos;':"'"}[x]));
 export function framesFromMetadata(xml){
- const lines=String(xml).split(/\r?\n/),root=lines.find(line=>/^\s*<(document|canvas|frame|section)\b/.test(line));if(!root)throw Error('Figma не вернула структуру страницы');
- const type=/<(document|canvas|frame|section)\b/.exec(root)[1];
+ const lines=String(xml).split(/\r?\n/),root=lines.find(line=>/^<(canvas|frame|section)\b/.test(line));if(!root)throw Error('Figma не вернула структуру страницы');
+ const type=/<(canvas|frame|section)\b/.exec(root)[1];
  const frame=line=>({id:attr(line,'id'),name:decode(attr(line,'name')),width:Number(attr(line,'width')),height:Number(attr(line,'height'))});
  if(type==='frame')return [frame(root)];
- const result=[],stack=[];
- for(const line of lines.slice(lines.indexOf(root))){
-  const closing=/^\s*<\/(document|canvas|section|frame)\b/.exec(line);
-  if(closing){stack.pop();continue;}
-  const opening=/^\s*<(document|canvas|section|frame)\b/.exec(line);if(!opening)continue;
-  const parent=stack.at(-1),hidden=parent?.hidden||attr(line,'hidden')==='true';
-  if(opening[1]==='frame'&&!hidden&&parent&&['canvas','section'].includes(parent.type)){
+ const result=[];let inSection=false;
+ for(const line of lines.slice(lines.indexOf(root)+1)){
+  if(/^<\/(canvas|section)>/.test(line))break;
+  if(/^  <section\b/.test(line)){inSection=true;continue;}
+  if(/^  <\/section>/.test(line)){inSection=false;continue;}
+  if(/^  <frame\b/.test(line)||inSection&&/^    <frame\b/.test(line)){
+   if(attr(line,'hidden')==='true')continue;
    const item=frame(line);if(item.id&&item.width>=240&&item.width<=2560&&item.height>=320)result.push(item);
   }
-  if(!/\/\s*>$/.test(line))stack.push({type:opening[1],hidden});
  }
  return result;
 }
 
 export async function importFigmaMcp({url,dir,onProgress=()=>{},client=new FigmaMcpClient()}){
- const target=parseFigmaSelection(url);
- await client.connect();const xml=await client.metadata(target.fileKey,target.nodeId);const frames=framesFromMetadata(xml);
+ const target=parseFigmaSelection(url);if(!target.nodeId)throw Error('Скопируйте в Figma ссылку на конкретный фрейм или секцию с node-id');
+ await client.connect();const xml=await client.metadata(target.fileKey,target.nodeId);if(/^<canvas\b/m.test(xml))throw Error('Ссылка ведёт на страницу Figma. Скопируйте ссылку на конкретный фрейм или секцию.');const frames=framesFromMetadata(xml);
  if(!frames.length)throw Error('В указанной странице Figma не найдены видимые экранные фреймы');
+ if(frames.length>150)throw Error('В странице больше 150 экранов. Скопируйте ссылку на конкретный фрейм.');
  const items=[];for(const [index,frame] of frames.entries()){
   onProgress(`Figma: ${index+1} из ${frames.length} · ${frame.name}`);
   const bytes=await client.screenshot(target.fileKey,frame.id),id=randomUUID(),filename=id+'.png';

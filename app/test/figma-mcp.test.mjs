@@ -27,27 +27,21 @@ test('Figma MCP import saves the selected frame image',async()=>{
  }finally{await fs.rm(dir,{recursive:true,force:true});}
 });
 
-test('Figma MCP page link imports the visible frames on that page',async()=>{
- const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-figma-page-'));
- try{
-  const png=await sharp({create:{width:393,height:852,channels:3,background:'#eee'}}).png().toBuffer(),screens=[];
-  const client={connect:async()=>{},metadata:async()=>'<canvas id="1:1" name="Page">\n  <frame id="2:2" name="First" width="393" height="852" />\n  <frame id="2:3" name="Second" width="393" height="852" />\n</canvas>',screenshot:async(_key,id)=>{screens.push(id);return png;}};
-  const result=await importFigmaMcp({url:'https://www.figma.com/design/abc123/Page?node-id=1-1',dir,client});
-  assert.deepEqual(screens,['2:2','2:3']);assert.deepEqual(result.items.map(x=>x.nodeId),screens);
- }finally{await fs.rm(dir,{recursive:true,force:true});}
+test('Figma MCP page link cannot expand into every frame',async()=>{
+ const client={connect:async()=>{},metadata:async()=>'<canvas id="1:1" name="Page">\n  <frame id="2:2" name="First" width="393" height="852" />\n  <frame id="2:3" name="Second" width="393" height="852" />\n</canvas>',screenshot:async()=>{throw Error('unexpected screenshot');}};
+ await assert.rejects(importFigmaMcp({url:'https://www.figma.com/design/abc123/Page?node-id=1-1',dir:os.tmpdir(),client}),/конкретный фрейм/i);
 });
 
-test('Figma API imports a selected page or only the selected frame',async()=>{
+test('Figma API exports only the frame named by node-id',async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-figma-scope-')),originalFetch=globalThis.fetch,calls=[];
  try{
   const png=await sharp({create:{width:393,height:852,channels:3,background:'#eee'}}).png().toBuffer();
   const document={type:'DOCUMENT',children:[{id:'1:1',type:'CANVAS',name:'Page',children:[{id:'2:2',type:'FRAME',name:'Chosen',absoluteBoundingBox:{x:0,y:0,width:393,height:852}},{id:'2:3',type:'FRAME',name:'Other',absoluteBoundingBox:{x:400,y:0,width:393,height:852}}]}]};
-  globalThis.fetch=async value=>{const url=String(value);calls.push(url);if(url.includes('/files/'))return new Response(JSON.stringify({document,version:'v1'}));if(url.includes('/images/'))return new Response(JSON.stringify({images:{'2:2':'https://example.test/chosen.png','2:3':'https://example.test/chosen.png'}}));if(url==='https://example.test/chosen.png')return new Response(png);throw Error('unexpected URL '+url);};
-  const page=await importFigma({url:'https://www.figma.com/design/key/Page?node-id=1-1',token:'test',dir});
-  assert.deepEqual(page.items.map(x=>x.nodeId),['2:2','2:3']);
-  assert.equal(new URL(calls.find(x=>x.includes('/images/'))).searchParams.get('ids'),'2:2,2:3');
+  globalThis.fetch=async value=>{const url=String(value);calls.push(url);if(url.includes('/files/'))return new Response(JSON.stringify({document,version:'v1'}));if(url.includes('/images/')){assert.equal(new URL(url).searchParams.get('ids'),'2:2');return new Response(JSON.stringify({images:{'2:2':'https://example.test/chosen.png'}}));}if(url==='https://example.test/chosen.png')return new Response(png);throw Error('unexpected URL '+url);};
+  await assert.rejects(importFigma({url:'https://www.figma.com/design/key/Page?node-id=1-1',token:'test',dir}),/конкретный фрейм/i);
+  assert.equal(calls.filter(x=>x.includes('/images/')).length,0);
   const result=await importFigma({url:'https://www.figma.com/design/key/Page?node-id=2-2',token:'test',dir});
   assert.deepEqual(result.items.map(x=>x.nodeId),['2:2']);
-  assert.equal(new URL(calls.filter(x=>x.includes('/images/')).at(-1)).searchParams.get('ids'),'2:2');
+  assert.equal(calls.filter(x=>x.includes('/images/')).length,1);
  }finally{globalThis.fetch=originalFetch;await fs.rm(dir,{recursive:true,force:true});}
 });
