@@ -343,11 +343,9 @@ async function refreshFigmaConnection(){
  figmaConnectionCheck=(async()=>{try{
   const result=await api('/api/figma/connection');figmaConnection=result;
   const available=!!(result.connected||result.personalTokenConfigured||result.tokenConfigured||result.mcpConnected);
-  $('figma-dot').classList.toggle('connected',available);
-  $('figma-connection').textContent=result.personalTokenConfigured?'токен сохранён':result.mcpConnected?'MCP подключён':result.connected?'OAuth подключён':result.tokenConfigured?'сервер подключён':'нужно подключение';
   $('figma-status').textContent=result.personalTokenConfigured?'Figma подключена через сохранённый токен.':result.connected?'Figma подключена через OAuth.':result.tokenConfigured?'Figma подключена через сервер.':result.mcpConnected?'Figma MCP подключён. Откройте нужный файл в Figma Desktop.':'В Figma Desktop откройте файл и включите Dev Mode → MCP server.';
   return available;
- }catch{$('figma-status').textContent='Не удалось проверить подключение Figma.';$('figma-connection').textContent='ошибка подключения';return false;}})();
+ }catch{$('figma-status').textContent='Не удалось проверить подключение Figma.';return false;}})();
  try{return await figmaConnectionCheck;}finally{figmaConnectionCheck=null;}
 }
 refreshFigmaConnection();
