@@ -37,6 +37,18 @@ test('Figma MCP page link imports the visible frames on that page',async()=>{
  }finally{await fs.rm(dir,{recursive:true,force:true});}
 });
 
+test('Figma MCP restores long page frames reduced to 1024 px by screenshot export',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-figma-scaled-'));
+ try{
+  const png=await sharp({create:{width:236,height:1024,channels:3,background:'#eee'}}).png().toBuffer();
+  const client={connect:async()=>{},metadata:async()=>'<canvas id="866:5931" name="Сверка">\n  <frame id="866:7061" name="Стиль общения" width="353" height="1536" />\n</canvas>',screenshot:async()=>png};
+  const result=await importFigmaMcp({url:'https://www.figma.com/design/wJJboLK2hkSR6ARVoWH53R/Маскот?node-id=866-5931',dir,client});
+  assert.deepEqual(result.items.map(({nodeId,width,height})=>({nodeId,width,height})),[{nodeId:'866:7061',width:353,height:1536}]);
+  const exported=await sharp(path.join(dir,result.items[0].filename)).metadata();
+  assert.equal(exported.width,353);assert.equal(exported.height,1536);
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+
 test('Figma API imports a selected page or only the selected frame',async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-figma-scope-')),originalFetch=globalThis.fetch,calls=[];
  try{

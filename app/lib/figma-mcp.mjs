@@ -64,10 +64,15 @@ export async function importFigmaMcp({url,dir,onProgress=()=>{},client=new Figma
   onProgress(`Figma: ${index+1} из ${frames.length} · ${frame.name}`);
   const bytes=await client.screenshot(target.fileKey,frame.id),id=randomUUID(),filename=id+'.png';
   if(bytes.length>30*1024*1024)throw Error('Экспортированный макет Figma больше 30 МБ');
-  const info=await sharp(bytes,{limitInputPixels:40000000}).metadata();if(!info.width||!info.height)throw Error('Figma вернула пустой PNG');if(info.width<240||info.width>2560||info.height<320)throw Error('Выбранный фрейм Figma не похож на экран. Скопируйте ссылку на фрейм экрана.');
-  await sharp(bytes).png().toFile(path.join(dir,filename));
+  const width=Math.round(frame.width),height=Math.round(frame.height);
+  if(width<240||width>2560||height<320||width*height>40000000)throw Error('Выбранный фрейм Figma не похож на экран. Скопируйте ссылку на фрейм экрана.');
+  const info=await sharp(bytes,{limitInputPixels:40000000}).metadata();if(!info.width||!info.height)throw Error('Figma вернула пустой PNG');
+  if(Math.abs(info.width/info.height-width/height)/(width/height)>.03)throw Error(`Figma вернула изображение с неожиданными пропорциями для ${frame.name||frame.id}`);
+  // Figma MCP limits long screenshots to 1024 px. Restore the frame's canvas size for comparison.
+  const output=sharp(bytes);if(info.width!==width||info.height!==height)output.resize(width,height,{fit:'fill'});
+  await output.png().toFile(path.join(dir,filename));
   const link=new URL(target.url);link.searchParams.set('node-id',frame.id.replace(':','-'));
-  items.push({id,filename,name:frame.name||`Фрейм ${frame.id}`,source:'figma',fileKey:target.fileKey,nodeId:frame.id,link:link.href,width:info.width,height:info.height});
+  items.push({id,filename,name:frame.name||`Фрейм ${frame.id}`,source:'figma',fileKey:target.fileKey,nodeId:frame.id,link:link.href,width,height});
  }
  return {items,failed:[],total:items.length};
 }
