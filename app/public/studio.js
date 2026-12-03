@@ -298,9 +298,26 @@ $('replace-capture-stop').onclick=async()=>{if(!replaceSearchJobId)return;try{aw
 $('replace-capture-dialog').addEventListener('close',()=>{if(replaceSearchJobId)api(`/api/jobs/${replaceSearchJobId}/cancel`,{}).catch(()=>{});$('replace-capture-password').value='';replacementFrameId=null;});
 $('replace-design-dialog').addEventListener('close',()=>{replacementFrameId=null;});
 $('video-file').onchange=e=>run(e.target,async()=>{const p=project(),file=e.target.files?.[0];if(!p||!file)throw Error('Создайте проект и выберите видео');if(file.size>250*1024*1024)throw Error('Видео больше 250 МБ');$('video-meta').textContent='Загружаем и извлекаем кадры…';const params=new URLSearchParams({filename:file.name,width:$('video-width').value});const response=await fetch(`/api/studio/projects/${p.id}/video?${params}`,{method:'POST',headers:{'Content-Type':file.type||'application/octet-stream'},body:file});const data=await response.json();if(!response.ok)throw Error(data.error||'Видео не обработано');e.target.value='';await refresh();go('storyboard');notice(`Из видео извлечено ${data.count} кадров. Теперь подберите и проверьте пары.`);});
-$('figma-import').onclick=()=>run($('figma-import'),async()=>{const p=project(),url=$('figma-url').value.trim();if(!p||!url)throw Error('Создайте проект и вставьте ссылку Figma');const job=await api('/api/figma',{url,config:{}});const result=await waitJob(job);await api(`/api/studio/projects/${p.id}/sources`,{referenceIds:result.referenceIds||[]});await refresh();notice(`Импортировано макетов: ${result.count}.`);});
-async function refreshFigmaConnection(){try{const result=await api('/api/figma/connection');figmaConnection=result;const available=result.connected||result.personalTokenConfigured||result.tokenConfigured||result.mcpConnected;$('figma-import').disabled=!available;$('figma-dot').classList.toggle('connected',!!available);$('figma-connection').textContent=result.personalTokenConfigured?'токен сохранён':result.mcpConnected?'MCP подключён':result.connected?'OAuth подключён':result.tokenConfigured?'сервер подключён':'нужно подключение';$('figma-status').textContent=result.personalTokenConfigured?'Figma подключена через сохранённый токен.':result.connected?'Figma подключена через OAuth.':result.tokenConfigured?'Figma подключена через сервер.':result.mcpConnected?'Figma MCP подключён. Откройте нужный файл в Figma Desktop.':'В Figma Desktop откройте файл и включите Dev Mode → MCP server.';$('clear-figma-token').hidden=!result.personalTokenConfigured;}catch{$('figma-status').textContent='Не удалось проверить подключение Figma.';$('figma-connection').textContent='ошибка подключения';}}
+$('figma-import').onclick=()=>run($('figma-import'),async()=>{const p=project(),url=$('figma-url').value.trim();if(!p||!url)throw Error('Создайте проект и вставьте ссылку Figma');if(!await refreshFigmaConnection())throw Error('Подключите Figma: откройте файл в Figma Desktop и включите Dev Mode → MCP server или сохраните токен в настройках.');const job=await api('/api/figma',{url,config:{}});const result=await waitJob(job);await api(`/api/studio/projects/${p.id}/sources`,{referenceIds:result.referenceIds||[]});await refresh();notice(`Импортировано макетов: ${result.count}.`);});
+let figmaConnectionCheck=null;
+async function refreshFigmaConnection(){
+ if(figmaConnectionCheck)return figmaConnectionCheck;
+ figmaConnectionCheck=(async()=>{try{
+  const result=await api('/api/figma/connection');figmaConnection=result;
+  const available=!!(result.connected||result.personalTokenConfigured||result.tokenConfigured||result.mcpConnected);
+  $('figma-dot').classList.toggle('connected',available);
+  $('figma-connection').textContent=result.personalTokenConfigured?'токен сохранён':result.mcpConnected?'MCP подключён':result.connected?'OAuth подключён':result.tokenConfigured?'сервер подключён':'нужно подключение';
+  $('figma-status').textContent=result.personalTokenConfigured?'Figma подключена через сохранённый токен.':result.connected?'Figma подключена через OAuth.':result.tokenConfigured?'Figma подключена через сервер.':result.mcpConnected?'Figma MCP подключён. Откройте нужный файл в Figma Desktop.':'В Figma Desktop откройте файл и включите Dev Mode → MCP server.';
+  $('clear-figma-token').hidden=!result.personalTokenConfigured;
+  return available;
+ }catch{$('figma-status').textContent='Не удалось проверить подключение Figma.';$('figma-connection').textContent='ошибка подключения';return false;}})();
+ try{return await figmaConnectionCheck;}finally{figmaConnectionCheck=null;}
+}
 refreshFigmaConnection();
+setInterval(()=>{if(!document.hidden)refreshFigmaConnection();},3000);
+window.addEventListener('focus',()=>refreshFigmaConnection());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshFigmaConnection();});
+$('figma-url').closest('details').addEventListener('toggle',event=>{if(event.target.open)refreshFigmaConnection();});
 $('save-figma-token').onclick=()=>run($('save-figma-token'),async()=>{const token=$('figma-token').value.trim();if(!token)throw Error('Введите токен Figma');await api('/api/figma/token',{token});$('figma-token').value='';await refreshFigmaConnection();$('settings-error').hidden=true;});
 $('clear-figma-token').onclick=()=>run($('clear-figma-token'),async()=>{await api('/api/figma/token/clear',{});await refreshFigmaConnection();$('settings-error').hidden=true;});
 async function addPixso(url){const p=project();if(!p||!url)throw Error('Создайте проект и вставьте ссылку Pixso');const result=await waitJob(await api('/api/pixso',{url}));await api(`/api/studio/projects/${p.id}/sources`,{referenceIds:result.referenceIds||[]});await refresh();notice(`Импортировано макетов Pixso: ${result.count}.`);}
