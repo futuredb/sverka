@@ -266,7 +266,7 @@ function openReplacement(kind,source=false){if(!selectedReferenceId&&!selectedCa
 for(const button of document.querySelectorAll('[data-close-dialog]'))button.onclick=()=>$(button.dataset.closeDialog).close();
 $('replace-design').onclick=()=>openReplacement('reference');
 $('replace-capture').onclick=()=>openReplacement('capture');
-$('search-capture').onclick=()=>openReplacement('capture',true);
+$('search-capture').onclick=()=>{openReplacement('capture',true);void searchCaptureSource({automatic:true});};
 $('replace-design-source').onchange=()=>{$('replace-design-url').placeholder=$('replace-design-source').value==='pixso'?'https://pixso.net/app/design/…?item-id=…':'https://www.figma.com/design/…?node-id=…';};
 async function saveReplacement(kind,imageId){
  const p=project(),target=replacementFrameId,referenceId=replacementReferenceId,captureId=replacementCaptureId;
@@ -293,7 +293,39 @@ $('replace-design-link').onclick=async()=>{const button=$('replace-design-link')
 function renderCaptureOptions(ids){const root=$('replace-capture-options');root.replaceChildren();const p=project(),sourceIds=ids===undefined?[...(p?.captureIds||[])].reverse():ids;for(const id of [...new Set(sourceIds)].slice(0,90)){const item=cap(id);if(!item)continue;const button=node('button',undefined,'replace-option');button.type='button';button.title=`Выбрать ${item.name}`;const image=node('img');image.src=item.image;image.alt='';button.append(image,node('span',item.name));button.onclick=async()=>{button.disabled=true;try{await saveReplacement('capture',id);}catch(error){replacementStatus('replace-capture-status',error.message,true);button.disabled=false;}};root.append(button);}if(!root.children.length)root.append(node('p',ids===undefined?'Пока нет кадров. Загрузите изображение или найдите варианты по ссылке.':'По этой ссылке кадров не найдено.','replace-empty'));}
 function renderDesignOptions(){const root=$('replace-design-options');root.replaceChildren();for(const id of project()?.referenceIds||[]){const item=ref(id);if(!item)continue;const button=node('button',undefined,'replace-option');button.type='button';button.title=`Выбрать ${item.name}`;button.classList.toggle('current',id===replacementReferenceId);const image=node('img');image.src=item.image;image.alt='';button.append(image,node('span',item.name));button.onclick=async()=>{button.disabled=true;try{await saveReplacement('reference',id);}catch(error){replacementStatus('replace-design-status',error.message,true);button.disabled=false;}};root.append(button);}if(!root.children.length)root.append(node('p','Пока нет загруженных дизайнов. Добавьте экран по ссылке или загрузите изображение.','replace-empty'));}
 $('replace-video-at').onclick=async()=>{const button=$('replace-video-at'),value=$('replace-video-seconds').value.trim(),p=project();button.disabled=true;replacementStatus('replace-capture-status','Извлекаем кадр из видео…');try{if(!p?.video)throw Error('В этом проекте нет видео');if(!value)throw Error('Укажите время кадра в секундах');const seconds=Number(value);if(!Number.isFinite(seconds)||seconds<0)throw Error('Укажите корректное время кадра');const result=await api(`/api/studio/projects/${p.id}/frame-at`,{seconds,attach:false});await saveReplacement('capture',result.capture.id);}catch(error){replacementStatus('replace-capture-status',error.message,true);}finally{button.disabled=false;}};
-$('replace-capture-search').onclick=async()=>{const button=$('replace-capture-search'),url=$('replace-capture-url').value.trim(),password=$('replace-capture-password').value,p=project(),current=cap(frame()?.captureId||selectedCaptureId),design=ref(selectedReferenceId);button.disabled=true;$('replace-capture-stop').hidden=false;replacementStatus('replace-capture-status','Ищем нужное состояние…');try{if(!url)throw Error('Вставьте ссылку на реализацию');const source=latestUrlCapture(p),job=await api('/api/crawl',{url,password,query:$('replace-capture-query').value.trim()||design?.name||'',targetNames:[design?.name].filter(Boolean),config:{width:current?.width||design?.width||393,height:current?.height||design?.height||852,maxStates:24,browserEngine:source?.browserEngine||'chrome',compatibleHttps:false,allowCart:true}});replaceSearchJobId=job.id;let lastCount=-1;const result=await waitJob(job,async state=>{replacementStatus('replace-capture-status',`${state.message||'Ищем экраны…'} · найдено ${state.count||0}`);if(state.count!==lastCount){lastCount=state.count;await refresh();renderCaptureOptions(state.captureIds||[]);}});await refresh();renderCaptureOptions(result.captureIds||[]);replacementStatus('replace-capture-status',result.captureIds?.length?`Найдено ${result.captureIds.length} вариантов. Выберите нужный кадр ниже.`:'Подходящих кадров не найдено. Уточните состояние или загрузите изображение.');}catch(error){replacementStatus('replace-capture-status',error.message,true);}finally{replaceSearchJobId=null;$('replace-capture-password').value='';$('replace-capture-stop').hidden=true;button.disabled=false;}};
+function renderVideoSearchOptions(candidates){
+ const root=$('replace-capture-options');root.replaceChildren();
+ for(const candidate of candidates){
+  const button=node('button',undefined,'replace-option'),image=node('img'),label=node('span');
+  button.type='button';image.src=candidate.image;image.alt='';
+  label.textContent=`${String(Math.floor(candidate.seconds/60)).padStart(2,'0')}:${String(candidate.seconds%60).padStart(2,'0')} · кадр из видео`;
+  button.append(image,label);
+  button.onclick=async()=>{button.disabled=true;replacementStatus('replace-capture-status','Извлекаем выбранный кадр…');try{const p=project();if(!p)throw Error('Проект не найден');const result=await api(`/api/studio/projects/${p.id}/frame-at`,{seconds:candidate.seconds,attach:false});await saveReplacement('capture',result.capture.id);}catch(error){replacementStatus('replace-capture-status',error.message,true);button.disabled=false;}};
+  root.append(button);
+ }
+}
+async function searchCaptureSource({automatic=false}={}){
+ const button=$('replace-capture-search'),url=$('replace-capture-url').value.trim(),password=$('replace-capture-password').value,p=project(),current=cap(frame()?.captureId||selectedCaptureId),design=ref(replacementReferenceId||selectedReferenceId);
+ const useVideo=!!p?.video&&!!design&&(!url||(automatic&&current?.source==='video'));
+ button.disabled=true;$('replace-capture-stop').hidden=false;$('replace-capture-options').replaceChildren();replacementStatus('replace-capture-status',useVideo?'Ищем похожее состояние в видео…':'Ищем нужное состояние по ссылке…');
+ try{
+  if(!p)throw Error('Проект не найден');
+  if(useVideo){
+   const job=await api(`/api/studio/projects/${p.id}/search-video`,{referenceId:design.id});replaceSearchJobId=job.id;
+   const result=await waitJob(job,state=>replacementStatus('replace-capture-status',state.message||'Просматриваем видео…'));
+   if(result.stopped){replacementStatus('replace-capture-status','Поиск остановлен.');return;}
+   renderVideoSearchOptions(result.candidates||[]);
+   replacementStatus('replace-capture-status',result.candidates?.length?`Просмотрено ${result.scanned} секунд видео. Ниже ближайшие кадры — проверьте соответствие перед заменой.`:'Подходящих кадров в видео не найдено.');
+   return;
+  }
+  if(!url)throw Error(p.video?'Выберите дизайн для поиска по видео или вставьте ссылку на реализацию.':'Вставьте ссылку на реализацию');
+  const source=latestUrlCapture(p),job=await api('/api/crawl',{url,password,query:$('replace-capture-query').value.trim()||design?.name||'',targetNames:[design?.name].filter(Boolean),config:{width:current?.width||design?.width||393,height:current?.height||design?.height||852,maxStates:24,browserEngine:source?.browserEngine||'chrome',compatibleHttps:false,allowCart:true}});
+  replaceSearchJobId=job.id;let lastCount=-1;
+  const result=await waitJob(job,async state=>{replacementStatus('replace-capture-status',`${state.message||'Ищем экраны…'} · найдено ${state.count||0}`);if(state.count!==lastCount){lastCount=state.count;await refresh();renderCaptureOptions(state.captureIds||[]);}});
+  await refresh();renderCaptureOptions(result.captureIds||[]);replacementStatus('replace-capture-status',result.captureIds?.length?`Найдено ${result.captureIds.length} вариантов. Выберите нужный кадр ниже.`:'Подходящих кадров не найдено. Уточните состояние или загрузите изображение.');
+ }catch(error){replacementStatus('replace-capture-status',error.message,true);}finally{replaceSearchJobId=null;$('replace-capture-password').value='';$('replace-capture-stop').hidden=true;button.disabled=false;}
+}
+$('replace-capture-search').onclick=()=>searchCaptureSource();
 $('replace-capture-stop').onclick=async()=>{if(!replaceSearchJobId)return;try{await api(`/api/jobs/${replaceSearchJobId}/cancel`,{});replacementStatus('replace-capture-status','Останавливаем поиск…');}catch(error){replacementStatus('replace-capture-status',error.message,true);}};
 $('replace-capture-dialog').addEventListener('close',()=>{if(replaceSearchJobId)api(`/api/jobs/${replaceSearchJobId}/cancel`,{}).catch(()=>{});$('replace-capture-password').value='';replacementFrameId=null;});
 $('replace-design-dialog').addEventListener('close',()=>{replacementFrameId=null;});

@@ -13,6 +13,22 @@ import {compareStudioPair} from '../lib/studio-visual.mjs';
 import {reviewControlText} from '../lib/studio-micro.mjs';
 import {concreteReviewDescription,upgradeReviewDescriptions} from '../lib/studio-review.mjs';
 
+test('source search scans the original video and returns ranked previews without changing pairs',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-source-search-test-'));
+ try{
+  await fs.mkdir(path.join(dir,'assets'));await fs.mkdir(path.join(dir,'videos'));
+  await sharp({create:{width:393,height:852,channels:3,background:'#0000ff'}}).png().toFile(path.join(dir,'assets','design.png'));
+  const video=path.join(dir,'videos','video.mp4');
+  execFileSync('ffmpeg',['-hide_banner','-loglevel','error','-f','lavfi','-i','color=c=red:s=394x852:d=2:r=1','-f','lavfi','-i','color=c=blue:s=394x852:d=2:r=1','-filter_complex','[0:v][1:v]concat=n=2:v=1:a=0','-pix_fmt','yuv420p','-y',video],{timeout:15000});
+  const db={references:[{id:'design',name:'Синий экран',filename:'design.png',width:393,height:852}],captures:[],reports:[]};
+  const store=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init();
+  const project=await store.create('Поиск');project.referenceIds=['design'];project.video={id:'video',name:'video.mp4',duration:4,captureWidth:393};
+  const result=await store.searchVideo(project.id,{referenceId:'design'});
+  assert.ok(result.scanned>=4);assert.ok(result.candidates[0].seconds>=2);assert.match(result.candidates[0].image,/^data:image\/jpeg;base64,/);
+  assert.equal(project.frames.length,0);assert.equal(db.captures.length,0);
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+
 test('deleting a project persists without removing other projects or shared source files',async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-delete-test-'));
  try{
