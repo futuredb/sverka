@@ -6,6 +6,8 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import sharp from 'sharp';
 import {rank,options} from './compare.mjs';
+import {assignPairs,textSimilarities} from './matching.mjs';
+import {recognizeScreens} from './screen-text.mjs';
 import {comparisonBoard} from './comparison-board.mjs';
 import {buildStudioReport,reviewedReportFrames,reviewedManualScreens} from './studio-report.mjs';
 import {collectReviewItems,upgradeReviewDescriptions,sameReviewEvidence} from './studio-review.mjs';
@@ -16,7 +18,7 @@ const stamp=()=>new Date().toISOString();
 const validId=s=>/^[a-f0-9-]{36}$/.test(s||'');
 const timecode=s=>{const n=Math.max(0,Math.round(Number(s)||0));return `${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;};
 const matchTokens=value=>(String(value||'').toLowerCase().match(/[a-zа-яё0-9]+/g)||[]).filter(x=>x.length>=4&&!['экран','кадр','скрин','макет','снимок'].includes(x)&&x.slice(0,5)!=='добав').map(x=>x.slice(0,5));
-const plausibleCandidate=(reference,capture,score)=>Number(score)>=88&&(Number(score)>=97||matchTokens(reference?.name).some(x=>matchTokens(capture?.name).includes(x)));
+const plausibleCandidate=(reference,capture,suggestion)=>suggestion?.confident===true||(!('confident'in(suggestion||{}))&&Number(suggestion?.score)>=88&&(Number(suggestion.score)>=97||matchTokens(reference?.name).some(x=>matchTokens(capture?.name).includes(x))));
 const cleanRect=r=>r&&['x','y','width','height'].every(k=>Number.isFinite(Number(r[k])))&&Number(r.width)>0&&Number(r.height)>0?Object.fromEntries(['x','y','width','height'].map(k=>[k,Math.round(Number(r[k])*10)/10])):null;
 const contentDifferences=items=>{if(!Array.isArray(items)||items.length>100)throw Error('Слишком много различий данных');return items.map(x=>({kind:x.kind==='text'?'text':'image',element:String(x.element||'Элемент').slice(0,160),expected:String(x.expected||'').slice(0,1000),actual:String(x.actual||'').slice(0,1000),referenceRect:cleanRect(x.referenceRect),captureRect:cleanRect(x.captureRect)}));};
 function clearReview(frame){frame.findings=[];frame.dataDifferences=[];frame.agentReviewedAt=null;frame.reviewConclusion=null;frame.reviewSummary=null;frame.reportId=null;}
@@ -25,7 +27,7 @@ function mergeReviewItems(oldItems,proposed){const previous=new Map(oldItems.map
 
 export class StudioStore{
  constructor({dataDir,db,saveDb}){this.dataDir=dataDir;this.assets=path.join(dataDir,'assets');this.db=db;this.saveDb=saveDb;this.file=path.join(dataDir,'studio.json');this.reportsDir=path.join(dataDir,'studio-reports');this.videosDir=path.join(dataDir,'videos');this.projects=[];this.write=Promise.resolve();}
- async init(){await Promise.all([fs.mkdir(this.reportsDir,{recursive:true}),fs.mkdir(this.videosDir,{recursive:true})]);try{const saved=JSON.parse(await fs.readFile(this.file,'utf8'));this.projects=saved.projects||[];this.agentConfig=saved.agentConfig||{provider:'codex',configuredAt:null,allowTransfer:false};let upgraded=false;for(const project of this.projects)if(upgradeReviewDescriptions(project))upgraded=true;if(upgraded)await this.save();}catch(e){if(e.code!=='ENOENT')throw e;this.agentConfig={provider:'codex',configuredAt:null,allowTransfer:false};}for(const project of this.projects){if(project.referenceSuggestions||!project.referenceIds?.length||!project.frames?.length)continue;try{await this.suggest(project.id);}catch(e){console.warn(`Не удалось подобрать пары для проекта ${project.id}: ${e.message}`);}}return this;}
+ async init(){await Promise.all([fs.mkdir(this.reportsDir,{recursive:true}),fs.mkdir(this.videosDir,{recursive:true})]);try{const saved=JSON.parse(await fs.readFile(this.file,'utf8'));this.projects=saved.projects||[];this.agentConfig=saved.agentConfig||{provider:'codex',configuredAt:null,allowTransfer:false};let upgraded=false;for(const project of this.projects)if(upgradeReviewDescriptions(project))upgraded=true;if(upgraded)await this.save();}catch(e){if(e.code!=='ENOENT')throw e;this.agentConfig={provider:'codex',configuredAt:null,allowTransfer:false};}for(const project of this.projects){if(project.matchingVersion===2||!project.referenceIds?.length||!project.frames?.length)continue;try{await this.suggest(project.id);}catch(e){console.warn(`Не удалось подобрать пары для проекта ${project.id}: ${e.message}`);}}return this;}
  save(){const snapshot=JSON.stringify({version:2,projects:this.projects,agentConfig:this.agentConfig},null,2);this.write=this.write.then(()=>fs.writeFile(this.file+'.tmp',snapshot).then(()=>fs.rename(this.file+'.tmp',this.file)));return this.write;}
  get(id){const p=this.projects.find(x=>x.id===id);if(!p)throw Error('Проект не найден');return p;}
  snapshot(){return {projects:this.projects,agent:this.agentConfig};}
@@ -151,12 +153,11 @@ export class StudioStore{
    for(const suggestion of p.referenceSuggestions?.[referenceId]||[]){
     const f=p.frames.find(x=>x.id===suggestion.frameId),capture=captures.get(f?.captureId);
     if(!f||!capture||f.status==='skipped'||p.hiddenCaptureIds?.includes(f.captureId)||f.referenceId||f.rejectedReferenceIds?.includes(referenceId))continue;
-    if(plausibleCandidate(references.get(referenceId),capture,suggestion.score))edges.push({referenceId,frame:f,score:suggestion.score});
+    if(plausibleCandidate(references.get(referenceId),capture,suggestion))edges.push({referenceId,frameId:f.id,frame:f,score:suggestion.score,confident:true});
    }
   }
-  edges.sort((a,b)=>b.score-a.score);
   let count=0;
-  for(const edge of edges){
+  for(const edge of assignPairs(p.referenceIds,p.frames.map(f=>f.id),edges)){
    if(usedRefs.has(edge.referenceId)||usedFrames.has(edge.frame.id))continue;
    edge.frame.referenceId=edge.referenceId;edge.frame.status='confirmed';edge.frame.matchedAutomatically=true;edge.frame.matchScore=edge.score;
    usedRefs.add(edge.referenceId);usedFrames.add(edge.frame.id);count++;
@@ -166,37 +167,43 @@ export class StudioStore{
  }
  async setFindings(id,frameId,findings){const p=this.get(id),f=p.frames.find(x=>x.id===frameId);if(!f)throw Error('Кадр не найден');if(!Array.isArray(findings)||findings.length>100)throw Error('Слишком много замечаний');f.findings=findings.map(x=>({element:String(x.element||'Элемент').slice(0,160),expected:String(x.expected||'').slice(0,1000),actual:String(x.actual||'').slice(0,1000),difference:String(x.difference||'').slice(0,2000),severity:['high','medium','low'].includes(x.severity)?x.severity:'medium',referenceRect:cleanRect(x.referenceRect),captureRect:cleanRect(x.captureRect)}));p.reviewPreparedAt=null;p.updatedAt=stamp();await this.save();return f;}
  async suggest(id){
-  const p=this.get(id),db=this.db(),refs=p.referenceIds.map(i=>db.references.find(x=>x.id===i)).filter(Boolean);if(!refs.length)throw Error('Сначала добавьте макеты');
+  const p=this.get(id),db=this.db(),previousPairs=new Map(p.frames.map(f=>[f.id,f.referenceId])),allRefs=p.referenceIds.map(i=>db.references.find(x=>x.id===i)).filter(Boolean);
+  if(!allRefs.length)throw Error('Сначала добавьте макеты');
+  const refs=allRefs.filter(r=>!p.hiddenReferenceIds?.includes(r.id));
   const available=p.frames.filter(f=>f.status!=='skipped'&&!p.hiddenCaptureIds?.includes(f.captureId)&&db.captures.some(c=>c.id===f.captureId));
   const locked=available.filter(f=>f.status==='confirmed'&&f.referenceId&&(!f.matchedAutomatically||f.agentReviewedAt));
   const usedRefs=new Set(locked.map(f=>f.referenceId)),usedFrames=new Set(locked.map(f=>f.id));
   for(const f of available)if(f.matchedAutomatically&&!f.agentReviewedAt)clearPair(f);
-  const choices=available.filter(f=>!usedFrames.has(f.id)),referenceChoices=new Map(refs.map(r=>[r.id,[]])),frameChoices=new Map(),config=options({allowPartialHeight:true});
-  const referencePaths=refs.map(r=>({...r,path:path.join(this.assets,r.filename)}));
-  for(const f of choices){
-   const cap=db.captures.find(c=>c.id===f.captureId);
-   const matches=await rank(referencePaths,{...cap,path:path.join(this.assets,cap.filename)},config,{limit:refs.length});
-   frameChoices.set(f.id,matches);f.suggestions=matches.slice(0,3).map(x=>({referenceId:x.id,score:x.score,message:x.message}));
-   for(const match of matches)referenceChoices.get(match.id)?.push({frameId:f.id,captureId:f.captureId,score:match.score,name:cap.name});
+  const choices=available.filter(f=>!usedFrames.has(f.id)),referenceChoices=new Map(refs.map(r=>[r.id,[]])),config=options({allowPartialHeight:true});
+  const captures=choices.map(f=>db.captures.find(c=>c.id===f.captureId));
+  const paths=[...refs.map(r=>path.join(this.assets,r.filename)),...captures.map(c=>path.join(this.assets,c.filename))];
+  const similarity=textSimilarities(await recognizeScreens(paths));
+  const referencePaths=refs.map(r=>({...r,path:path.join(this.assets,r.filename)})),edges=[];
+  for(const [captureIndex,f] of choices.entries()){
+   const capture=captures[captureIndex],matches=await rank(referencePaths,{...capture,path:path.join(this.assets,capture.filename)},config,{limit:refs.length});
+   const scored=matches.filter(match=>!f.rejectedReferenceIds?.includes(match.id)).map(match=>{
+    const referenceIndex=refs.findIndex(r=>r.id===match.id),reference=refs[referenceIndex],textScore=similarity[referenceIndex]?.[refs.length+captureIndex]||0;
+    const score=Math.min(100,Math.round((match.score+20*textScore)*10)/10);
+    const sameName=String(reference.name||'').split(' · ')[0].toLowerCase()===String(capture.name||'').split(' · ')[0].toLowerCase();
+    const baseConfidence=(score>=82&&((textScore>=.18&&match.visualScore>=74)||match.visualScore>=89||(sameName&&match.visualScore>=65)))||(score>=78&&textScore>=.5&&match.visualScore>=60);
+    const referenceTokens=matchTokens(reference.name),captureTokens=matchTokens(capture.name);
+    const nameAgreement=referenceTokens.some(token=>captureTokens.includes(token));
+    const confident=baseConfidence&&(capture.source!=='url'||((nameAgreement&&score>=90&&match.visualScore>=80)||(sameName&&match.visualScore>=75)||(match.visualScore>=96&&textScore>=.5)));
+    return {referenceId:match.id,frameId:f.id,captureId:f.captureId,score,visualScore:match.visualScore,textScore:Math.round(textScore*1000)/1000,confident,message:confident?'Совпадают содержание и структура экрана':'Проверьте похожий кадр вручную'};
+   }).sort((a,b)=>b.score-a.score);
+   f.suggestions=scored.slice(0,3).map(({frameId,captureId,...suggestion})=>suggestion);
+   for(const match of scored){referenceChoices.get(match.referenceId)?.push(match);if(!usedRefs.has(match.referenceId))edges.push(match);}
   }
   for(const values of referenceChoices.values())values.sort((a,b)=>b.score-a.score);
-  p.referenceSuggestions=Object.fromEntries([...referenceChoices].map(([id,values])=>[id,values.slice(0,8)]));
-  const edges=[...referenceChoices].flatMap(([referenceId,values])=>values.map(value=>({...value,referenceId}))).sort((a,b)=>b.score-a.score);
-  for(const edge of edges){
-   if(usedRefs.has(edge.referenceId)||usedFrames.has(edge.frameId)||edge.score<82)continue;
-   if(available.find(f=>f.id===edge.frameId)?.rejectedReferenceIds?.includes(edge.referenceId))continue;
-   const refList=referenceChoices.get(edge.referenceId),capList=frameChoices.get(edge.frameId);
-   const refBest=refList.find(x=>!usedFrames.has(x.frameId)),capBest=capList.find(x=>!usedRefs.has(x.id));
-   if(refBest?.frameId!==edge.frameId||capBest?.id!==edge.referenceId)continue;
-   const nextRef=refList.find(x=>x.frameId!==edge.frameId&&!usedFrames.has(x.frameId)),nextCap=capList.find(x=>x.id!==edge.referenceId&&!usedRefs.has(x.id));
-   const ref=db.references.find(x=>x.id===edge.referenceId),cap=db.captures.find(x=>x.id===edge.captureId),sameName=String(ref?.name||'').split(' · ')[0].toLowerCase()===String(cap?.name||'').split(' · ')[0].toLowerCase();
-   const confident=!nextRef&&!nextCap||sameName||edge.score-(nextRef?.score??0)>=3||edge.score-(nextCap?.score??0)>=3;
-   const login=cap?.authenticationState==='login-screen'&&!/вход|login|sign in/i.test(ref?.name||'');
-   if(!confident||login)continue;
-   const f=available.find(x=>x.id===edge.frameId);f.referenceId=edge.referenceId;f.status='confirmed';f.matchedAutomatically=true;f.matchScore=edge.score;usedRefs.add(edge.referenceId);usedFrames.add(edge.frameId);
+  p.referenceSuggestions=Object.fromEntries(allRefs.map(r=>[r.id,(referenceChoices.get(r.id)||[]).slice(0,8)]));
+  for(const edge of assignPairs(refs.map(r=>r.id).filter(id=>!usedRefs.has(id)),choices.map(f=>f.id),edges)){
+   const f=choices.find(x=>x.id===edge.frameId);if(!f)continue;
+   f.referenceId=edge.referenceId;f.status='confirmed';f.matchedAutomatically=true;f.matchScore=edge.score;
+   usedRefs.add(edge.referenceId);usedFrames.add(f.id);
   }
-  for(const f of choices)if(!usedFrames.has(f.id)){f.referenceId=null;f.status=f.suggestions?.length?'suggested':'unmatched';f.matchedAutomatically=false;f.matchScore=f.suggestions?.[0]?.score??null;}
-  p.reviewPreparedAt=null;p.updatedAt=stamp();await this.save();return p;
+  for(const f of choices)if(!usedFrames.has(f.id)){f.referenceId=null;f.status=f.suggestions.length?'suggested':'unmatched';f.matchedAutomatically=false;f.matchScore=f.suggestions[0]?.score??null;}
+  if(p.frames.some(f=>previousPairs.get(f.id)!==f.referenceId))p.reviewPreparedAt=null;
+  p.matchingVersion=2;p.updatedAt=stamp();await this.save();return p;
  }
  async uploadVideo(id,req,{filename,width}){const p=this.get(id),w=Math.round(Number(width)||393);if(w<240||w>2560)throw Error('Ширина должна быть от 240 до 2560 px');const ext=path.extname(String(filename||'')).toLowerCase();if(!['.mp4','.mov','.webm','.m4v'].includes(ext))throw Error('Поддерживаются MP4, MOV, WebM и M4V');const videoId=randomUUID(),target=path.join(this.videosDir,videoId+ext);let size=0;const handle=await fs.open(target,'w');try{for await(const chunk of req){size+=chunk.length;if(size>250*1024*1024)throw Error('Видео больше 250 МБ');await handle.write(chunk);}if(size<1024)throw Error('Видео пустое');}catch(e){await handle.close();await fs.rm(target,{force:true});throw e;}await handle.close();
   const meta=JSON.parse((await exec('ffprobe',['-v','error','-select_streams','v:0','-show_entries','stream=width,height,duration:format=duration','-of','json',target],{timeout:15000})).stdout);const duration=Number(meta.format?.duration||meta.streams?.[0]?.duration);if(!Number.isFinite(duration)||duration<=0||duration>1800)throw Error('Нужна запись длительностью до 30 минут');

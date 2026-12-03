@@ -237,6 +237,24 @@ test('new captures receive the visually matching reference automatically',async(
   assert.equal(project.frames[0].status,'confirmed');
   assert.equal(project.frames[0].referenceId,'blue');
   assert.equal(project.frames[0].matchedAutomatically,true);
+  await store.setFrame(project.id,project.frames[0].id,{referenceId:'red'});
+  project.reviewPreparedAt='today';
+  await store.suggest(project.id);
+  assert.equal(project.reviewPreparedAt,'today');
+  assert.equal(project.frames[0].referenceId,'red');
+  assert.equal(project.frames[0].matchedAutomatically,false);
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+
+test('URL screens with conflicting scenario names are not confirmed from visual similarity alone',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-name-conflict-'));
+ try{
+  const assets=path.join(dir,'assets');await fs.mkdir(assets);
+  await sharp({create:{width:320,height:640,channels:3,background:'#ffffff'}}).png().toFile(path.join(assets,'same.png'));
+  const db={references:[{id:'tips',name:'Оставить чаевые',filename:'same.png',width:320,height:640}],captures:[{id:'add-product',name:'Добавить товар в корзину',source:'url',filename:'same.png',width:320,height:640}],reports:[]};
+  const store=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init(),project=await store.create('Проверка названий');
+  await store.addSources(project.id,{referenceIds:['tips'],captureIds:['add-product']});
+  assert.equal(project.frames[0].referenceId,null);
  }finally{await fs.rm(dir,{recursive:true,force:true});}
 });
 

@@ -75,9 +75,9 @@ function candidateFrame(p,referenceId){
  if(confirmed)return confirmed;
  const candidates=p?.referenceSuggestions?.[referenceId]||[];
  for(const candidate of candidates){
-  if(candidate.score<88)continue;
+  if(candidate.confident===false||candidate.confident!==true&&candidate.score<88)continue;
   const f=p.frames.find(x=>x.id===candidate.frameId);
-  if(f&&f.status!=='skipped'&&!p.hiddenCaptureIds?.includes(f.captureId)&&!f.referenceId&&(candidate.score>=97||sourceNameMatch(ref(referenceId)?.name,cap(f.captureId)?.name)))return f;
+  if(f&&f.status!=='skipped'&&!p.hiddenCaptureIds?.includes(f.captureId)&&!f.referenceId&&(candidate.confident===true||candidate.score>=97||sourceNameMatch(ref(referenceId)?.name,cap(f.captureId)?.name)))return f;
  }
  return null;
 }
