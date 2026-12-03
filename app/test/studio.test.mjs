@@ -313,19 +313,61 @@ test('Codex receives the prompt before image options and reports failures safely
   assert.equal(project.frames[0].findings[0].difference,'Уже на 10 px');assert.equal(project.frames[0].reviewConclusion,'issues');
   assert.equal(project.frames[1].agentReviewedAt,null,'confirmation checks only the selected pair');
   await fs.writeFile(command,'#!/usr/bin/env node\nprocess.stderr.write("private path and prompt");process.exit(2);\n',{mode:0o755});
-  await assert.rejects(store.runCodex(project.id),error=>{
+  await assert.rejects(store.runCodex(project.id,()=>{},{force:true}),error=>{
    assert.match(error.safeMessage,/Codex не смог проверить пару 1/);
    assert.doesNotMatch(error.safeMessage,/private path|Command failed|--image/);
    return true;
   });
   await fs.writeFile(command,'#!/usr/bin/env node\nsetTimeout(()=>{},10000);\n',{mode:0o755});
   const controller=new AbortController(),started=Date.now();setTimeout(()=>controller.abort(),150);
-  const stopped=await store.runCodex(project.id,()=>{},{signal:controller.signal});
+  const stopped=await store.runCodex(project.id,()=>{},{signal:controller.signal,force:true});
   assert.equal(stopped.stopped,true);assert.ok(Date.now()-started<3000,'stopping should terminate the running Codex process');
  }finally{
   if(previous===undefined)delete process.env.SVERKA_CODEX_BIN;else process.env.SVERKA_CODEX_BIN=previous;
   await fs.rm(dir,{recursive:true,force:true});
  }
+});
+
+test('quick audit runs two pairs together, reuses unchanged results, and detailed audit reruns them',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-parallel-audit-'));
+ const previous=process.env.SVERKA_CODEX_BIN;
+ try{
+  const assets=path.join(dir,'assets');await fs.mkdir(assets);
+  const db={references:[],captures:[],reports:[]};
+  for(let i=0;i<2;i++)for(const kind of ['reference','capture']){
+   const id=randomUUID(),filename=id+'.png';
+   await sharp({create:{width:40,height:60,channels:3,background:i?'#eee':'#ddd'}}).png().toFile(path.join(assets,filename));
+   db[kind==='reference'?'references':'captures'].push({id,name:`${kind} ${i}`,filename,width:40,height:60});
+  }
+  const store=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init();
+  await store.configureAgent({provider:'codex'});
+  const project=await store.create('Параллельный аудит');
+  project.referenceIds=db.references.map(x=>x.id);project.captureIds=db.captures.map(x=>x.id);
+  project.frames=db.captures.map((capture,i)=>({id:randomUUID(),captureId:capture.id,referenceId:db.references[i].id,status:'confirmed',findings:[]}));
+  const command=path.join(dir,'fake-codex'),log=path.join(dir,'calls.log'),gate=path.join(dir,'gate');await fs.writeFile(gate,'1');
+  await fs.writeFile(command,`#!/usr/bin/env node
+const fs=require('fs');const a=process.argv.slice(2),log=${JSON.stringify(log)},gate=${JSON.stringify(gate)};
+fs.appendFileSync(log,JSON.stringify({quick:a[1].startsWith('Быстрый аудит'),images:a.filter(x=>x==='--image').length})+'\\n');
+const done=()=>fs.writeFileSync(a[a.indexOf('--output-last-message')+1],JSON.stringify({conclusion:'issues',summary:'Проверено',findings:[],dataDifferences:[{kind:'text',element:'Текст',expected:'А',actual:'Б',referenceRect:null,captureRect:null}]}));
+if(fs.existsSync(gate)){const started=Date.now(),timer=setInterval(()=>{if(fs.readFileSync(log,'utf8').trim().split('\\n').length>=2){clearInterval(timer);done();}else if(Date.now()-started>1200){clearInterval(timer);process.exit(13);}},20);}else done();
+`,{mode:0o755});
+  process.env.SVERKA_CODEX_BIN=command;
+  const first=await store.runCodex(project.id,()=>{},{mode:'quick'});
+  assert.deepEqual({count:first.count,analyzed:first.analyzed,reused:first.reused},{count:2,analyzed:2,reused:0});
+  assert.ok(project.frames.every(x=>x.auditMode==='quick'&&x.dataDifferences.length===0));
+  assert.deepEqual((await store.prepareReview(project.id,{force:true})).map(x=>x.category),[]);
+  await fs.rm(gate);
+  const second=await store.runCodex(project.id,()=>{},{mode:'quick'});
+  assert.deepEqual({analyzed:second.analyzed,reused:second.reused},{analyzed:0,reused:2});
+  await sharp({create:{width:40,height:60,channels:3,background:'#abc'}}).png().toFile(path.join(assets,db.captures[0].filename));
+  const changed=await store.runCodex(project.id,()=>{},{mode:'quick'});
+  assert.deepEqual({analyzed:changed.analyzed,reused:changed.reused},{analyzed:1,reused:1});
+  const detailed=await store.runCodex(project.id,()=>{},{mode:'detailed'});
+  assert.deepEqual({analyzed:detailed.analyzed,reused:detailed.reused},{analyzed:2,reused:0});
+  assert.ok(project.frames.every(x=>x.auditMode==='detailed'&&x.dataDifferences.length===1));
+  const calls=(await fs.readFile(log,'utf8')).trim().split('\n').map(JSON.parse);
+  assert.deepEqual(calls.map(x=>x.images),[2,2,2,3,3]);
+ }finally{if(previous===undefined)delete process.env.SVERKA_CODEX_BIN;else process.env.SVERKA_CODEX_BIN=previous;await fs.rm(dir,{recursive:true,force:true});}
 });
 
 test('skipped capture is absent from the final filmstrip',async()=>{

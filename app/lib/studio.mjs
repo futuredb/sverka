@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import {randomUUID} from 'node:crypto';
+import {randomUUID,createHash} from 'node:crypto';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import sharp from 'sharp';
@@ -21,7 +21,7 @@ const matchTokens=value=>(String(value||'').toLowerCase().match(/[a-zа-яё0-9]
 const plausibleCandidate=(reference,capture,suggestion)=>suggestion?.confident===true||(!('confident'in(suggestion||{}))&&Number(suggestion?.score)>=88&&(Number(suggestion.score)>=97||matchTokens(reference?.name).some(x=>matchTokens(capture?.name).includes(x))));
 const cleanRect=r=>r&&['x','y','width','height'].every(k=>Number.isFinite(Number(r[k])))&&Number(r.width)>0&&Number(r.height)>0?Object.fromEntries(['x','y','width','height'].map(k=>[k,Math.round(Number(r[k])*10)/10])):null;
 const contentDifferences=items=>{if(!Array.isArray(items)||items.length>100)throw Error('Слишком много различий данных');return items.map(x=>({kind:x.kind==='text'?'text':'image',element:String(x.element||'Элемент').slice(0,160),expected:String(x.expected||'').slice(0,1000),actual:String(x.actual||'').slice(0,1000),referenceRect:cleanRect(x.referenceRect),captureRect:cleanRect(x.captureRect)}));};
-function clearReview(frame){frame.findings=[];frame.dataDifferences=[];frame.agentReviewedAt=null;frame.reviewConclusion=null;frame.reviewSummary=null;frame.reportId=null;}
+function clearReview(frame){frame.findings=[];frame.dataDifferences=[];frame.agentReviewedAt=null;frame.reviewConclusion=null;frame.reviewSummary=null;frame.reportId=null;frame.auditFingerprint=null;frame.auditMode=null;}
 function clearPair(frame,status='unmatched'){clearReview(frame);frame.referenceId=null;frame.status=status;frame.matchedAutomatically=false;frame.matchScore=null;}
 function mergeReviewItems(oldItems,proposed){const previous=new Map(oldItems.map(x=>[x.sourceKey,x])),used=new Set();return proposed.map(x=>{const old=previous.get(x.sourceKey)||oldItems.find(item=>!used.has(item.id)&&sameReviewEvidence(item,x));if(!old)return x;used.add(old.id);return {...x,id:old.id,title:old.title,description:old.description,status:old.status};});}
 
@@ -246,7 +246,8 @@ export class StudioStore{
  async finalize(id){const p=this.get(id);if(!p.reviewPreparedAt&&!p.manualFindings?.length)throw Error('Сначала добавьте замечание или запустите аудит');const activeGenerated=p.reviewPreparedAt?(p.reviewItems||[]).filter(x=>{const f=p.frames.find(f=>f.id===x.frameId);return f&&!p.hiddenReferenceIds?.includes(f.referenceId)&&!p.hiddenCaptureIds?.includes(f.captureId);}):[];const activeManual=(p.manualFindings||[]).filter(x=>x.targetKind==='reference'?!p.hiddenReferenceIds?.includes(x.imageId)&&p.referenceIds.includes(x.imageId):!p.hiddenCaptureIds?.includes(x.imageId)&&p.captureIds.includes(x.imageId));if([...activeGenerated,...activeManual].some(x=>x.status==='pending'))throw Error('Проверьте все различия: подтвердите или удалите комментарии');const included=reviewedReportFrames(p),manual=reviewedManualScreens(p),reportId=randomUUID(),html=await this.buildReport(p,reportId);await fs.writeFile(path.join(this.reportsDir,reportId+'.html'),html);const audit={id:reportId,createdAt:stamp(),pairs:included.length,frames:included.length+manual.length,comments:included.reduce((sum,x)=>sum+x.comments.length,0)+manual.reduce((sum,x)=>sum+x.comments.length,0),mode:'final'};p.audits.unshift(audit);p.updatedAt=stamp();await this.save();return audit;}
  async buildReport(p,reportId){return buildStudioReport({project:p,db:this.db(),assets:this.assets,reportId});}
  agentBundle(id){const p=this.get(id),db=this.db();return {schema:'sverka-agent-v2',projectId:p.id,projectName:p.name,instructions:'Сопоставьте подтверждённые пары. В findings укажите ошибки оформления, расположения и размеров. Замены текста или фото при неизменной геометрии внесите в dataDifferences как не значимые для оформления, но видимые различия. Если геометрия изменившихся данных тоже отличается, добавьте finding. В повторяющихся сетках сравните подпись каждой позиции отдельно: изменившиеся названия внесите по одному в dataDifferences, общее отличие оформления подписей — в finding. Для каждого пункта укажите области на макете и реализации в пикселях; если не удаётся определить, поставьте null. Не выводите точные CSS свойства по растру.',frames:p.frames.filter(f=>f.status==='confirmed'&&f.referenceId&&!p.hiddenReferenceIds?.includes(f.referenceId)&&!p.hiddenCaptureIds?.includes(f.captureId)).map(f=>{const cap=db.captures.find(x=>x.id===f.captureId),ref=db.references.find(x=>x.id===f.referenceId);return {frameId:f.id,timecode:f.timecode,status:f.status,capture:cap?{name:cap.name,path:path.join(this.assets,cap.filename),width:cap.width,height:cap.height}:null,reference:ref?{name:ref.name,path:path.join(this.assets,ref.filename),width:ref.width,height:ref.height,source:ref.source||'upload',designUrl:ref.link||null}:null};}),resultSchema:{frames:[{frameId:'UUID',conclusion:'issues|none|uncertain',summary:'Краткая оценка и ограничения',findings:[{element:'Название элемента',expected:'Макет: размер и положение',actual:'Реализация: размер и положение',difference:'Конкретное отличие',severity:'high|medium|low',referenceRect:{x:0,y:0,width:0,height:0},captureRect:{x:0,y:0,width:0,height:0}}],dataDifferences:[{kind:'image|text',element:'Фото или текст',expected:'Данные макета',actual:'Данные реализации',referenceRect:{x:0,y:0,width:0,height:0},captureRect:{x:0,y:0,width:0,height:0}}]}]}};}
- async runCodex(id,progress=()=>{},{frameIds=null,signal=null,onPair=null}={}){
+ async runCodex(id,progress=()=>{},{frameIds=null,signal=null,onPair=null,mode='detailed',force=false}={}){
+  if(!['quick','detailed'].includes(mode))throw Error('Неизвестный режим аудита');
   if(this.agentConfig?.provider!=='codex'||!this.agentConfig.allowTransfer)throw Error('Сначала подключите Codex в настройке агента');
   const p=this.get(id),pairs=p.frames.filter(f=>f.status==='confirmed'&&f.referenceId&&!p.hiddenReferenceIds?.includes(f.referenceId)&&!p.hiddenCaptureIds?.includes(f.captureId)&&(!frameIds||frameIds.includes(f.id))),db=this.db();
   if(!pairs.length)throw Error('Сначала подтвердите пары');
@@ -259,34 +260,49 @@ export class StudioStore{
   },required:['conclusion','summary','findings','dataDifferences']};
   const schemaFile=path.join(temp,'schema.json');
   await fs.writeFile(schemaFile,JSON.stringify(schema));
-  let count=0;
+  let count=0,analyzed=0,reused=0,next=0,callback=Promise.resolve(),failure=null;
+  const runController=new AbortController();
+  const abort=()=>runController.abort();
+  signal?.addEventListener('abort',abort,{once:true});
+  if(signal?.aborted)abort();
   try{
-   for(const [i,f] of pairs.entries()){
-    if(signal?.aborted)return {count,total:pairs.length,stopped:true};
+   const worker=async()=>{while(next<pairs.length&&!runController.signal.aborted){
+    const i=next++,f=pairs[i];
     const ref=db.references.find(x=>x.id===f.referenceId),cap=db.captures.find(x=>x.id===f.captureId);
     if(!ref||!cap)continue;
-    progress('Codex анализирует пару '+(i+1)+' из '+pairs.length+'…');
-    const output=path.join(temp,'result-'+i+'.json'),boardPath=path.join(temp,'board-'+i+'.png');
     const refPath=path.join(this.assets,ref.filename),capPath=path.join(this.assets,cap.filename);
-    await fs.writeFile(boardPath,await comparisonBoard(refPath,capPath));
-    if(signal?.aborted)return {count,total:pairs.length,stopped:true};
-    const prompt='Сравни три прикреплённых изображения: 1 — макет «'+ref.name+'» ('+ref.width+'×'+ref.height+' px), 2 — реализация «'+cap.name+'» ('+cap.width+'×'+cap.height+' px), 3 — оба экрана рядом. Общую картинку используй для сопоставления, исходные — для деталей и координат. Пользователь уже подтвердил эту пару, поэтому обязательно проверь видимые элементы. Разный текст, изображения, прокрутка или состояние не отменяют проверку: сравни общие области, а замены содержимого перечисли отдельно как различия данных. Верни uncertain только если изображения технически не читаются или общих видимых элементов совсем нет; объясни, что именно невозможно проверить. В первую очередь проверь расположение и размеры элементов, затем внутренние отступы текста и иконок в кнопках (в том числе сдвиги 2–3 px), типографику, цвета и детали. Сравнивай положение надписи относительно границ самой кнопки, а не только относительно всего экрана. Для сеток карточек, иконок и вариантов проверь подпись каждой ячейки по её позиции: верхний левый, верхний средний и так далее. Разные названия в соответствующих ячейках перечисляй отдельными dataDifferences с конкретными текстами и прямоугольниками; не объединяй все подписи в один пункт. Общее отличие оформления подписей (плашка, цвет, положение относительно иконки) укажи отдельным finding без дублирования одинакового замечания для каждой ячейки. В findings внеси подтверждённые отличия оформления и геометрии. Замена текста или фотографии при неизменном расположении и размере — не значимое различие данных: внеси её в dataDifferences, чтобы она была видна в отчёте. Если вместе с данными изменилась геометрия, добавь отдельный finding. Для каждого пункта укажи referenceRect и captureRect в координатах соответствующего исходного изображения; при невозможности определить область используй null. Не выдумывай точные CSS свойства или название шрифта по растру. Разная высота может объяснять сдвиг нижних элементов. Верни JSON по схеме.';
-    const args=['exec',prompt,'--ephemeral','--skip-git-repo-check','--sandbox','read-only','--output-schema',schemaFile,'--output-last-message',output,'--image',refPath,'--image',capPath,'--image',boardPath];
-    try{await execCodex(process.env.SVERKA_CODEX_BIN||'codex',args,{cwd:this.dataDir,timeout:300000,maxBuffer:4*1024*1024,...(signal?{signal}:{})});}
-    catch(e){if(signal?.aborted)return {count,total:pairs.length,stopped:true};const error=new Error('Codex не смог проверить пару '+(i+1)+'. Проверьте подключение агента и повторите аудит.');error.safeMessage=error.message;error.cause=e;throw error;}
-    if(signal?.aborted)return {count,total:pairs.length,stopped:true};
+    const [refBytes,capBytes]=await Promise.all([fs.readFile(refPath),fs.readFile(capPath)]);
+    const fingerprint=createHash('sha256').update(JSON.stringify({version:1,mode,ref:{id:ref.id,name:ref.name,width:ref.width,height:ref.height},cap:{id:cap.id,name:cap.name,width:cap.width,height:cap.height}})).update(refBytes).update(capBytes).digest('hex');
+    if(!force&&f.agentReviewedAt&&f.auditFingerprint===fingerprint){reused++;count++;progress(`Проверено пар ${count} из ${pairs.length} · без изменений: ${reused}.`);if(onPair)callback=callback.then(()=>onPair(f,{count,total:pairs.length,reused:true}));await callback;continue;}
+    progress(`Codex анализирует пару ${i+1} из ${pairs.length} (${mode==='quick'?'быстрый':'детальный'} аудит)…`);
+    const output=path.join(temp,'result-'+i+'.json'),boardPath=path.join(temp,'board-'+i+'.png');
+    if(mode==='detailed')await fs.writeFile(boardPath,await comparisonBoard(refPath,capPath));
+    if(runController.signal.aborted)break;
+    const prompt=mode==='quick'
+     ?'Быстрый аудит двух изображений: 1 — дизайн «'+ref.name+'» ('+ref.width+'×'+ref.height+' px), 2 — реализация «'+cap.name+'» ('+cap.width+'×'+cap.height+' px). Пара подтверждена. Найди только значимые визуальные отличия: композиция, отсутствующие или лишние блоки, заметные изменения расположения, размеров, цветов и типографики. Не анализируй мелкие сдвиги, отдельные тексты и замены фотографий или иллюстраций при сохранённой геометрии. Не добавляй различия текстового или графического содержимого ни в findings, ни в dataDifferences; dataDifferences всегда пустой массив. Если различается сама геометрия блока с другим содержимым, опиши только изменение геометрии. Координаты дай относительно исходных изображений, если возможно. Верни JSON по схеме.'
+     :'Сравни три прикреплённых изображения: 1 — макет «'+ref.name+'» ('+ref.width+'×'+ref.height+' px), 2 — реализация «'+cap.name+'» ('+cap.width+'×'+cap.height+' px), 3 — оба экрана рядом. Общую картинку используй для сопоставления, исходные — для деталей и координат. Пользователь уже подтвердил эту пару, поэтому обязательно проверь видимые элементы. Разный текст, изображения, прокрутка или состояние не отменяют проверку: сравни общие области, а замены содержимого перечисли отдельно как различия данных. Верни uncertain только если изображения технически не читаются или общих видимых элементов совсем нет; объясни, что именно невозможно проверить. В первую очередь проверь расположение и размеры элементов, затем внутренние отступы текста и иконок в кнопках (в том числе сдвиги 2–3 px), типографику, цвета и детали. Сравнивай положение надписи относительно границ самой кнопки, а не только относительно всего экрана. Для сеток карточек, иконок и вариантов проверь подпись каждой ячейки по её позиции: верхний левый, верхний средний и так далее. Разные названия в соответствующих ячейках перечисляй отдельными dataDifferences с конкретными текстами и прямоугольниками; не объединяй все подписи в один пункт. Общее отличие оформления подписей (плашка, цвет, положение относительно иконки) укажи отдельным finding без дублирования одинакового замечания для каждой ячейки. В findings внеси подтверждённые отличия оформления и геометрии. Замена текста или фотографии при неизменном расположении и размере — не значимое различие данных: внеси её в dataDifferences, чтобы она была видна в отчёте. Если вместе с данными изменилась геометрия, добавь отдельный finding. Для каждого пункта укажи referenceRect и captureRect в координатах соответствующего исходного изображения; при невозможности определить область используй null. Не выдумывай точные CSS свойства или название шрифта по растру. Разная высота может объяснять сдвиг нижних элементов. Верни JSON по схеме.';
+    const args=['exec',prompt,'--ephemeral','--skip-git-repo-check','--sandbox','read-only','--output-schema',schemaFile,'--output-last-message',output,'--image',refPath,'--image',capPath];
+    if(mode==='quick')args.splice(2,0,'-c','model_reasoning_effort="low"');
+    else args.push('--image',boardPath);
+    try{await execCodex(process.env.SVERKA_CODEX_BIN||'codex',args,{cwd:this.dataDir,timeout:300000,maxBuffer:4*1024*1024,signal:runController.signal});}
+    catch(e){if(runController.signal.aborted)break;const error=new Error('Codex не смог проверить пару '+(i+1)+'. Проверьте подключение агента и повторите аудит.');error.safeMessage=error.message;error.cause=e;throw error;}
+    if(runController.signal.aborted)break;
     const parsed=JSON.parse(await fs.readFile(output,'utf8'));
     if(!['issues','none','uncertain'].includes(parsed.conclusion)||!Array.isArray(parsed.findings))throw Error('Codex вернул некорректный результат аудита');
     await this.setFindings(id,f.id,parsed.findings);
-    f.dataDifferences=contentDifferences(parsed.dataDifferences||[]);
-    f.reviewConclusion=parsed.findings.length||parsed.dataDifferences?.length?'issues':parsed.conclusion==='issues'?'uncertain':parsed.conclusion;
+    f.dataDifferences=mode==='quick'?[]:contentDifferences(parsed.dataDifferences||[]);
+    f.reviewConclusion=parsed.findings.length||f.dataDifferences.length?'issues':parsed.conclusion==='issues'?'uncertain':parsed.conclusion;
     f.reviewSummary=String(parsed.summary||'').slice(0,1000);
-    f.agentReviewedAt=stamp();await this.save();count++;
-    if(onPair)await onPair(f,{count,total:pairs.length});
+    f.agentReviewedAt=stamp();f.auditFingerprint=fingerprint;f.auditMode=mode;await this.save();count++;analyzed++;
+    if(onPair)callback=callback.then(()=>onPair(f,{count,total:pairs.length,reused:false}));
+    await callback;
     progress('Проверено пар '+count+' из '+pairs.length+'.');
-   }
-   return {count,total:pairs.length,stopped:false};
-  }finally{await fs.rm(temp,{recursive:true,force:true});}
+   }};
+   await Promise.allSettled(Array.from({length:Math.min(2,pairs.length)},()=>worker().catch(error=>{failure??=error;abort();})));
+   await callback;
+   if(failure)throw failure;
+   return {count,analyzed,reused,total:pairs.length,stopped:!!signal?.aborted};
+  }finally{signal?.removeEventListener('abort',abort);await fs.rm(temp,{recursive:true,force:true});}
  }
  async importAgent(id,result){if(!Array.isArray(result.frames))throw Error('Ожидается массив frames');const p=this.get(id);for(const item of result.frames){const f=p.frames.find(x=>x.id===item.frameId);if(!f||f.status!=='confirmed'||!f.referenceId||p.hiddenReferenceIds?.includes(f.referenceId)||p.hiddenCaptureIds?.includes(f.captureId))throw Error('Результат агента содержит неизвестную или неподтверждённую пару');await this.setFindings(id,item.frameId,item.findings||[]);f.dataDifferences=contentDifferences(item.dataDifferences||[]);f.reviewConclusion=f.findings.length||f.dataDifferences.length?'issues':item.conclusion==='none'?'none':'uncertain';f.reviewSummary=String(item.summary||'').slice(0,1000);f.agentReviewedAt=stamp();}await this.save();return p;}
  reportPath(id){if(!validId(id))throw Error('Неверный ID отчёта');if(!this.projects.some(p=>p.audits.some(a=>a.id===id&&['agent','final'].includes(a.mode))))throw Error('Отчёт не найден');return path.join(this.reportsDir,id+'.html');}

@@ -178,8 +178,10 @@ function renderAudit(){
  $('audit-provider').textContent=`Агент: ${external?'другой агент':'Codex'}`;
  $('external-audit').hidden=!external;
  $('run-audit-inline').disabled=running||!count||(external&&pending>0);
+ $('run-audit-quick').disabled=running||!count||external;
  $('start-audit-from-pairs').disabled=running||!count||(external&&pending>0);
  $('run-audit-inline').textContent=running?'Аудит идёт…':'Запустить аудит ↗';
+ $('run-audit-quick').textContent=running?'Аудит идёт…':'Быстрый аудит ↗';
  $('start-audit-from-pairs').textContent=running?'Аудит идёт…':'Запустить аудит ↗';
  $('audit-live').hidden=!state;$('audit-live').parentElement.classList.toggle('running',!!running);
  if(state){const result=state.result||{};$('audit-live-message').textContent=running?state.message||'Анализ начинается…':state.status==='cancelled'?`Аудит остановлен · проверено ${result.checked||0} из ${result.total||count} пар · различий: ${result.count||0}`:state.status==='error'?`Аудит прерван: ${state.message}`:`Аудит завершён · различий: ${result.count||0}`;}
@@ -188,15 +190,16 @@ function renderAudit(){
 async function watchAudit(jobId,ownerId){
  if(auditMonitorId===jobId)return;auditMonitorId=jobId;
  let shownCount=0;
- try{const result=await waitJob({id:jobId},async state=>{auditJobState={...state,projectId:ownerId,kind:'audit'};if(state.count>shownCount){shownCount=state.count;await refresh();}else renderAudit();});await refresh();if(projectId===ownerId)notice(result.stopped?`Аудит остановлен. Проверено пар: ${result.checked||0}; различий: ${result.count||0}.`:`Аудит завершён: найдено ${result.count||0} различий.`);}
+ try{const result=await waitJob({id:jobId},async state=>{auditJobState={...state,projectId:ownerId,kind:'audit'};if(state.count>shownCount){shownCount=state.count;await refresh();}else renderAudit();});await refresh();if(projectId===ownerId)notice(result.stopped?`Аудит остановлен. Проверено пар: ${result.checked||0}; различий: ${result.count||0}.`:`${result.mode==='quick'?'Быстрый аудит':'Аудит'} завершён: найдено ${result.count||0} различий. Проверено заново: ${result.analyzed||0}; без изменений: ${result.reused||0}.`);}
  finally{auditMonitorId=null;}
 }
-async function makeAudit(){
+async function makeAudit(mode='detailed'){
  const p=project();if(!p)throw Error('Создайте проект');
  if(auditJobState?.projectId===p.id&&auditJobState.status==='running')return;
- const job=await api(`/api/studio/projects/${p.id}/audit`,{});auditJobState={...job,projectId:p.id,kind:'audit'};renderAudit();go('audit');await watchAudit(job.id,p.id);
+ const job=await api(`/api/studio/projects/${p.id}/audit`,{mode});auditJobState={...job,projectId:p.id,kind:'audit',mode};renderAudit();go('audit');await watchAudit(job.id,p.id);
 }
 $('run-audit-inline').onclick=()=>makeAudit().catch(e=>notice(e.message,true)).finally(renderAudit);
+$('run-audit-quick').onclick=()=>makeAudit('quick').catch(e=>notice(e.message,true)).finally(renderAudit);
 $('start-audit-from-pairs').onclick=()=>makeAudit().catch(e=>notice(e.message,true)).finally(renderAudit);
 $('stop-audit').onclick=async()=>{const state=auditJobState,button=$('stop-audit');if(state?.status!=='running'||!state.cancellable)return;button.disabled=true;try{await api(`/api/jobs/${state.id}/cancel`,{});auditJobState={...state,message:'Останавливаем аудит…'};renderAudit();}catch(error){notice(error.message,true);button.disabled=false;}};
 $('agent-file').onchange=e=>run(e.target,async()=>{const p=project(),file=e.target.files?.[0];if(!p||!file)return;const parsed=JSON.parse(await file.text());await api(`/api/studio/projects/${p.id}/agent-findings`,parsed);e.target.value='';await refresh();notice('Замеры агента добавлены. Откройте проверку различий.');});

@@ -36,6 +36,7 @@ export async function collectReviewItems(project,db,assets){const items=[];
   const ref=db.references.find(x=>x.id===frame.referenceId),cap=db.captures.find(x=>x.id===frame.captureId);if(!ref||!cap)continue;
   for(const [i,x] of (frame.findings||[]).entries()){const item=candidate(frame.id,'agent',i,{title:x.element,description:x.difference,expected:x.expected,actual:x.actual,referenceRect:x.referenceRect,captureRect:x.captureRect});item.description=concreteReviewDescription(item);items.push(item);}
   for(const [i,x] of (frame.dataDifferences||[]).entries()){const item=candidate(frame.id,'data',i,{title:x.element,description:`${x.kind==='text'?'Другой текст':'Другое изображение'}; расположение и размер оцениваются отдельно.`,kind:x.kind,expected:x.expected,actual:x.actual,referenceRect:x.referenceRect,captureRect:x.captureRect});item.description=concreteReviewDescription(item);items.push(item);}
+  if(frame.auditMode==='quick')continue;
   if(ref.width===cap.width){const [a,b]=await Promise.all([ref,cap].map(x=>fs.readFile(path.join(assets,x.filename))));const micro=await reviewControlText(a,b);for(const [i,x] of micro.entries()){
    const center={x:x.referenceRect.x+x.referenceRect.width/2,y:x.referenceRect.y+x.referenceRect.height/2};
    const contains=r=>rect(r)&&center.x>=r.x&&center.x<=r.x+r.width&&center.y>=r.y&&center.y<=r.y+r.height;
