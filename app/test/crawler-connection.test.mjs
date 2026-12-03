@@ -4,9 +4,10 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
+import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 process.env.PLAYWRIGHT_BROWSERS_PATH ||= fileURLToPath(new URL('../.browsers',import.meta.url));
-const {crawl,browserOptions,captureError}=await import('../lib/crawler.mjs');
+const {crawl,browserOptions,captureError,targetScore}=await import('../lib/crawler.mjs');
 const {installBuildTransport}=await import('../lib/compatible-https.mjs');
 const {chromium}=await import('playwright');
 test('document redirects remain on compatible transport and preserve URL and cookies',async()=>{
@@ -17,7 +18,12 @@ test('document redirects remain on compatible transport and preserve URL and coo
 test('browser options never disable certificate checks or TLS protection',()=>{
  assert.deepEqual(browserOptions({}),{headless:true});
  assert.deepEqual(browserOptions(),{headless:true});
+ assert.deepEqual(browserOptions('chrome'),{headless:true,channel:'chrome'});
  assert.equal(captureError(new Error('Timeout with secret=value'),'Подключение к сборке').safeMessage.includes('secret'),false);
+});
+test('crawler prioritizes paths named like a missing design',()=>{
+ assert.ok(targetScore('Чай Жасмин',['Карточка товара','Чай Жасмин'])>targetScore('Кофе',['Карточка товара','Чай Жасмин']));
+ assert.equal(targetScore('Оплатить',['Чай Жасмин']),0);
 });
 test('crawler passes delayed second gate requiring a Service Worker and captures mobile DOM',async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-auth-test-')),stages=[];let submissions=0;
@@ -45,4 +51,50 @@ test('scenario replay waits for illustrated loader and records each requested vi
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-scenarios-'));
  const fixture=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end(`<body><div role="status" aria-label="Загрузка" style="position:fixed;inset:0"><img style="width:160px;height:192px" src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E"></div><script>setTimeout(()=>document.body.innerHTML='<h1>Готовый каталог</h1><footer style="position:fixed;bottom:0">Низ экрана</footer>',1200)</script></body>`);});await new Promise(r=>fixture.listen(0,'127.0.0.1',r));
  try{const r=await crawl({url:`http://127.0.0.1:${fixture.address().port}`,config:{width:393,height:760,maxStates:2},dir,replayScenarios:[{steps:[],viewport:{width:393,height:760}},{steps:[],viewport:{width:393,height:754}}]});assert.equal(r.items.length,2);assert.deepEqual(r.items.map(i=>i.height),[760,754]);assert.ok(r.items.every(i=>i.textBlocks.some(t=>t.text==='Готовый каталог')));}finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
+});
+test('crawler exposes each capture before completion and keeps it when stopped',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-stop-test-'));
+ const fixture=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end('<h1>Главная</h1><a href="/next">Каталог</a>');});
+ await new Promise(r=>fixture.listen(0,'127.0.0.1',r));
+ try{
+  const controller=new AbortController(),seen=[];
+  const result=await crawl({url:`http://127.0.0.1:${fixture.address().port}/`,config:{width:393,height:760,maxStates:4},dir,signal:controller.signal,onItem:async item=>{seen.push(item);controller.abort();}});
+  assert.equal(result.stopped,true);assert.equal(result.items.length,1);assert.equal(seen.length,1);
+  assert.ok((await fs.stat(path.join(dir,seen[0].filename))).size>0);
+ }finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
+});
+test('repeat crawl skips saved screens and still follows links to missing states',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-repeat-test-'));
+ const fixture=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end(req.url==='/next'?'<h1>Нужный экран</h1>':'<h1>Главная</h1><a href="/next">Нужный экран</a>');});
+ await new Promise(r=>fixture.listen(0,'127.0.0.1',r));const url=`http://127.0.0.1:${fixture.address().port}/`,config={width:393,height:760,maxStates:1};
+ try{
+  const first=await crawl({url,config,dir});assert.equal(first.items.length,1);
+  const hash=createHash('sha256').update(await fs.readFile(path.join(dir,first.items[0].filename))).digest('hex');
+  const second=await crawl({url,config:{...config,maxStates:2},dir,existingHashes:new Set([hash]),targetNames:['Нужный экран']});
+  assert.equal(second.items.length,1);assert.equal(new URL(second.items[0].url).pathname,'/next');
+ }finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
+});
+test('crawler records scroll, selected product, cart and existing order state',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-flow-test-'));
+ const fixture=http.createServer(async(req,res)=>{
+  if(req.url==='/cart/add'&&req.method==='POST'){res.setHeader('Content-Type','application/json');return res.end('{"ok":true}');}
+  res.setHeader('Content-Type','text/html; charset=utf-8');
+  if(req.url==='/product')return res.end('<h1>Чай Жасмин</h1><button onclick="fetch(\'/cart/add\',{method:\'POST\'}).then(()=>document.querySelector(\'#state\').textContent=\'Выбран товар\')">Добавить в корзину</button><p id="state"></p><a href="/cart">Корзина</a>');
+  if(req.url==='/cart')return res.end('<h1>Корзина</h1><p>Выбран товар</p>');
+  if(req.url==='/orders')return res.end('<h1>Мои заказы</h1><a href="/orders/1">В работе · заказ 1</a>');
+  if(req.url==='/orders/1')return res.end('<h1>Статус заказа</h1><p>Готовим</p>');
+  res.end('<h1>Главная</h1><a href="/product">Чай Жасмин</a><a href="/orders">Мои заказы</a><div style="height:1200px"></div><h2>Ниже после скролла</h2>');
+ });await new Promise(r=>fixture.listen(0,'127.0.0.1',r));
+ try{const result=await crawl({url:`http://127.0.0.1:${fixture.address().port}/`,config:{width:393,height:760,maxStates:12,allowCart:true},targetNames:['Главная/скролл','Карточка товара','Корзина','Статус заказа'],dir});
+  assert.ok(result.items.some(i=>i.steps.some(x=>x.includes('Скролл'))));
+  assert.ok(result.items.some(i=>i.textBlocks.some(x=>x.text==='Выбран товар')));
+  assert.ok(result.items.some(i=>new URL(i.url).pathname==='/cart'));
+  assert.ok(result.items.some(i=>new URL(i.url).pathname==='/orders/1'));
+ }finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
+});
+test('crawler scrolls an inner mobile content panel',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-inner-scroll-'));
+ const fixture=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end('<main style="height:620px;overflow-y:auto"><h1>Верх</h1><div style="height:900px"></div><h2>Нижний раздел</h2></main>');});
+ await new Promise(r=>fixture.listen(0,'127.0.0.1',r));
+ try{const result=await crawl({url:`http://127.0.0.1:${fixture.address().port}/`,config:{width:393,height:760,maxStates:2},targetNames:['Скролл'],dir});assert.ok(result.items.some(i=>i.steps.some(x=>x.includes('Скролл'))&&i.textBlocks.some(x=>x.text==='Нижний раздел')));}finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
 });

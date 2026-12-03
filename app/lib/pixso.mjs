@@ -37,13 +37,12 @@ export class PixsoClient{
 
 export async function importPixso({url,dir,onProgress=()=>{},client=new PixsoClient()}){
  const target=parsePixsoUrl(url);await client.connect();
- const frames=target.itemId?[{pageId:target.pageId,id:target.itemId,name:`Слой ${target.itemId}`}]:await client.frames(target.pageId);
- if(!frames.length)throw Error('На странице Pixso нет видимых фреймов. Откройте нужный экран и скопируйте ссылку на слой с item-id.');
- if(frames.length>150)throw Error('В странице больше 150 фреймов. Укажите ссылку на конкретный слой.');
+ const frames=target.itemId?[{pageId:target.pageId,id:target.itemId,name:`Экран ${target.itemId}`}]:await client.frames(target.pageId);
+ if(!frames.length)throw Error('В выбранном источнике Pixso нет видимых экранных фреймов.');
  const items=[];for(const [index,frame] of frames.entries()){
   onProgress(`Pixso: ${index+1} из ${frames.length} · ${frame.name}`);
   const bytes=await client.exportPng(frame.id),id=randomUUID(),filename=id+'.png',file=path.join(dir,filename);
-  const metadata=await sharp(bytes,{limitInputPixels:40000000}).metadata();if(!metadata.width||!metadata.height)throw Error('Pixso вернул пустой PNG');
+  const metadata=await sharp(bytes,{limitInputPixels:40000000}).metadata();if(!metadata.width||!metadata.height)throw Error('Pixso вернул пустой PNG');if(metadata.width<240||metadata.width>2560||metadata.height<320)throw Error('Выбранный слой Pixso не похож на экран. Скопируйте ссылку на фрейм экрана.');
   await sharp(bytes).png().toFile(file);
   const link=new URL(target.url);link.searchParams.set('item-id',frame.id);if(frame.pageId)link.searchParams.set('page-id',frame.pageId);
   items.push({id,filename,name:frame.name,source:'pixso',fileKey:target.fileKey,nodeId:frame.id,pageName:frame.pageName||'',link:link.href,width:metadata.width,height:metadata.height});

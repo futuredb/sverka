@@ -9,7 +9,7 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {randomUUID} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
 import sharp from 'sharp';
 import {options,compare,rank} from './lib/compare.mjs';
 import {importFigma} from './lib/figma.mjs';
@@ -45,7 +45,8 @@ function friendlyError(e){
 }
 const jobs=new Map();let busy=false;
 const lastJobFile=path.join(data,'last-job.json');try{const previous=JSON.parse(await fs.readFile(lastJobFile,'utf8'));if(previous.id&&['done','error'].includes(previous.status))jobs.set(previous.id,previous);}catch{}
-function job(work){if(busy)throw new Error('Дождитесь завершения текущей операции');busy=true;const id=randomUUID(),j={id,status:'running',message:'Подготовка…',stages:[]};jobs.set(id,j);Promise.resolve().then(()=>work(m=>{j.message=m;j.stages.push({at:new Date().toISOString(),message:m});j.stages=j.stages.slice(-100);})).then(result=>Object.assign(j,{status:'done',result,message:'Готово'})).catch(e=>Object.assign(j,{status:'error',message:friendlyError(e),network:e.network})).finally(async()=>{busy=false;try{await fs.writeFile(lastJobFile,JSON.stringify(j,null,2));}catch{console.error('Не удалось сохранить отчёт о сборе');}});return j;}
+function job(work,{cancellable=false,projectId=null,kind=null}={}){if(busy)throw new Error('Дождитесь завершения текущей операции');busy=true;const id=randomUUID(),controller=new AbortController(),j={id,status:'running',message:'Подготовка…',stages:[],cancellable,count:0,captureIds:[],projectId,kind};jobs.set(id,j);if(cancellable)jobControllers.set(id,controller);Promise.resolve().then(()=>work(m=>{j.message=m;j.stages.push({at:new Date().toISOString(),message:m});j.stages=j.stages.slice(-100);},controller.signal,j)).then(result=>Object.assign(j,{status:controller.signal.aborted?'cancelled':'done',result,message:controller.signal.aborted?'Остановлено':'Готово'})).catch(e=>Object.assign(j,{status:controller.signal.aborted?'cancelled':'error',message:controller.signal.aborted?'Остановлено':friendlyError(e),network:e.network})).finally(async()=>{jobControllers.delete(id);busy=false;try{await fs.writeFile(lastJobFile,JSON.stringify(j,null,2));}catch{console.error('Не удалось сохранить отчёт о сборе');}});return j;}
+const jobControllers=new Map();
 function publicItem(i){return {...i,image:'/assets/'+i.filename};}
 async function body(req){let size=0,chunks=[];for await(const b of req){size+=b.length;if(size>35*1024*1024)throw new Error('Загрузка больше 35 МБ');chunks.push(b);}return JSON.parse(Buffer.concat(chunks).toString()||'{}');}
 function validateMasks(value,item){if(!Array.isArray(value)||value.length>1500)throw new Error('Неверный список масок');return value.map(r=>{const out={};for(const k of ['x','y','width','height']){if(!Number.isFinite(r[k])||r[k]<0)throw new Error('Некорректная область');out[k]=r[k];}if(out.x+out.width>item.width+1||out.y+out.height>item.height+1)throw new Error('Область выходит за изображение');return out;});}
@@ -118,6 +119,8 @@ const server=http.createServer(async(req,res)=>{
  if(req.method==='GET'&&u.pathname==='/api/state')return send(200,{references:db.references.map(publicItem),captures:db.captures.map(publicItem),reports:db.reports.map(reportWithFeedback),feedbackEvents:db.feedbackEvents||[],mappings:db.mappings,regionSelections:db.regionSelections||{},busy,activeJob:[...jobs.values()].find(j=>j.status==='running')||null,lastJob:[...jobs.values()].at(-1)||null});
  if(req.method==='GET'&&u.pathname==='/api/codex/status')return send(200,await codexStatus());
  if(req.method==='GET'&&u.pathname.startsWith('/api/jobs/'))return send(200,jobs.get(u.pathname.split('/').at(-1))||{status:'error',message:'Задание не найдено'});
+ const cancelJob=/^\/api\/jobs\/([a-f0-9-]{36})\/cancel$/.exec(u.pathname);
+ if(req.method==='POST'&&cancelJob){const controller=jobControllers.get(cancelJob[1]),active=jobs.get(cancelJob[1]);if(!controller||active?.status!=='running')return send(409,{error:'Это задание уже завершено или его нельзя остановить'});active.message='Останавливаем сбор…';controller.abort();return send(202,{id:active.id,status:'stopping'});}
  const studioVideo=/^\/api\/studio\/projects\/([a-f0-9-]{36})\/video$/.exec(u.pathname);
  if(req.method==='POST'&&studioVideo){const result=await studio.uploadVideo(studioVideo[1],req,{filename:u.searchParams.get('filename'),width:u.searchParams.get('width')});return send(200,result);}
  if(req.method==='POST'){
@@ -126,18 +129,28 @@ const server=http.createServer(async(req,res)=>{
  if(u.pathname==='/api/figma/token/clear'){await oauth.clearPersonalToken(sid);return send(200,{saved:false});}
  if(u.pathname==='/api/studio/agent'){if(b.provider==='codex'&&!(await codexStatus()).available)throw Error('Codex не подключён. Выполните codex login и проверьте подключение.');return send(200,{agent:await studio.configureAgent(b)});}
  if(u.pathname==='/api/studio/projects')return send(200,{project:await studio.create(b.name)});
- const studioAction=/^\/api\/studio\/projects\/([a-f0-9-]{36})\/(sources|frame|findings|suggest|audit|audit-frame|frame-at|agent-findings|prepare-review|review-item|finalize)$/.exec(u.pathname);
+ const studioAction=/^\/api\/studio\/projects\/([a-f0-9-]{36})\/(sources|remove-source|reference-visibility|capture-visibility|frame|replace-frame-image|assign-capture|replace-reference-source|replace-unpaired-capture|accept-candidates|findings|suggest|audit|audit-frame|frame-at|agent-findings|prepare-review|manual-finding|review-item|finalize|delete)$/.exec(u.pathname);
  if(studioAction){const [,projectId,action]=studioAction;
+  if(action==='delete')return send(200,{project:await studio.deleteProject(projectId)});
   if(action==='sources')return send(200,{project:await studio.addSources(projectId,b)});
+  if(action==='remove-source')return send(200,{project:await studio.removeSource(projectId,b)});
+  if(action==='reference-visibility')return send(200,{project:await studio.setReferenceVisibility(projectId,b)});
+  if(action==='capture-visibility')return send(200,{project:await studio.setCaptureVisibility(projectId,b)});
   if(action==='frame')return send(200,{frame:await studio.setFrame(projectId,b.frameId,b)});
+  if(action==='replace-frame-image')return send(200,{frame:await studio.replaceFrameImage(projectId,b.frameId,b)});
+  if(action==='assign-capture')return send(200,{frame:await studio.assignCaptureToReference(projectId,b)});
+  if(action==='replace-reference-source')return send(200,{project:await studio.replaceReferenceSource(projectId,b)});
+  if(action==='replace-unpaired-capture')return send(200,{project:await studio.replaceUnpairedCaptureSource(projectId,b)});
+  if(action==='accept-candidates')return send(200,await studio.acceptSuggestedPairs(projectId));
   if(action==='findings'){const frame=studio.get(projectId).frames.find(f=>f.id===b.frameId);if(!frame?.agentReviewedAt)throw Error('Сначала получите результат проверки агента');return send(200,{frame:await studio.setFindings(projectId,b.frameId,b.findings)});}
-  if(action==='frame-at')return send(200,{capture:await studio.frameAt(projectId,b.seconds)});
+  if(action==='frame-at')return send(200,{capture:await studio.frameAt(projectId,b.seconds,{attach:b.attach!==false})});
   if(action==='agent-findings')return send(200,{project:await studio.importAgent(projectId,b)});
+  if(action==='manual-finding')return send(200,{item:await studio.addManualFinding(projectId,b)});
   if(action==='review-item')return send(200,{item:await studio.updateReviewItem(projectId,b.itemId,b)});
-  if(action==='prepare-review')return send(202,job(async progress=>{progress('Собираем список различий для проверки…');const items=await studio.prepareReview(projectId,{force:b.force===true});return {count:items.length};}));
+  if(action==='prepare-review')return send(202,job(async progress=>{progress('Собираем список различий для проверки…');const items=await studio.prepareReview(projectId,{force:b.force===true,partial:b.partial===true});return {count:items.length};}));
   if(action==='finalize')return send(202,job(async progress=>{progress('Собираем финальный отчёт…');const audit=await studio.finalize(projectId);return {audit};}));
   if(action==='suggest')return send(202,job(async progress=>{progress('Подбираем макеты к кадрам…');const project=await studio.suggest(projectId);return {count:project.frames.filter(f=>f.suggestions?.length).length};}));
-  if(action==='audit')return send(202,job(async progress=>{if(studio.agentConfig?.provider==='codex'){progress('Codex проверяет подтверждённые пары…');await studio.runCodex(projectId,progress);}progress('Готовим список различий для редактора…');const items=await studio.prepareReview(projectId,{force:true});return {count:items.length};}));
+  if(action==='audit')return send(202,job(async (progress,signal,j)=>{let run={count:0,total:0};if(studio.agentConfig?.provider==='codex'){progress('Codex проверяет подтверждённые пары…');run=await studio.runCodex(projectId,progress,{signal,onPair:async(frame,{count,total})=>{progress(`Готовим замечания по паре ${count} из ${total}…`);await studio.prepareReviewFrame(projectId,frame.id);j.count=count;j.reviewCount=studio.get(projectId).reviewItems?.length||0;progress(`Проверено пар ${count} из ${total} · найдено различий: ${j.reviewCount}.`);}});}if(signal.aborted){progress('Готовим результаты уже проверенных пар…');const project=studio.get(projectId),checked=project.frames.filter(f=>f.status==='confirmed'&&f.referenceId&&f.agentReviewedAt&&!project.hiddenReferenceIds?.includes(f.referenceId)&&!project.hiddenCaptureIds?.includes(f.captureId)).length;const items=checked?await studio.prepareReview(projectId,{force:true,partial:true}):[];return {count:items.length,checked,total:run.total,stopped:true};}progress('Завершаем список различий…');const items=await studio.prepareReview(projectId,{force:true});return {count:items.length,checked:run.count,total:run.total};},{cancellable:true,projectId,kind:'audit'}));
   if(action==='audit-frame')return send(202,job(async progress=>{if(studio.agentConfig?.provider!=='codex')throw Error('Для автоматической проверки подключите Codex');progress('Codex проверяет подтверждённую пару…');await studio.runCodex(projectId,progress,{frameIds:[b.frameId]});progress('Обновляем список различий…');const items=await studio.prepareReview(projectId,{force:true});return {count:items.length};}));
  }
  if(u.pathname==='/api/feedback'){const r=db.reports.find(r=>r.id===b.reportId);if(!r)throw Error('Отчёт не найден');const events=db.feedbackEvents??=[];const event=recordFeedback(r,b,events);if(!events.some(e=>e.id===event.id))events.push(event);await save();return send(200,{report:reportWithFeedback(r),event,feedbackEvents:events});}
@@ -159,14 +172,24 @@ const server=http.createServer(async(req,res)=>{
  // Replace only matching nodes, preserve unrelated projects and uploads.
  for(const item of r.items){const old=db.references.find(x=>x.nodeId===item.nodeId&&x.fileKey===item.fileKey);if(old){item.id=old.id;Object.assign(old,item);}else db.references.push(item);}await save();return {count:r.items.length,referenceIds:r.items.map(i=>i.id),failed:r.failed,total:r.total};}));}
  if(u.pathname==='/api/pixso')return send(202,job(async progress=>{const result=await importPixso({url:b.url,dir:assets,onProgress:progress});for(const item of result.items){const old=db.references.find(x=>x.source==='pixso'&&x.nodeId===item.nodeId&&x.fileKey===item.fileKey);if(old){item.id=old.id;Object.assign(old,item);}else db.references.push(item);}await save();return {count:result.count,referenceIds:result.items.map(x=>x.id)};}));
- if(u.pathname==='/api/crawl'){const config=options(b.config);if(typeof b.url!=='string')throw new Error('Введите URL сборки');return send(202,job(async progress=>{const viewport=captureViewport(config);const result=await crawl({url:b.url,password:b.password||'',query:String(b.query||'').slice(0,80),config:{...config,width:viewport.width,height:viewport.height},dir:assets,onProgress:progress});db.captures.push(...result.items);await save();return {count:result.items.length,captureIds:result.items.map(i=>i.id),events:result.events,blocked:result.blocked,limited:result.limited,transport:result.transport};}));}
+ if(u.pathname==='/api/crawl'){
+  const config=options(b.config);if(typeof b.url!=='string')throw new Error('Введите URL сборки');const projectId=typeof b.projectId==='string'?b.projectId:null,project=projectId?studio.get(projectId):null;
+  if((b.missingOnly||b.skipExisting)&&!project)throw new Error('Для повторного поиска выберите проект');
+  const crawlJob=job(async(progress,signal,j)=>{
+   const viewport=captureViewport(config),paired=new Set(project?.frames.filter(f=>f.status==='confirmed').map(f=>f.referenceId)||[]);
+   const targetNames=project?(project.referenceIds||[]).filter(id=>!b.missingOnly||!paired.has(id)).map(id=>db.references.find(item=>item.id===id)?.name).filter(Boolean):Array.isArray(b.targetNames)?b.targetNames.filter(x=>typeof x==='string').slice(0,10).map(x=>x.slice(0,100)):[];
+   const existingHashes=new Set();if(b.skipExisting)for(const id of project.captureIds){const item=db.captures.find(c=>c.id===id);if(!item)continue;try{existingHashes.add(createHash('sha256').update(await fs.readFile(path.join(assets,item.filename))).digest('hex'));}catch{}}
+   const result=await crawl({url:b.url,password:b.password||'',query:String(b.query||'').slice(0,80),targetNames,existingHashes,config:{...config,width:viewport.width,height:viewport.height},dir:assets,onProgress:progress,signal,onItem:async item=>{db.captures.push(item);await save();if(projectId)await studio.addSources(projectId,{captureIds:[item.id]});j.captureIds.push(item.id);j.count=j.captureIds.length;progress(`Добавлено экранов: ${j.count}. Можно открыть раскадровку или остановить сбор.`);}});
+   return {count:result.items.length,captureIds:result.items.map(i=>i.id),events:result.events,blocked:result.blocked,limited:result.limited,transport:result.transport,stopped:result.stopped};
+  },{cancellable:true});crawlJob.projectId=projectId;return send(202,crawlJob);
+ }
  if(u.pathname==='/api/rank'){const config=options(b.config),cap=db.captures.find(x=>x.id===b.captureId);if(!cap)throw new Error('Выберите снимок');const candidates=await rank(db.references.map(itemPath),itemPath(cap),config);return send(200,{candidates,savedReferenceId:db.mappings[cap.name]||null});}
  if(u.pathname==='/api/compare')return send(200,await comparison(b.referenceId,b.captureId,options(b.config),b.password||''));
  if(u.pathname==='/api/ai-review')return send(200,await comparison(b.referenceId,b.captureId,options(b.config),b.password||'','codex'));
  return send(404,{error:'Неизвестный запрос'});
  }
  if(req.method!=='GET')return send(405,{error:'Метод не поддерживается'});
- let file;if(u.pathname.startsWith('/assets/')){const base=u.pathname.slice(8);if(!/^[a-zA-Z0-9-]+\.(png|jpg)$/.test(base))return send(404,{error:'Не найдено'});file=path.join(assets,base);}else{const name=u.pathname==='/'?'studio.html':u.pathname.slice(1);if(!['studio.html','index.html','classic.html','studio.js','studio.css','app.js','region-editor.js','review-viewer.js','issue-panel.js','report-view.js','readiness.js','feedback.js','style.css'].includes(name))return send(404,{error:'Не найдено'});file=path.join(root,'public',name);}
+ let file;if(u.pathname.startsWith('/assets/')){const base=u.pathname.slice(8);if(!/^[a-zA-Z0-9-]+\.(png|jpg)$/.test(base))return send(404,{error:'Не найдено'});file=path.join(assets,base);}else{const name=u.pathname==='/'?'studio.html':u.pathname.slice(1);if(!['studio.html','index.html','classic.html','studio.js','storyboard-model.js','studio.css','app.js','region-editor.js','review-viewer.js','issue-panel.js','report-view.js','readiness.js','feedback.js','style.css'].includes(name))return send(404,{error:'Не найдено'});file=path.join(root,'public',name);}
  const bytes=await fs.readFile(file),ext=path.extname(file);res.writeHead(200,{'Content-Type':({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg'})[ext],'X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'"});res.end(bytes);
  }catch(e){send(400,{error:e.code==='ENOENT'?'Файл не найден':e.message});}
 });server.listen(port,'127.0.0.1',()=>console.log(`Сверка: http://127.0.0.1:${port}`));

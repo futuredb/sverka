@@ -13,6 +13,157 @@ import {compareStudioPair} from '../lib/studio-visual.mjs';
 import {reviewControlText} from '../lib/studio-micro.mjs';
 import {concreteReviewDescription,upgradeReviewDescriptions} from '../lib/studio-review.mjs';
 
+test('deleting a project persists without removing other projects or shared source files',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-delete-test-'));
+ try{
+  await fs.mkdir(path.join(dir,'assets'));
+  const db={references:[],captures:[],reports:[]};
+  const store=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init();
+  const keep=await store.create('Оставить'),remove=await store.create('Удалить');
+  const shared=path.join(dir,'assets','shared.png');await fs.writeFile(shared,'source');
+  assert.deepEqual(await store.deleteProject(remove.id),{id:remove.id,name:'Удалить'});
+  assert.throws(()=>store.get(remove.id),/Проект не найден/);
+  await assert.rejects(store.deleteProject(remove.id),/Проект не найден/);
+  const reloaded=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init();
+  assert.deepEqual(reloaded.projects.map(p=>p.id),[keep.id]);
+  assert.equal(await fs.readFile(shared,'utf8'),'source');
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+
+test('a suggested pair is checked by default, can be unchecked, and a design can be hidden without a capture',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-pair-visibility-test-'));
+ try{
+  const db={references:[{id:'design-a',name:'Корзина'},{id:'design-b',name:'Главная'}],captures:[{id:'shot-a',name:'Открыть корзину'}],reports:[]};
+  const store=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init();
+  const p=await store.create('Проверка');p.referenceIds=['design-a','design-b'];p.captureIds=['shot-a'];p.referenceSuggestions={'design-a':[{frameId:'frame-a',score:94}]};
+  p.frames=[{id:'frame-a',captureId:'shot-a',referenceId:null,status:'unmatched',suggestions:[],findings:[]}];
+  assert.equal((await store.acceptSuggestedPairs(p.id)).count,1);
+  assert.equal(p.frames[0].referenceId,'design-a');assert.equal(p.frames[0].status,'confirmed');
+  await store.setFrame(p.id,'frame-a',{referenceId:null});
+  assert.deepEqual(p.frames[0].rejectedReferenceIds,['design-a']);
+  assert.equal((await store.acceptSuggestedPairs(p.id)).count,0);
+  await store.setReferenceVisibility(p.id,{referenceId:'design-b',hidden:true});
+  assert.deepEqual(p.hiddenReferenceIds,['design-b']);
+  const reloaded=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init();
+  assert.deepEqual(reloaded.get(p.id).hiddenReferenceIds,['design-b']);
+  await reloaded.setReferenceVisibility(p.id,{referenceId:'design-b',hidden:false});
+  assert.deepEqual(reloaded.get(p.id).hiddenReferenceIds,[]);
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+
+test('an implementation without a design can be hidden and restored without a frame',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-capture-visibility-test-'));
+ try{
+  const db={references:[],captures:[{id:'shot-only',name:'Отдельный экран'}],reports:[]};
+  const store=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init();
+  const p=await store.create('Скрин');p.captureIds=['shot-only'];
+  await store.setCaptureVisibility(p.id,{captureId:'shot-only',hidden:true});
+  assert.deepEqual(p.hiddenCaptureIds,['shot-only']);assert.equal(p.frames.length,0);
+  const reloaded=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init();
+  assert.deepEqual(reloaded.get(p.id).hiddenCaptureIds,['shot-only']);
+  await reloaded.setCaptureVisibility(p.id,{captureId:'shot-only',hidden:false});
+  assert.deepEqual(reloaded.get(p.id).hiddenCaptureIds,[]);
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+
+test('manual remarks on unpaired screens reach the final report while hidden screens do not',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-unpaired-report-test-'));
+ try{
+  const assets=path.join(dir,'assets');await fs.mkdir(assets);
+  await sharp({create:{width:40,height:60,channels:3,background:'#eee'}}).png().toFile(path.join(assets,'design.png'));
+  await sharp({create:{width:40,height:60,channels:3,background:'#ddd'}}).png().toFile(path.join(assets,'capture.png'));
+  const db={references:[{id:'design-only',name:'Экран дизайна',filename:'design.png',width:40,height:60}],captures:[{id:'capture-only',name:'Экран реализации',filename:'capture.png',width:40,height:60}],reports:[]};
+  const store=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init();
+  const p=await store.create('Ручные замечания');p.referenceIds=['design-only'];p.captureIds=['capture-only'];p.frames=[{id:'frame-only',captureId:'capture-only',referenceId:null,status:'unmatched'}];
+  const design=await store.addManualFinding(p.id,{targetKind:'reference',imageId:'design-only',title:'Нет реализации',description:'Нужное состояние отсутствует'});
+  const capture=await store.addManualFinding(p.id,{targetKind:'capture',imageId:'capture-only',title:'Нет макета',description:'Для состояния не добавлен дизайн'});
+  await store.configureAgent({provider:'codex'});assert.equal(store.agentBundle(p.id).frames.length,0);
+  await assert.rejects(store.runCodex(p.id),/Сначала подтвердите пары/);
+  await store.updateReviewItem(p.id,design.id,{status:'confirmed'});await store.updateReviewItem(p.id,capture.id,{status:'confirmed'});
+  await store.setReferenceVisibility(p.id,{referenceId:'design-only',hidden:true});
+  const report=await store.finalize(p.id),html=await fs.readFile(store.reportPath(report.id),'utf8');
+  assert.equal(report.comments,1);assert.match(html,/Нет макета/);assert.doesNotMatch(html,/Нет реализации/);
+  await store.setCaptureVisibility(p.id,{captureId:'capture-only',hidden:true});
+  const hiddenReport=await store.finalize(p.id),hiddenHtml=await fs.readFile(store.reportPath(hiddenReport.id),'utf8');
+  assert.equal(hiddenReport.comments,0);assert.doesNotMatch(hiddenHtml,/Для состояния не добавлен дизайн/);
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+
+test('audit findings appear one pair at a time and keep earlier review decisions',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-progressive-review-test-'));
+ try{
+  const db={references:[{id:'ref-1',name:'Первый макет',width:40,height:60},{id:'ref-2',name:'Второй макет',width:40,height:60}],captures:[{id:'cap-1',name:'Первый экран',width:42,height:60},{id:'cap-2',name:'Второй экран',width:42,height:60}],reports:[]};
+  const store=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init(),p=await store.create('Поэтапный аудит');
+  p.referenceIds=['ref-1','ref-2'];p.captureIds=['cap-1','cap-2'];
+  p.frames=[{id:'frame-1',captureId:'cap-1',referenceId:'ref-1',status:'confirmed',agentReviewedAt:'today',findings:[{element:'Кнопка 1',difference:'Смещение 1'}]},{id:'frame-2',captureId:'cap-2',referenceId:'ref-2',status:'confirmed',agentReviewedAt:null,findings:[{element:'Кнопка 2',difference:'Смещение 2'}]}];
+  const first=await store.prepareReviewFrame(p.id,'frame-1');assert.equal(first.length,1);assert.equal(p.reviewItems.length,1);
+  await store.updateReviewItem(p.id,first[0].id,{status:'confirmed',title:'Исправить кнопку 1'});
+  p.frames[1].agentReviewedAt='today';const second=await store.prepareReviewFrame(p.id,'frame-2');
+  assert.equal(second.length,1);assert.equal(p.reviewItems.length,2);
+  assert.equal(p.reviewItems.find(x=>x.frameId==='frame-1').title,'Исправить кнопку 1');
+  assert.equal(p.reviewItems.find(x=>x.frameId==='frame-1').status,'confirmed');
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+
+test('replacing either image updates the selected pair without adding a frame',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-replace-test-'));
+ try{
+  const db={references:[{id:'design-old'},{id:'design-new'}],captures:[{id:'shot-old'},{id:'shot-new'}],reports:[]};
+  const store=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init();
+  const p=await store.create('Замена');
+  p.referenceIds=['design-old'];p.captureIds=['shot-old'];p.referenceSuggestions={};p.frames=[{id:'frame-1',captureId:'shot-old',referenceId:'design-old',status:'confirmed',findings:[{element:'Кнопка'}],agentReviewedAt:'today',suggestions:[]}];
+  p.reviewPreparedAt='today';
+  await store.replaceFrameImage(p.id,'frame-1',{kind:'capture',imageId:'shot-new'});
+  assert.equal(p.frames.length,1);assert.equal(p.frames[0].captureId,'shot-new');assert.equal(p.frames[0].referenceId,'design-old');assert.equal(p.frames[0].agentReviewedAt,null);assert.equal(p.reviewPreparedAt,null);
+  await store.replaceFrameImage(p.id,'frame-1',{kind:'reference',imageId:'design-new'});
+  assert.equal(p.frames.length,1);assert.equal(p.frames[0].referenceId,'design-new');assert.equal(p.frames[0].status,'confirmed');
+  assert.deepEqual(p.captureIds,['shot-old','shot-new']);assert.deepEqual(p.referenceIds,['design-old','design-new']);
+  await assert.rejects(store.replaceFrameImage(p.id,'frame-1',{kind:'capture',imageId:'missing'}),/Скрин не найден/);
+  const reloaded=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init();
+  assert.equal(reloaded.get(p.id).frames[0].captureId,'shot-new');
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+
+test('removing sources detaches only this project and clears affected pairs',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-remove-source-test-'));
+ try{
+  const db={references:[{id:'design-a'},{id:'design-b'}],captures:[{id:'shot-a'},{id:'shot-b'}],reports:[]};
+  const store=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init();
+  const p=await store.create('Текущий'),other=await store.create('Другой');
+  p.referenceIds=['design-a','design-b'];p.captureIds=['shot-a','shot-b'];p.referenceSuggestions={'design-a':[{frameId:'frame-a'}]};
+  p.frames=[{id:'frame-a',captureId:'shot-a',referenceId:'design-a',status:'confirmed',suggestions:[{referenceId:'design-a'}],findings:[{element:'Кнопка'}],agentReviewedAt:'today'},{id:'frame-b',captureId:'shot-b',referenceId:null,status:'suggested',suggestions:[{referenceId:'design-a'}]}];
+  other.referenceIds=['design-a'];other.captureIds=['shot-a'];other.referenceSuggestions={};other.frames=[{id:'other-frame',captureId:'shot-a',referenceId:'design-a',status:'confirmed'}];
+  await store.removeSource(p.id,{kind:'reference',imageId:'design-a'});
+  assert.deepEqual(p.referenceIds,['design-b']);assert.equal(p.frames[0].referenceId,null);assert.equal(p.frames[0].status,'unmatched');assert.equal(p.frames[0].agentReviewedAt,null);assert.equal(p.frames[1].status,'unmatched');
+  assert.equal(other.frames[0].referenceId,'design-a');assert.equal(db.references.length,2);
+  await store.removeSource(p.id,{kind:'capture',imageId:'shot-b'});
+  assert.deepEqual(p.captureIds,['shot-a']);assert.deepEqual(p.frames.map(f=>f.id),['frame-a']);assert.equal(db.captures.length,2);
+  await assert.rejects(store.removeSource(p.id,{kind:'capture',imageId:'shot-b'}),/не добавлен/);
+  const reloaded=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init();
+  assert.deepEqual(reloaded.get(p.id).frames.map(f=>f.id),['frame-a']);
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+
+test('design-first pairing can attach a capture and replace its design',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-design-pair-test-'));
+ try{
+  const db={references:[{id:'design-a'},{id:'design-b'}],captures:[{id:'shot-a'},{id:'shot-b'}],reports:[]};
+  const store=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init();
+  const p=await store.create('Пары');p.referenceIds=['design-a'];p.captureIds=['shot-a'];p.referenceSuggestions={};
+  p.frames=[{id:'frame-a',captureId:'shot-a',referenceId:null,status:'unmatched',suggestions:[],findings:[],agentReviewedAt:null}];
+  const attached=await store.assignCaptureToReference(p.id,{referenceId:'design-a',captureId:'shot-a'});
+  assert.equal(attached.id,'frame-a');assert.equal(attached.status,'confirmed');assert.equal(p.frames.length,1);
+  await store.replaceReferenceSource(p.id,{oldReferenceId:'design-a',newReferenceId:'design-b'});
+  assert.deepEqual(p.referenceIds,['design-b']);assert.equal(p.frames[0].referenceId,'design-b');
+  const replaced=await store.assignCaptureToReference(p.id,{referenceId:'design-b',captureId:'shot-b'});
+  assert.equal(replaced.id,'frame-a');assert.equal(replaced.captureId,'shot-b');assert.equal(p.frames.length,1);
+  assert.deepEqual(p.captureIds,['shot-a','shot-b']);
+  await store.replaceUnpairedCaptureSource(p.id,{oldCaptureId:'shot-a',newCaptureId:'shot-b'});
+  assert.deepEqual(p.captureIds,['shot-b']);
+  await assert.rejects(store.assignCaptureToReference(p.id,{referenceId:'design-a',captureId:'shot-a'}),/не добавлен/);
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+
 test('review suggestions describe a visible difference and the correction',()=>{
  const layout={source:'agent',category:'layout',description:'Вертикальное положение верхней панели',actual:'Подняты примерно на 24 px; строка пересекает статусную строку.',referenceRect:{x:29,y:60,width:342,height:25},captureRect:{x:29,y:37,width:342,height:25}};
  assert.match(concreteReviewDescription(layout),/подняты примерно на 24 px.*Сместить вниз на 24 px/s);
@@ -38,7 +189,7 @@ test('studio requires agent review and exports a self-contained audit',async()=>
   assert.equal(store.snapshot().agent.allowTransfer,true);
   await store.configureAgent({provider:'external'});
   const p=await store.create('Проверка');await store.addSources(p.id,{referenceIds:[refId],captureIds:[capId]});
-  assert.equal(p.frames.length,1);assert.equal(p.frames[0].status,'unmatched');
+  assert.equal(p.frames.length,1);assert.equal(p.frames[0].status,'confirmed');assert.equal(p.frames[0].referenceId,refId);
   await store.setFrame(p.id,p.frames[0].id,{referenceId:refId});
   await assert.rejects(store.audit(p.id),/Агент ещё не проверил/);
   await store.importAgent(p.id,{frames:[{frameId:p.frames[0].id,findings:[{element:'Кнопка',expected:'143 px',actual:'105 px',difference:'Уже на 38 px'}]}]});
@@ -54,6 +205,39 @@ test('studio requires agent review and exports a self-contained audit',async()=>
   const reloaded=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init();
   assert.equal(reloaded.get(p.id).audits[0].id,uncertain.id);
   assert.equal(reloaded.agentConfig.provider,'external');
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+
+test('new captures receive the visually matching reference automatically',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-auto-pair-'));
+ try{
+  const assets=path.join(dir,'assets');await fs.mkdir(assets);
+  const items=[['red','#d52f45'],['blue','#2156d8'],['capture','#2057d7']];
+  for(const [name,color] of items)await sharp({create:{width:320,height:640,channels:3,background:color}}).png().toFile(path.join(assets,name+'.png'));
+  const db={references:items.slice(0,2).map(([name])=>({id:name,name,filename:name+'.png',width:320,height:640})),captures:[{id:'capture',name:'Снимок',filename:'capture.png',width:320,height:640}],reports:[]};
+  const store=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init();
+  const project=await store.create('Автоматическое сопоставление');
+  await store.addSources(project.id,{referenceIds:['red','blue'],captureIds:['capture']});
+  assert.equal(project.frames[0].status,'confirmed');
+  assert.equal(project.frames[0].referenceId,'blue');
+  assert.equal(project.frames[0].matchedAutomatically,true);
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+
+test('each design gets at most one implementation and manual reassignment frees the old frame',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-design-pairs-'));
+ try{
+  const assets=path.join(dir,'assets');await fs.mkdir(assets);
+  const colors={red:'#d52f45',blue:'#2156d8',purple:'#8a31bb'};
+  for(const [name,color] of Object.entries(colors))await sharp({create:{width:320,height:640,channels:3,background:color}}).png().toFile(path.join(assets,name+'.png'));
+  const db={references:Object.keys(colors).map(name=>({id:name,name,filename:name+'.png',width:320,height:640})),captures:['red','blue'].map(name=>({id:'capture-'+name,name:'Снимок '+name,filename:name+'.png',width:320,height:640})),reports:[]};
+  const store=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init(),project=await store.create('Макеты первыми');
+  await store.addSources(project.id,{referenceIds:['red','blue','purple'],captureIds:['capture-red','capture-blue']});
+  assert.equal(new Set(project.frames.filter(f=>f.status==='confirmed').map(f=>f.referenceId)).size,2);
+  assert.equal(project.frames.some(f=>f.referenceId==='purple'),false);
+  const old=project.frames.find(f=>f.captureId==='capture-red'),replacement=project.frames.find(f=>f.captureId==='capture-blue');
+  await store.setFrame(project.id,replacement.id,{referenceId:'red'});
+  assert.equal(replacement.referenceId,'red');assert.equal(old.referenceId,null);assert.equal(old.status,'unmatched');
  }finally{await fs.rm(dir,{recursive:true,force:true});}
 });
 
@@ -87,7 +271,7 @@ test('Codex receives the prompt before image options and reports failures safely
   await store.configureAgent({provider:'codex'});
   const project=await store.create('Проверка Codex');await store.addSources(project.id,{referenceIds:[refId],captureIds:[capId]});
   await store.setFrame(project.id,project.frames[0].id,{referenceId:refId});
-  const otherId=randomUUID();await fs.copyFile(path.join(assets,capFile),path.join(assets,otherId+'.png'));db.captures.push({id:otherId,name:'Другой кадр',filename:otherId+'.png',width:40,height:60});await store.addSources(project.id,{captureIds:[otherId]});await store.setFrame(project.id,project.frames[1].id,{referenceId:refId});
+  const otherId=randomUUID();await fs.copyFile(path.join(assets,capFile),path.join(assets,otherId+'.png'));db.captures.push({id:otherId,name:'Другой кадр',filename:otherId+'.png',width:40,height:60});await store.addSources(project.id,{captureIds:[otherId]});
   const command=path.join(dir,'fake-codex');
   await fs.writeFile(command,`#!/usr/bin/env node\nconst fs=require('fs');const a=process.argv.slice(2);if(a[0]!=='exec'||!a[1].startsWith('Сравни три прикреплённых изображения'))process.exit(11);if(a.filter(x=>x==='--image').length!==3)process.exit(12);process.stdin.resume();process.stdin.on('end',()=>fs.writeFileSync(a[a.indexOf('--output-last-message')+1],JSON.stringify({conclusion:'issues',summary:'Найдено отличие кнопки',findings:[{element:'Кнопка',expected:'40 px',actual:'30 px',difference:'Уже на 10 px',severity:'medium'}]})));\n`,{mode:0o755});
   process.env.SVERKA_CODEX_BIN=command;
@@ -100,6 +284,10 @@ test('Codex receives the prompt before image options and reports failures safely
    assert.doesNotMatch(error.safeMessage,/private path|Command failed|--image/);
    return true;
   });
+  await fs.writeFile(command,'#!/usr/bin/env node\nsetTimeout(()=>{},10000);\n',{mode:0o755});
+  const controller=new AbortController(),started=Date.now();setTimeout(()=>controller.abort(),150);
+  const stopped=await store.runCodex(project.id,()=>{},{signal:controller.signal});
+  assert.equal(stopped.stopped,true);assert.ok(Date.now()-started<3000,'stopping should terminate the running Codex process');
  }finally{
   if(previous===undefined)delete process.env.SVERKA_CODEX_BIN;else process.env.SVERKA_CODEX_BIN=previous;
   await fs.rm(dir,{recursive:true,force:true});

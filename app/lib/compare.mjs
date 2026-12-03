@@ -13,9 +13,10 @@ export function opaqueInterior(x,y,b){
 }
 import {defaultFontAliases} from './text-settings.mjs';
 import sharp from 'sharp';
+import {createHash} from 'node:crypto';
 
 export function options(input={}) {
-  if(input.browserEngine&&!['chromium','webkit'].includes(input.browserEngine))throw new Error('Неизвестный движок браузера');
+  if(input.browserEngine&&!['chromium','webkit','chrome'].includes(input.browserEngine))throw new Error('Неизвестный движок браузера');
   const number=(key,def,min,max)=>{ const n=Number(input[key]??def); if(!Number.isFinite(n)||n<min||n>max) throw new Error(`Недопустимое значение: ${key}`); return Math.round(n); };
   return { width:number('width',393,240,2560),height:number('height',812,320,2400),
     designTop:number('designTop',0,0,400), designBottom:number('designBottom',0,0,400),
@@ -101,8 +102,11 @@ export async function compare(design,capture,config,{previewOnly=false}={}){
   if(!previewOnly){const overlay=Buffer.alloc(width*height*4);for(let i=0;i<changed.length;i++)if(changed[i]){overlay[i*4]=232;overlay[i*4+1]=70;overlay[i*4+2]=83;overlay[i*4+3]=180;}result.diffMask=await sharp(overlay,{raw:{width,height,channels:4}}).png().toBuffer();result.diff=await sharp(out,{raw:{width,height,channels:3}}).png().toBuffer();result.designPreview=await sharp(d.buffer).extract({left:0,top:0,width,height}).png().toBuffer();result.capturePreview=await sharp(c.buffer).extract({left:0,top:0,width,height}).png().toBuffer();}
   return result;
 }
-export async function rank(designs,capture,config){
+export async function rank(designs,capture,config,{limit=5}={}){
   const out=[];
+  const sample=async item=>{const {data,info}=await sharp(item.path).flatten({background:'#ffffff'}).resize(40,72,{fit:'fill'}).removeAlpha().raw().toBuffer({resolveWithObject:true});return {data,width:info.width,height:info.height};};
+  const imageScore=(a,b)=>{let color=0,edges=0,edgeCount=0;const w=a.width,h=a.height;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*3;for(let c=0;c<3;c++)color+=Math.abs(a.data[i+c]-b.data[i+c]);if(x&&y){const left=i-3,up=i-w*3;for(let c=0;c<3;c++){edges+=Math.abs(Math.abs(a.data[i+c]-a.data[left+c])-Math.abs(b.data[i+c]-b.data[left+c]));edges+=Math.abs(Math.abs(a.data[i+c]-a.data[up+c])-Math.abs(b.data[i+c]-b.data[up+c]));edgeCount+=2;}}}const colorScore=100*(1-color/(w*h*3*255)),edgeScore=100*(1-edges/(edgeCount*255));return Math.round((.7*colorScore+.3*edgeScore)*10)/10;};
+  const captureSample=await sample(capture);
   function geometry(a,b,topA,topB){
     const visible=(rs,top)=>(rs||[]).map(r=>({...r,y:r.y-top})).filter(r=>r.width>30&&r.height>30&&r.y>=-10&&r.y<config.height);
     const aa=visible(a,topA),bb=visible(b,topB);if(!aa.length||!bb.length)return null;
@@ -110,14 +114,13 @@ export async function rank(designs,capture,config){
     return 100*(1-(nearest(aa,bb)+nearest(bb,aa))/2);
   }
   for(const d of designs){
-    const r=await compare(d,capture,config,{previewOnly:true});
+    const designSample=await sample(d),visualScore=imageScore(designSample,captureSample),visualHash=createHash('sha1').update(designSample.data).digest('hex');
     const layoutScore=geometry(d.images,capture.images,config.designTop,config.captureTop);
-    const sameName=String(d.name||'').split(' · ')[0].toLowerCase()===String(capture.name||'').split(' · ')[0].toLowerCase();
-    let score=r.similarity;
-    if(score!==null){if(layoutScore!==null)score=.4*score+.6*layoutScore;if(sameName)score=.85*score+15;score=Math.round(score*10)/10;}
-    out.push({id:d.id,name:d.name,status:r.status,score,pixelSimilarity:r.similarity,layoutScore:layoutScore===null?null:Math.round(layoutScore),message:r.message});
+    const designName=String(d.name||'').toLowerCase(),captureName=String(capture.name||'').toLowerCase(),sameName=!!designName&&!!captureName&&designName.split(' · ')[0]===captureName.split(' · ')[0];
+    let score=visualScore;if(layoutScore!==null)score=.8*score+.2*layoutScore;if(sameName)score=.75*score+25;if(designName&&designName===captureName)score=Math.min(100,score+4);score=Math.round(score*10)/10;
+    out.push({id:d.id,name:d.name,status:'ranked',score,visualScore,visualHash,pixelSimilarity:null,layoutScore:layoutScore===null?null:Math.round(layoutScore),message:'Оценка структуры и цветов уменьшенных экранов'});
   }
   out.sort((a,b)=>(b.score??-1)-(a.score??-1));
   // Similarity is deliberately not treated as a calibrated probability.
-  return out.slice(0,5);
+  return out.slice(0,limit);
 }

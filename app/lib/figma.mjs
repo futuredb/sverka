@@ -33,19 +33,19 @@ export function extractScreens(document,pageName=''){
   visit(document);return screens;
 }
 export async function importFigma({url,token,accessToken,pageName='',dir,onProgress=()=>{}}){
-  const key=fileKey(url);if(!token&&!accessToken)throw new Error('Укажите токен Figma с доступом file_content:read');
+  const key=fileKey(url),requested=new URL(url).searchParams.get('node-id')?.replace('-',':');if(requested&&!/^\d+:\d+$/.test(requested))throw new Error('Некорректный node-id Figma');if(!token&&!accessToken)throw new Error('Укажите токен Figma с доступом file_content:read');
   async function api(endpoint){
     const request=async force=>fetch('https://api.figma.com/v1/'+endpoint,{headers:accessToken?{Authorization:'Bearer '+await accessToken(force)}:{'X-Figma-Token':token},signal:AbortSignal.timeout(60000)});
     let r=await request(false);if(r.status===401&&accessToken)r=await request(true);
     if(!r.ok)throw new Error(`Figma API: HTTP ${r.status}${r.status===429?' — лимит запросов, повторите позже':''}`);return r.json();
   }
-  const file=await api(`files/${key}`);const requested=new URL(url).searchParams.get('node-id')?.replace('-',':');
+  const file=await api(`files/${key}`);
   function findNode(node,id){if(node.id===id)return node;for(const child of node.children||[]){const found=findNode(child,id);if(found)return found;}return null;}
   const selection=requested?findNode(file.document,requested):file.document;
   if(!selection)throw new Error('Указанная страница или фрейм Figma не найдены');
-  const screens=extractScreens(selection,pageName);
+  if(!['DOCUMENT','CANVAS','FRAME','SECTION'].includes(selection.type))throw new Error('Ссылка Figma должна вести на файл, страницу, фрейм экрана или секцию.');
+  const screens=extractScreens(selection);
   if(!screens.length)throw new Error('В выбранной странице не найдены экранные фреймы');
-  if(screens.length>150)throw new Error('Найдено более 150 фреймов. Укажите страницу Figma, чтобы сузить импорт.');
   const imported=[],failed=[];
   for(let i=0;i<screens.length;i+=15){const batch=screens.slice(i,i+15);onProgress(`Экспорт макетов: ${i} / ${screens.length}`);
     const renders=await api(`images/${key}?ids=${encodeURIComponent(batch.map(n=>n.nodeId).join(','))}&format=png&scale=1`);
