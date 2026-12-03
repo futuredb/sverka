@@ -39,7 +39,7 @@ $('check-codex').onclick=()=>run($('check-codex'),checkCodex);
 $('save-agent').onclick=()=>run($('save-agent'),async()=>{const provider=selectedProvider();if(provider==='codex'){await checkCodex();if(!codexAvailable)throw Error('Сначала войдите в Codex CLI');}await api('/api/studio/agent',{provider});await refresh();$('settings-dialog').close();go('sources');if(!project())$('project-dialog').showModal();notice(`Агент подключён: ${provider==='codex'?'Codex':'другой агент'}.`);});
 function openSettings(){$('settings-error').hidden=true;if(!$('settings-dialog').open)$('settings-dialog').showModal();checkCodex();refreshFigmaConnection();}
 function closeSettings(){$('settings-dialog').close();}
-$('settings-gear').onclick=openSettings;$('agent-dock').onclick=openSettings;$('open-settings-audit').onclick=openSettings;$('settings-close').onclick=closeSettings;
+$('settings-gear').onclick=openSettings;$('agent-dock').onclick=openSettings;$('settings-close').onclick=closeSettings;
 function renderInventory(){
  const p=project();
  for(const [rootId,countId,ids,lookup,kind,sourceKind] of [
@@ -179,9 +179,11 @@ function renderAudit(){
  $('external-audit').hidden=!external;
  $('run-audit-inline').disabled=running||!count||(external&&pending>0);
  $('run-audit-quick').disabled=running||!count||external;
+ $('start-quick-audit-from-pairs').disabled=running||!count||external;
  $('start-audit-from-pairs').disabled=running||!count||(external&&pending>0);
  $('run-audit-inline').textContent=running?'Аудит идёт…':'Запустить аудит ↗';
  $('run-audit-quick').textContent=running?'Аудит идёт…':'Быстрый аудит ↗';
+ $('start-quick-audit-from-pairs').textContent=running?'Аудит идёт…':'Быстрый аудит ↗';
  $('start-audit-from-pairs').textContent=running?'Аудит идёт…':'Запустить аудит ↗';
  $('audit-live').hidden=!state;$('audit-live').parentElement.classList.toggle('running',!!running);
  if(state){const result=state.result||{};$('audit-live-message').textContent=running?state.message||'Анализ начинается…':state.status==='cancelled'?`Аудит остановлен · проверено ${result.checked||0} из ${result.total||count} пар · различий: ${result.count||0}`:state.status==='error'?`Аудит прерван: ${state.message}`:`Аудит завершён · различий: ${result.count||0}`;}
@@ -200,6 +202,7 @@ async function makeAudit(mode='detailed'){
 }
 $('run-audit-inline').onclick=()=>makeAudit().catch(e=>notice(e.message,true)).finally(renderAudit);
 $('run-audit-quick').onclick=()=>makeAudit('quick').catch(e=>notice(e.message,true)).finally(renderAudit);
+$('start-quick-audit-from-pairs').onclick=()=>makeAudit('quick').catch(e=>notice(e.message,true)).finally(renderAudit);
 $('start-audit-from-pairs').onclick=()=>makeAudit().catch(e=>notice(e.message,true)).finally(renderAudit);
 $('stop-audit').onclick=async()=>{const state=auditJobState,button=$('stop-audit');if(state?.status!=='running'||!state.cancellable)return;button.disabled=true;try{await api(`/api/jobs/${state.id}/cancel`,{});auditJobState={...state,message:'Останавливаем аудит…'};renderAudit();}catch(error){notice(error.message,true);button.disabled=false;}};
 $('agent-file').onchange=e=>run(e.target,async()=>{const p=project(),file=e.target.files?.[0];if(!p||!file)return;const parsed=JSON.parse(await file.text());await api(`/api/studio/projects/${p.id}/agent-findings`,parsed);e.target.value='';await refresh();notice('Замеры агента добавлены. Откройте проверку различий.');});
@@ -333,7 +336,7 @@ $('replace-capture-stop').onclick=async()=>{if(!replaceSearchJobId)return;try{aw
 $('replace-capture-dialog').addEventListener('close',()=>{if(replaceSearchJobId)api(`/api/jobs/${replaceSearchJobId}/cancel`,{}).catch(()=>{});$('replace-capture-password').value='';replacementFrameId=null;});
 $('replace-design-dialog').addEventListener('close',()=>{replacementFrameId=null;});
 $('video-file').onchange=e=>run(e.target,async()=>{const p=project(),file=e.target.files?.[0];if(!p||!file)throw Error('Создайте проект и выберите видео');if(file.size>250*1024*1024)throw Error('Видео больше 250 МБ');$('video-meta').textContent='Загружаем и извлекаем кадры…';const params=new URLSearchParams({filename:file.name,width:$('video-width').value});const response=await fetch(`/api/studio/projects/${p.id}/video?${params}`,{method:'POST',headers:{'Content-Type':file.type||'application/octet-stream'},body:file});const data=await response.json();if(!response.ok)throw Error(data.error||'Видео не обработано');e.target.value='';await refresh();go('storyboard');notice(`Из видео извлечено ${data.count} кадров. Теперь подберите и проверьте пары.`);});
-$('figma-import').onclick=()=>run($('figma-import'),async()=>{const p=project(),url=$('figma-url').value.trim();if(!p||!url)throw Error('Создайте проект и вставьте ссылку Figma');if(!await refreshFigmaConnection())throw Error('Подключите Figma: откройте файл в Figma Desktop и включите Dev Mode → MCP server или сохраните токен в настройках.');const job=await api('/api/figma',{url,config:{}});const result=await waitJob(job);await api(`/api/studio/projects/${p.id}/sources`,{referenceIds:result.referenceIds||[]});await refresh();notice(`Импортировано макетов: ${result.count}.`);});
+$('figma-import').onclick=()=>run($('figma-import'),async()=>{const p=project(),url=$('figma-url').value.trim();if(!p||!url)throw Error('Создайте проект и вставьте ссылку Figma');if(!await refreshFigmaConnection())throw Error('Подключите Figma: откройте файл в Figma Desktop и включите Dev Mode → MCP server.');const job=await api('/api/figma',{url,config:{}});const result=await waitJob(job);await api(`/api/studio/projects/${p.id}/sources`,{referenceIds:result.referenceIds||[]});await refresh();notice(`Импортировано макетов: ${result.count}.`);});
 let figmaConnectionCheck=null;
 async function refreshFigmaConnection(){
  if(figmaConnectionCheck)return figmaConnectionCheck;
@@ -343,7 +346,6 @@ async function refreshFigmaConnection(){
   $('figma-dot').classList.toggle('connected',available);
   $('figma-connection').textContent=result.personalTokenConfigured?'токен сохранён':result.mcpConnected?'MCP подключён':result.connected?'OAuth подключён':result.tokenConfigured?'сервер подключён':'нужно подключение';
   $('figma-status').textContent=result.personalTokenConfigured?'Figma подключена через сохранённый токен.':result.connected?'Figma подключена через OAuth.':result.tokenConfigured?'Figma подключена через сервер.':result.mcpConnected?'Figma MCP подключён. Откройте нужный файл в Figma Desktop.':'В Figma Desktop откройте файл и включите Dev Mode → MCP server.';
-  $('clear-figma-token').hidden=!result.personalTokenConfigured;
   return available;
  }catch{$('figma-status').textContent='Не удалось проверить подключение Figma.';$('figma-connection').textContent='ошибка подключения';return false;}})();
  try{return await figmaConnectionCheck;}finally{figmaConnectionCheck=null;}
@@ -353,8 +355,6 @@ setInterval(()=>{if(!document.hidden)refreshFigmaConnection();},3000);
 window.addEventListener('focus',()=>refreshFigmaConnection());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshFigmaConnection();});
 $('figma-url').closest('details').addEventListener('toggle',event=>{if(event.target.open)refreshFigmaConnection();});
-$('save-figma-token').onclick=()=>run($('save-figma-token'),async()=>{const token=$('figma-token').value.trim();if(!token)throw Error('Введите токен Figma');await api('/api/figma/token',{token});$('figma-token').value='';await refreshFigmaConnection();$('settings-error').hidden=true;});
-$('clear-figma-token').onclick=()=>run($('clear-figma-token'),async()=>{await api('/api/figma/token/clear',{});await refreshFigmaConnection();$('settings-error').hidden=true;});
 async function addPixso(url){const p=project();if(!p||!url)throw Error('Создайте проект и вставьте ссылку Pixso');const result=await waitJob(await api('/api/pixso',{url}));await api(`/api/studio/projects/${p.id}/sources`,{referenceIds:result.referenceIds||[]});await refresh();notice(`Импортировано макетов Pixso: ${result.count}.`);}
 $('pixso-import').onclick=()=>run($('pixso-import'),async()=>addPixso($('pixso-url').value.trim()));
 api('/api/pixso/connection').then(result=>{$('pixso-status').textContent=result.connected?'Pixso MCP подключён. Откройте нужный файл в Pixso Desktop.':'Pixso MCP не подключён. Откройте файл в Pixso Desktop и включите MCP.';}).catch(()=>{$('pixso-status').textContent='Не удалось проверить Pixso MCP.';});
