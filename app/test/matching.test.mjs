@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assignPairs,textSimilarities,pairConfidence,screenState,suitableSourceCandidate} from '../lib/matching.mjs';
+import {assignPairs,textSimilarities,pairConfidence,screenState,screenStatesCompatible,suitableSourceCandidate} from '../lib/matching.mjs';
 
 test('global assignment resolves competing screen candidates without reusing a capture',()=>{
  const matches=assignPairs(['design-a','design-b'],['capture-x','capture-y'],[
@@ -37,6 +37,19 @@ test('screen state keeps a store picker separate from product and cart screens',
  assert.equal(screenState('Для вас Рекомендуем попробовать'),'catalog');
  assert.equal(screenState('','Карточка товара'),'product');
  assert.equal(screenState('Для вас','Корзина + статус заказа'),'catalog','visible content overrides a misleading frame name');
+});
+test('order failure cannot be paired with preparation or a ready order',()=>{
+ const failed=screenState('Не удалось создать заказ Попробуйте оформить заказ ещё раз','Не удалось создать заказ');
+ const preparing=screenState('Готовим ваш заказ Будет готово в 10:00','Статус заказа · Готовим');
+ const ready=screenState('Готово к получению Покажите код','Статус заказа · Готово к получению');
+ assert.equal(failed,'order-failed');
+ assert.equal(preparing,'order-preparing');
+ assert.equal(ready,'order-ready');
+ assert.equal(screenStatesCompatible(failed,preparing),false);
+ assert.equal(screenStatesCompatible(preparing,ready),false);
+ assert.equal(screenStatesCompatible(failed,null),false,'unknown result cannot confirm an error screen');
+ assert.equal(screenStatesCompatible(failed,failed),true);
+ assert.equal(suitableSourceCandidate({score:99,visualScore:99,textScore:.5,referenceState:failed,captureState:preparing}),false);
 });
 test('source search shows only visually and semantically plausible screens',()=>{
  assert.equal(suitableSourceCandidate({score:89,visualScore:80,textScore:.2,referenceState:'orders',captureState:'orders'}),true);

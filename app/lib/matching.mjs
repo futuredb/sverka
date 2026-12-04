@@ -25,15 +25,30 @@ export function pairConfidence({score,visualScore,textScore,source,sameName,name
  return strict?'strong':candidate?'candidate':null;
 }
 
+const orderStatusPatterns=[
+ ['order-failed',/не удалось\s+(?:создать|оформить|оплатить|отправить)\s+заказ|ошибка\s+(?:при\s+)?(?:создании|оформлении|оплате)\s+заказа|заказ\s+не\s+(?:создан|оформлен|оплачен)|(?:order|payment)\s+(?:failed|error)/i],
+ ['order-preparing',/готовим\s+(?:ваш\s+)?заказ|заказ\s+готовится|(?:preparing|prepping)\s+(?:your\s+)?order/i],
+ ['order-ready',/готов(?:о|ый)?\s+к\s+(?:получению|выдаче)|заказ\s+готов\s+к\s+(?:получению|выдаче)|ready\s+for\s+pickup/i],
+ ['order-completed',/заказ\s+(?:выдан|получен|заверш[её]н)|order\s+completed/i],
+ ['order-placed',/заказ\s+(?:создан|принят|оформлен)|order\s+(?:placed|confirmed)/i]
+];
+function orderStatus(value){
+ if(/мои\s+заказы|история\s+заказов|my\s+orders|order\s+history/i.test(value))return 'orders';
+ const states=orderStatusPatterns.filter(([,pattern])=>pattern.test(value)).map(([state])=>state);
+ return states.length===1?states[0]:states.length>1?'orders':null;
+}
+
 export function screenState(text,name=''){
  const value=String(text||'').toLowerCase();
  if(/выберите точку|смена версии|вариант приложения|choose (?:a )?(?:store|location)/.test(value))return 'location';
+ const visibleOrder=orderStatus(value);if(visibleOrder)return visibleOrder;
  if(/товары в корзине|способ оплаты|забрать на месте|order total|your cart/.test(value))return 'cart';
- if(/код получения|готов к выдаче|готово к получению|по вопросам оплаты заказов|order history|order status/.test(value))return 'orders';
+ if(/код получения|по вопросам оплаты заказов|order status/.test(value))return 'orders';
  if(/информация о товаре|на 100 грамм|ккал|углеводы|product information|nutrition/.test(value))return 'product';
  if(/поиск в|подобрали для вас|начать заново|search results/.test(value))return 'search';
  if(/для вас|рекомендуем попробовать|featured products/.test(value))return 'catalog';
  const title=String(name||'').toLowerCase();
+ const namedOrder=orderStatus(title);if(namedOrder)return namedOrder;
  if(/выбор точки|сменить.*точк|choose (?:a )?(?:store|location)/.test(title))return 'location';
  if(/карточка товара|product details?/.test(title))return 'product';
  if(/экран поиска|поиск|search/.test(title))return 'search';
@@ -43,8 +58,14 @@ export function screenState(text,name=''){
  return null;
 }
 
+export function screenStatesCompatible(referenceState,captureState){
+ const specific=state=>String(state||'').startsWith('order-');
+ if(specific(referenceState)||specific(captureState))return !!referenceState&&referenceState===captureState;
+ return !referenceState||!captureState||referenceState===captureState;
+}
+
 export function suitableSourceCandidate({score,visualScore,textScore,referenceState,captureState,allowVisualOnly=false}){
- if(referenceState&&captureState&&referenceState!==captureState)return false;
+ if(!screenStatesCompatible(referenceState,captureState))return false;
  if(referenceState&&captureState&&referenceState===captureState&&score>=68&&visualScore>=60)return true;
  return score>=77&&visualScore>=73&&textScore>=.08||allowVisualOnly&&score>=86&&visualScore>=88;
 }
