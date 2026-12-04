@@ -25,10 +25,24 @@ const contentDifferences=items=>{if(!Array.isArray(items)||items.length>100)thro
 function clearReview(frame){frame.findings=[];frame.dataDifferences=[];frame.agentReviewedAt=null;frame.reviewConclusion=null;frame.reviewSummary=null;frame.reportId=null;frame.auditFingerprint=null;frame.auditMode=null;}
 function clearPair(frame,status='unmatched'){clearReview(frame);frame.referenceId=null;frame.status=status;frame.matchedAutomatically=false;frame.matchScore=null;}
 function mergeReviewItems(oldItems,proposed){const previous=new Map(oldItems.map(x=>[x.sourceKey,x])),used=new Set();return proposed.map(x=>{const old=previous.get(x.sourceKey)||oldItems.find(item=>!used.has(item.id)&&sameReviewEvidence(item,x));if(!old)return x;used.add(old.id);return {...x,id:old.id,title:old.title,description:old.description,status:old.status};});}
+async function similarDesignGroups(references,states,assets){
+ const samples=await Promise.all(references.map(async reference=>{try{return await sharp(path.join(assets,reference.filename)).resize(40,72,{fit:'fill'}).removeAlpha().raw().toBuffer();}catch{return null;}}));
+ const parent=references.map((_,index)=>index),root=index=>{while(parent[index]!==index)index=parent[index];return index;};
+ for(let left=0;left<references.length;left++)for(let right=left+1;right<references.length;right++){
+  const a=references[left],b=references[right],x=samples[left],y=samples[right];
+  if(!x||!y||x.length!==y.length||String(a.name||'').trim().toLowerCase()!==String(b.name||'').trim().toLowerCase())continue;
+  if(states[left]&&states[right]&&states[left]!==states[right])continue;
+  if(Math.abs((a.width||0)-(b.width||0))>8||Math.abs((a.height||0)-(b.height||0))>24)continue;
+  let difference=0;for(let pixel=0;pixel<x.length;pixel++)difference+=Math.abs(x[pixel]-y[pixel]);
+  if(difference/x.length/255<=0.003)parent[root(right)]=root(left);
+ }
+ const groups=new Map();for(let index=0;index<references.length;index++){const key=root(index);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(references[index].id);}
+ return [...groups.values()].filter(group=>group.length>1);
+}
 
 export class StudioStore{
  constructor({dataDir,db,saveDb}){this.dataDir=dataDir;this.assets=path.join(dataDir,'assets');this.db=db;this.saveDb=saveDb;this.file=path.join(dataDir,'studio.json');this.reportsDir=path.join(dataDir,'studio-reports');this.videosDir=path.join(dataDir,'videos');this.projects=[];this.write=Promise.resolve();}
- async init(){await Promise.all([fs.mkdir(this.reportsDir,{recursive:true}),fs.mkdir(this.videosDir,{recursive:true})]);try{const saved=JSON.parse(await fs.readFile(this.file,'utf8'));this.projects=saved.projects||[];this.agentConfig=saved.agentConfig||{provider:'codex',configuredAt:null,allowTransfer:false};let upgraded=false;for(const project of this.projects)if(upgradeReviewDescriptions(project))upgraded=true;if(upgraded)await this.save();}catch(e){if(e.code!=='ENOENT')throw e;this.agentConfig={provider:'codex',configuredAt:null,allowTransfer:false};}for(const project of this.projects){if(project.matchingVersion===5||!project.referenceIds?.length||!project.frames?.length)continue;try{await this.suggest(project.id);}catch(e){console.warn(`Не удалось подобрать пары для проекта ${project.id}: ${e.message}`);}}return this;}
+ async init(){await Promise.all([fs.mkdir(this.reportsDir,{recursive:true}),fs.mkdir(this.videosDir,{recursive:true})]);try{const saved=JSON.parse(await fs.readFile(this.file,'utf8'));this.projects=saved.projects||[];this.agentConfig=saved.agentConfig||{provider:'codex',configuredAt:null,allowTransfer:false};let upgraded=false;for(const project of this.projects)if(upgradeReviewDescriptions(project))upgraded=true;if(upgraded)await this.save();}catch(e){if(e.code!=='ENOENT')throw e;this.agentConfig={provider:'codex',configuredAt:null,allowTransfer:false};}for(const project of this.projects){if(project.matchingVersion===6||!project.referenceIds?.length||!project.frames?.length)continue;try{await this.suggest(project.id);}catch(e){console.warn(`Не удалось подобрать пары для проекта ${project.id}: ${e.message}`);}}return this;}
  save(){const snapshot=JSON.stringify({version:2,projects:this.projects,agentConfig:this.agentConfig},null,2);this.write=this.write.then(()=>fs.writeFile(this.file+'.tmp',snapshot).then(()=>fs.rename(this.file+'.tmp',this.file)));return this.write;}
  get(id){const p=this.projects.find(x=>x.id===id);if(!p)throw Error('Проект не найден');return p;}
  snapshot(){return {projects:this.projects,agent:this.agentConfig};}
@@ -43,6 +57,7 @@ export class StudioStore{
    p.referenceIds=p.referenceIds.filter(x=>x!==imageId);
    p.hiddenReferenceIds=(p.hiddenReferenceIds||[]).filter(x=>x!==imageId);
    p.manualFindings=(p.manualFindings||[]).filter(x=>x.targetKind!=='reference'||x.imageId!==imageId);
+   p.frames=p.frames.filter(f=>!(f.sharedCapture&&f.referenceId===imageId));
    for(const f of p.frames){
     if(f.referenceId===imageId){clearPair(f);affected=true;}
     f.suggestions=(f.suggestions||[]).filter(x=>x.referenceId!==imageId);
@@ -105,8 +120,7 @@ export class StudioStore{
   const p=this.get(id),db=this.db();
   if(!p.referenceIds.includes(referenceId))throw Error('Дизайн не добавлен в проект');
   const capture=db.captures.find(x=>x.id===captureId);if(!capture)throw Error('Скрин не найден');
-  const paired=p.frames.find(f=>f.referenceId===referenceId),source=p.frames.find(f=>f.captureId===captureId);
-  if(source?.referenceId&&source.referenceId!==referenceId)throw Error('Этот скрин уже подтверждён с другим дизайном');
+  const paired=p.frames.find(f=>f.referenceId===referenceId),source=p.frames.find(f=>f.captureId===captureId&&!f.referenceId);
   if(paired?.captureId===captureId)return paired;
   if(!p.captureIds.includes(captureId))p.captureIds.push(captureId);
   p.hiddenCaptureIds=(p.hiddenCaptureIds||[]).filter(x=>x!==captureId);
@@ -170,21 +184,25 @@ export class StudioStore{
  async suggest(id){
   const p=this.get(id),db=this.db(),previousPairs=new Map(p.frames.map(f=>[f.id,f.referenceId])),allRefs=p.referenceIds.map(i=>db.references.find(x=>x.id===i)).filter(Boolean);
   if(!allRefs.length)throw Error('Сначала добавьте макеты');
+  p.frames=p.frames.filter(f=>!(f.sharedCapture&&f.matchedAutomatically&&!f.agentReviewedAt));
   const refs=allRefs.filter(r=>!p.hiddenReferenceIds?.includes(r.id));
   const available=p.frames.filter(f=>f.status!=='skipped'&&!p.hiddenCaptureIds?.includes(f.captureId)&&db.captures.some(c=>c.id===f.captureId));
   const locked=available.filter(f=>f.status==='confirmed'&&f.referenceId&&(!f.matchedAutomatically||f.agentReviewedAt));
   const usedRefs=new Set(locked.map(f=>f.referenceId)),usedFrames=new Set(locked.map(f=>f.id));
   for(const f of available)if(f.matchedAutomatically&&!f.agentReviewedAt)clearPair(f);
-  const choices=available.filter(f=>!usedFrames.has(f.id)),referenceChoices=new Map(refs.map(r=>[r.id,[]])),config=options({allowPartialHeight:true});
+  const choices=available.filter(f=>!usedFrames.has(f.id)&&!f.sharedCapture),referenceChoices=new Map(refs.map(r=>[r.id,[]])),config=options({allowPartialHeight:true});
   const captures=choices.map(f=>db.captures.find(c=>c.id===f.captureId));
   const paths=[...refs.map(r=>path.join(this.assets,r.filename)),...captures.map(c=>path.join(this.assets,c.filename))];
   const recognized=await recognizeScreens(paths),similarity=textSimilarities(recognized),states=recognized.map((text,index)=>{const item=index<refs.length?refs[index]:captures[index-refs.length];return screenState(text,item.name,item);});
+  const similarGroups=await similarDesignGroups(refs,states,this.assets);
+  p.similarReferences=Object.fromEntries(similarGroups.flatMap(group=>group.slice(1).map(referenceId=>[referenceId,{referenceId:group[0],count:group.length}])));
   const referencePaths=refs.map(r=>({...r,path:path.join(this.assets,r.filename)})),edges=[];
   for(const [captureIndex,f] of choices.entries()){
    const capture=captures[captureIndex],matches=await rank(referencePaths,{...capture,path:path.join(this.assets,capture.filename)},config,{limit:refs.length});
    const scored=matches.filter(match=>{
-    const referenceIndex=refs.findIndex(r=>r.id===match.id);
-    return !f.rejectedReferenceIds?.includes(match.id)&&screenStatesCompatible(states[referenceIndex],states[refs.length+captureIndex]);
+    const referenceIndex=refs.findIndex(r=>r.id===match.id),reference=refs[referenceIndex],referenceState=states[referenceIndex],captureState=states[refs.length+captureIndex];
+    const genericOrderDesign=referenceState==='orders'&&/^статус заказа$/i.test(String(reference.name||'').trim())&&['order-preparing','order-ready','order-placed','order-completed'].includes(captureState)&&match.visualScore>=75;
+    return !f.rejectedReferenceIds?.includes(match.id)&&(screenStatesCompatible(referenceState,captureState)||genericOrderDesign);
    }).map(match=>{
     const referenceIndex=refs.findIndex(r=>r.id===match.id),reference=refs[referenceIndex],textScore=similarity[referenceIndex]?.[refs.length+captureIndex]||0;
     const referenceState=states[referenceIndex],captureState=states[refs.length+captureIndex];
@@ -206,8 +224,16 @@ export class StudioStore{
    usedRefs.add(edge.referenceId);usedFrames.add(f.id);
   }
   for(const f of choices)if(!usedFrames.has(f.id)){f.referenceId=null;f.status=f.suggestions.length?'suggested':'unmatched';f.matchedAutomatically=false;f.matchScore=f.suggestions[0]?.score??null;}
+  for(const group of similarGroups){
+   const source=p.frames.find(f=>f.status==='confirmed'&&group.includes(f.referenceId)&&!p.hiddenCaptureIds?.includes(f.captureId));
+   if(!source)continue;
+   for(const referenceId of group){
+    if(p.frames.some(f=>f.referenceId===referenceId)||p.frames.some(f=>f.captureId===source.captureId&&f.rejectedReferenceIds?.includes(referenceId)))continue;
+    p.frames.push({id:randomUUID(),captureId:source.captureId,timecode:source.timecode||'',status:'confirmed',referenceId,suggestions:[],findings:[],agentReviewedAt:null,matchedAutomatically:true,matchScore:source.matchScore,sharedCapture:true});
+   }
+  }
   if(p.frames.some(f=>previousPairs.get(f.id)!==f.referenceId))p.reviewPreparedAt=null;
-  p.matchingVersion=5;p.updatedAt=stamp();await this.save();return p;
+  p.matchingVersion=6;p.updatedAt=stamp();await this.save();return p;
  }
  async uploadVideo(id,req,{filename,width}){const p=this.get(id),w=Math.round(Number(width)||393);if(w<240||w>2560)throw Error('Ширина должна быть от 240 до 2560 px');const ext=path.extname(String(filename||'')).toLowerCase();if(!['.mp4','.mov','.webm','.m4v'].includes(ext))throw Error('Поддерживаются MP4, MOV, WebM и M4V');const videoId=randomUUID(),target=path.join(this.videosDir,videoId+ext);let size=0;const handle=await fs.open(target,'w');try{for await(const chunk of req){size+=chunk.length;if(size>250*1024*1024)throw Error('Видео больше 250 МБ');await handle.write(chunk);}if(size<1024)throw Error('Видео пустое');}catch(e){await handle.close();await fs.rm(target,{force:true});throw e;}await handle.close();
   const meta=JSON.parse((await exec('ffprobe',['-v','error','-select_streams','v:0','-show_entries','stream=width,height,duration:format=duration','-of','json',target],{timeout:15000})).stdout);const duration=Number(meta.format?.duration||meta.streams?.[0]?.duration);if(!Number.isFinite(duration)||duration<=0||duration>1800)throw Error('Нужна запись длительностью до 30 минут');

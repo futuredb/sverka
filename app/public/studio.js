@@ -118,7 +118,9 @@ function renderFrames(){
   const row=node('div',undefined,`frame-row-shell${active?' active':''}${confirmed?' confirmed':''}${hidden?' skipped':''}`),select=node('button',undefined,'frame-row');select.type='button';
   const img=node('img');img.src=r.image;img.alt='';
   const info=node('span');info.append(node('strong',`${String(index+1).padStart(2,'0')} · ${r.name}`),node('small',c?.name||'Реализация не выбрана'),node('em',hidden?'Макет скрыт · исключён из отчёта':confirmed?'Пара подтверждена':rejected?'Пара отклонена':c?'Есть кандидат':'Пара не найдена'));
+  const similar=p.similarReferences?.[r.id];if(similar)info.append(node('small',`Похож на пару №${String(p.referenceIds.indexOf(similar.referenceId)+1).padStart(2,'0')}`,'frame-similar'));
   select.append(img,info);select.onclick=()=>{selectionKind='reference';selectedReferenceId=r.id;selectedCaptureId=null;frameId=f?.id||null;renderFrames();};row.append(select);
+  if(similar&&!hidden){const suggestion=node('button','Скрыть','frame-similar-hide');suggestion.type='button';suggestion.title='Скрыть похожий макет из аудита и отчёта';suggestion.onclick=()=>run(suggestion,async()=>{await api(`/api/studio/projects/${p.id}/reference-visibility`,{referenceId:r.id,hidden:true});await refresh();});row.append(suggestion);}
   if(active){
    const actions=node('div',undefined,'frame-row-actions'),hide=frameIcon(hidden?'Показать макет':'Скрыть макет',hidden?'eye':'eye-off'),confirm=frameIcon(confirmed?'Снять подтверждение':'Подтвердить пару','check');
    hide.onclick=()=>run(hide,async()=>{await api(`/api/studio/projects/${p.id}/reference-visibility`,{referenceId:r.id,hidden:!hidden});await refresh();});

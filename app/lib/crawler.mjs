@@ -21,6 +21,12 @@ function homeOrderStatus(text){
  }
  return states.at(-1)||null;
 }
+async function waitForHomeStatus(page){
+ try{await page.waitForFunction(()=>{
+  const lines=(document.body?.innerText||'').split(/\n/).map(line=>line.trim());
+  return lines.some(line=>/^(?:готовим|готовится|в работе|готово|готов|готов к выдаче|готово к получению|заказ создан|заказ принят|создан|заверш[её]н|выдан|preparing|ready(?: for pickup)?|order placed|completed)$/i.test(line));
+ },null,{timeout:8000});}catch(error){if(error.name!=='TimeoutError')throw error;}
+}
 export function safeAction(label,role,allowCart=false,allowTestPayment=false){
  if(paymentAction.test(label))return allowCart&&allowTestPayment;
  if(danger.test(label))return false;
@@ -170,9 +176,9 @@ export async function crawl({url,password,query,targetNames=[],existingHashes=ne
       if(outcome==='success'){const heading=await page.getByRole('heading').filter({visible:true}).first().innerText().catch(()=>'');paymentDisplayName=heading||'Результат заказа';}
       else if(outcome==='timeout')events.push({steps:steps.map(s=>s.label),message:'Результат оплаты не появился за 20 секунд; сохранено текущее состояние без повторной оплаты.'});
      }else if(activeMutation){await page.waitForTimeout(350);if(activeMutation==='order'&&orderRequestSeen){orderPlaced=true;placedInThisPath=true;}}}finally{activeMutation=null;}}
-    const captureCurrent=async(captureSteps,displayName)=>{
+    const captureCurrent=async(captureSteps,displayName,semanticStatus=null)=>{
      await page.addStyleTag({content:'*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}'});
-     const info=await inspect(page,config),buffer=await page.screenshot({animations:'disabled'}),hash=createHash('sha256').update(buffer).digest('hex');
+     const info={...await inspect(page,config),...(semanticStatus?{semanticStatus}:{})},buffer=await page.screenshot({animations:'disabled'}),hash=createHash('sha256').update(buffer).digest('hex');
      const identity=await catalog.add({url:page.url(),info:{...info,width:viewport.width,height:viewport.height},steps:captureSteps,buffer});
      const exploreKey=identity.family==='product'?`${identity.key}|${meaningfulText(info.headings?.[0]||captureSteps.at(-1)?.label||page.url())}`:identity.key;
      if(seen.has(hash)||!identity.fresh)return {fresh:false,key:identity.key,exploreKey};seen.add(hash);
@@ -185,15 +191,16 @@ export async function crawl({url,password,query,targetNames=[],existingHashes=ne
     let capturedScreen=await captureCurrent(steps,paymentDisplayName),browseSteps=steps,followedOrder=false;
     if(placedInThisPath&&!signal?.aborted){
      try{
-      const waitMs=Math.min(180000,Math.max(0,Number(config.orderStatusWaitMs??90000))),pollMs=Math.min(15000,Math.max(100,Number(config.orderStatusPollMs??5000))),followupLimit=unlimited?items.length+6:Math.max(config.maxStates,items.length+6);
-      const captureHome=async()=>{await page.goto(home,{waitUntil:'domcontentloaded',timeout:30000});await ready(page);const status=homeOrderStatus(await page.locator('body').innerText()),name=status?`Главная · ${status.label}`:'Главная после заказа';onProgress(`Съёмка главной после заказа · ${status?.label||'ожидаем статус'}`);if(items.length<followupLimit)await captureCurrent([],name);return status;};
+      const waitMs=Math.min(180000,Math.max(0,Number(config.orderStatusWaitMs??90000))),pollMs=Math.min(15000,Math.max(100,Number(config.orderStatusPollMs??5000))),followupLimit=unlimited?Infinity:Math.max(config.maxStates,items.length+8);
+      const captureHome=async()=>{await page.goto(home,{waitUntil:'domcontentloaded',timeout:30000});await ready(page);await waitForHomeStatus(page);const status=homeOrderStatus(await page.locator('body').innerText()),name=status?`Главная · ${status.label}`:'Главная после заказа';onProgress(`Съёмка главной после заказа · ${status?.label||'ожидаем статус'}`);if(items.length<followupLimit)await captureCurrent([],name,status?.key);return status;};
       let status=await captureHome(),lastStatus=status?.key||null;
       const openOrders=async()=>{const orders=page.getByRole('button',{name:/мои заказы|my orders|orders/i}).filter({visible:true}),links=page.getByRole('link',{name:/мои заказы|my orders|orders/i}).filter({visible:true}),role=await orders.count()?'button':'link',entry=role==='button'?orders:links;if(!await entry.count())return false;const label=(await entry.first().getAttribute('aria-label')||await entry.first().innerText()).trim();await entry.first().click();await ready(page);browseSteps=[{type:'click',role,label,index:0}];if(items.length<followupLimit)capturedScreen=await captureCurrent(browseSteps);return true;};
       const openOrderDetails=async()=>{const ordersUrl=page.url(),ordersSteps=browseSteps;for(const [statusKey,label] of [['ready','Готов к выдаче'],['preparing','Готовим'],['placed','Заказ создан']]){if(signal?.aborted||items.length>=followupLimit)break;const match=page.getByText(orderCardPatterns[statusKey]).filter({visible:true});if(!await match.count())continue;const beforeUrl=page.url(),beforeText=await page.locator('body').innerText(),action={type:'order-card',statusKey,label};try{await act(page,action);const detailText=await page.locator('body').innerText();if(page.url()!==beforeUrl||detailText!==beforeText){const detailStatus=homeOrderStatus(detailText),name=`Статус заказа · ${detailStatus?.label||label}`;onProgress(`Съёмка карточки заказа · ${detailStatus?.label||label}`);await captureCurrent([...ordersSteps,action],name);}}catch(error){events.push({steps:[...ordersSteps.map(s=>s.label),label],message:captureError(error,'Открытие карточки заказа').safeMessage});}finally{if(page.url()!==ordersUrl||await page.locator('body').innerText()!==beforeText){await page.goto(ordersUrl,{waitUntil:'domcontentloaded',timeout:30000});await ready(page);}}}};
       followedOrder=await openOrders();
       if(followedOrder)await openOrderDetails();
+      if(followedOrder){status=await captureHome();lastStatus=status?.key||null;}
       const deadline=Date.now()+waitMs;
-      while(!status?.terminal&&Date.now()<deadline&&items.length<followupLimit&&!signal?.aborted){await page.waitForTimeout(Math.max(0,Math.min(pollMs,deadline-Date.now())));if(signal?.aborted)break;await page.goto(home,{waitUntil:'domcontentloaded',timeout:30000});await ready(page);status=homeOrderStatus(await page.locator('body').innerText());if(status?.key!==lastStatus){lastStatus=status?.key||null;const name=status?`Главная · ${status.label}`:'Главная после заказа';onProgress(`Статус заказа на главной · ${status?.label||'обновляется'}`);await captureCurrent([],name);}}
+      while(!status?.terminal&&Date.now()<deadline&&items.length<followupLimit&&!signal?.aborted){await page.waitForTimeout(Math.max(0,Math.min(pollMs,deadline-Date.now())));if(signal?.aborted)break;status=homeOrderStatus(await page.locator('body').innerText());if(status?.key!==lastStatus){lastStatus=status?.key||null;const name=status?`Главная · ${status.label}`:'Главная после заказа';onProgress(`Статус заказа на главной · ${status?.label||'обновляется'}`);await captureCurrent([],name,status?.key);}}
       if(!status?.terminal&&waitMs>0&&!signal?.aborted){const message=Date.now()>=deadline?`Заказ ещё не готов. Сохранены найденные состояния; ожидание на главной ограничено ${Math.round(waitMs/1000)} секундами.`:'Сохранены найденные состояния заказа. Достигнут лимит снимков для этой сборки.';onProgress(message);events.push({steps:['Статус заказа'],message});}
       if(followedOrder&&!signal?.aborted){await page.goto(home,{waitUntil:'domcontentloaded',timeout:30000});await ready(page);await openOrders();if(items.length<followupLimit)await openOrderDetails();}
      }catch(error){events.push({steps:steps.map(s=>s.label),message:captureError(error,'Съёмка статуса заказа').safeMessage});}

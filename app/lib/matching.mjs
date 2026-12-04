@@ -27,8 +27,8 @@ export function pairConfidence({score,visualScore,textScore,source,sameName,name
 
 const orderStatusPatterns=[
  ['order-failed',/не удалось\s+(?:создать|оформить|оплатить|отправить)\s+заказ|ошибка\s+(?:при\s+)?(?:создании|оформлении|оплате)\s+заказа|заказ\s+не\s+(?:создан|оформлен|оплачен)|(?:order|payment)\s+(?:failed|error)/i],
- ['order-preparing',/готовим\s+(?:ваш\s+)?заказ|заказ\s+готовится|(?:preparing|prepping)\s+(?:your\s+)?order/i],
- ['order-ready',/готов(?:о|ый)?\s+к\s+(?:получению|выдаче)|заказ\s+готов\s+к\s+(?:получению|выдаче)|ready\s+for\s+pickup/i],
+ ['order-preparing',/готовим\s+(?:ваш\s+)?заказ|заказ\s+готовится|(?:preparing|prepping)\s+(?:your\s+)?order|(?:^|\n)\s*готовим\s*(?:\n|$)/i],
+ ['order-ready',/готов(?:о|ый)?\s+к\s+(?:получению|выдаче)|заказ\s+готов\s+к\s+(?:получению|выдаче)|ready\s+for\s+pickup|(?:^|\n)\s*готово\s*(?:\n|$)/i],
  ['order-completed',/заказ\s+(?:выдан|получен|заверш[её]н)|order\s+completed/i],
  ['order-placed',/заказ\s+(?:создан|принят|оформлен|в\s+обработке)|order\s+(?:placed|confirmed|processing)/i]
 ];
@@ -41,6 +41,7 @@ function orderStatus(value){
 
 export function screenState(text,name='',details={}){
  const value=String(text||'').toLowerCase();
+ if(['ready','preparing','placed','completed'].includes(details.semanticStatus))return `order-${details.semanticStatus}`;
  if(/выберите точку|смена версии|вариант приложения|choose (?:a )?(?:store|location)/.test(value))return 'location';
  const foreground=(details.textBlocks||[]).map(block=>block.text).join(' ').toLowerCase();
  const productDetail=content=>/на\s+100\s+грамм|информация\s+о\s+товаре|nutrition|ingredients/i.test(content)&&/в\s+корзину|добавить\s+в\s+корзину|add\s+to\s+cart/i.test(content);
@@ -53,6 +54,7 @@ export function screenState(text,name='',details={}){
  if(/поиск в|подобрали для вас|начать заново|search results/.test(value))return 'search';
  if(/для вас|рекомендуем попробовать|featured products/.test(value))return 'catalog';
  const title=String(name||'').toLowerCase();
+ if(/^статус заказа\s*·\s*готовим$/i.test(title))return 'order-preparing';
  const namedOrder=orderStatus(title);if(namedOrder)return namedOrder;
  if(/выбор точки|сменить.*точк|choose (?:a )?(?:store|location)/.test(title))return 'location';
  if(/карточка товара|product details?/.test(title))return 'product';

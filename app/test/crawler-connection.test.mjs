@@ -207,6 +207,24 @@ test('crawler returns home after an order and captures changing readiness there'
   assert.ok(result.items.some(x=>x.steps.includes('Статус заказа · Готов к выдаче')&&x.textBlocks.some(t=>t.text==='Готово к получению')));
  }finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
 });
+test('crawler watches a changing home indicator without resetting its timer',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-live-home-status-'));let orders=0,homeLoads=0;
+ const fixture=http.createServer((req,res)=>{
+  if(req.method==='POST'&&req.url==='/api/pay'){orders++;res.setHeader('Content-Type','application/json');return res.end('{"ok":true}');}
+  res.setHeader('Content-Type','text/html; charset=utf-8');
+  if(!orders)return res.end('<h1>Главная</h1><button onclick="fetch(\'/api/pay\',{method:\'POST\'}).then(()=>document.body.innerHTML=\'<h1>Заказ принят</h1>\')">Оплатить 50 ₽</button>');
+  homeLoads++;
+  res.end('<h1>Главная</h1><div id="indicator"></div><script>setTimeout(()=>document.querySelector("#indicator").innerHTML="Готовим<br>8381",1200);setTimeout(()=>document.querySelector("#indicator").innerHTML="Готово<br>8381",2400)</script>');
+ });
+ await new Promise(r=>fixture.listen(0,'127.0.0.1',r));
+ try{
+  const result=await crawl({url:`http://127.0.0.1:${fixture.address().port}/`,config:{width:393,height:760,maxStates:4,allowCart:true,allowTestPayment:true,orderStatusWaitMs:5000,orderStatusPollMs:200},dir});
+  assert.equal(orders,1);
+  assert.ok(result.items.some(item=>item.name==='Главная · Готовим'),'preparing indicator should be captured');
+  assert.ok(result.items.some(item=>item.name==='Главная · Готов к выдаче'),'ready indicator should be captured');
+  assert.ok(homeLoads<=2,'polling should not repeatedly reload the home page');
+ }finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
+});
 test('deep source search opens existing order cards without placing another order',async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-existing-order-detail-'));
  const fixture=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');if(req.url==='/orders')return res.end('<div>Мои заказы</div><div style="cursor:pointer" onclick="location.href=\'/orders/ready\'"><span>Вчера, 09:45 · Готов к выдаче</span><span>8381</span></div>');if(req.url==='/orders/ready')return res.end('<button aria-label="Назад">←</button><script>setTimeout(()=>document.body.innerHTML+=\'<h1>Готово к получению</h1><p>Код получения 8381</p>\',1600)</script>');res.end('<h1>Главная</h1><a href="/orders">Мои заказы</a>');});

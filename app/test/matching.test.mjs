@@ -51,6 +51,14 @@ test('order failure cannot be paired with preparation or a ready order',()=>{
  assert.equal(screenStatesCompatible(failed,failed),true);
  assert.equal(suitableSourceCandidate({score:99,visualScore:99,textScore:.5,referenceState:failed,captureState:preparing}),false);
 });
+test('short home order indicators remain distinct matching states',()=>{
+ const preparing=screenState('Для вас\nГотовим\n3 2 1 2','Главная');
+ const ready=screenState('Для вас\nГотово\n3 2 1 2','Главная');
+ assert.equal(preparing,'order-preparing');
+ assert.equal(ready,'order-ready');
+ assert.equal(screenState('Для вас','Главная',{semanticStatus:'ready'}),'order-ready');
+ assert.equal(screenStatesCompatible(preparing,ready),false);
+});
 test('a product dialog takes precedence over orders text visible behind it',()=>{
  const orders=screenState('Мои заказы Сегодня Создан Код получения В работе','История заказов');
  const product=screenState('Stars Coffee Мои заказы НОВИНКА Латте На 100 грамм ккал В корзину','Латте',{uiState:{dialogCount:1},textBlocks:[{text:'На 100 грамм'},{text:'В корзину'}]});

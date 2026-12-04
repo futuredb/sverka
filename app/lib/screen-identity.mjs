@@ -50,7 +50,7 @@ function describeScreen({url,info,steps=[]}){
  const state={family,flags};
  if(family==='cart')state.cart=cartRows(info);
  if(family==='product')state.badges=has(texts,/^(?:new|новинка|[-−]\d+%)$/i)?1:0;
- if(family==='catalog'){state.selected=cartProductsFromSteps(steps);state.scrolled=scrolled;state.order=statuses;}
+ if(family==='catalog'){state.selected=cartProductsFromSteps(steps);state.scrolled=scrolled;state.order=info.semanticStatus?[info.semanticStatus]:statuses;}
  if(family==='orders'){state.rows=(info.images||[]).filter(image=>image.width>=24&&image.height>=24).length;state.order=statuses;}
  if(family==='order-detail')state.order=statuses;
  if(family==='search')state.filters=has(texts,/фильтр|filter/i);

@@ -13,6 +13,29 @@ import {compareStudioPair} from '../lib/studio-visual.mjs';
 import {reviewControlText} from '../lib/studio-micro.mjs';
 import {concreteReviewDescription,upgradeReviewDescriptions} from '../lib/studio-review.mjs';
 
+test('near-identical designs share a matching capture and offer independent hiding',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-similar-designs-'));
+ try{
+  const assets=path.join(dir,'assets');await fs.mkdir(assets);
+  for(const file of ['design-a.png','design-b.png','capture.png'])await sharp({create:{width:393,height:852,channels:3,background:'#f9faf9'}}).png().toFile(path.join(assets,file));
+  const db={references:[{id:'a',name:'Статус заказа',filename:'design-a.png',width:393,height:852},{id:'b',name:'Статус заказа',filename:'design-b.png',width:393,height:852}],captures:[{id:'shot',name:'Статус заказа',filename:'capture.png',width:393,height:852}],reports:[]};
+  const store=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init(),project=await store.create('Похожие макеты');
+  await store.addSources(project.id,{referenceIds:['a','b'],captureIds:['shot']});
+  assert.equal(project.frames.filter(frame=>frame.status==='confirmed').length,2);
+  assert.deepEqual(new Set(project.frames.map(frame=>frame.referenceId)),new Set(['a','b']));
+  assert.deepEqual(new Set(project.frames.map(frame=>frame.captureId)),new Set(['shot']));
+  assert.equal(project.similarReferences.b.referenceId,'a');
+  await store.suggest(project.id);assert.equal(project.frames.filter(frame=>frame.status==='confirmed').length,2);
+  await store.setFrame(project.id,project.frames.find(frame=>frame.referenceId==='b').id,{referenceId:null});
+  assert.equal(project.frames.find(frame=>frame.referenceId==='b'),undefined);
+  await store.assignCaptureToReference(project.id,{referenceId:'b',captureId:'shot'});
+  assert.equal(project.frames.find(frame=>frame.referenceId==='b').captureId,'shot');
+  await store.setReferenceVisibility(project.id,{referenceId:'b',hidden:true});
+  assert.deepEqual(project.hiddenReferenceIds,['b']);
+  assert.equal(project.frames.find(frame=>frame.referenceId==='a').status,'confirmed');
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
+
 test('source search scans the original video and returns ranked previews without changing pairs',async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-source-search-test-'));
  try{
