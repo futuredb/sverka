@@ -87,6 +87,35 @@ test('unlimited collection skips quantity-only repeats but keeps different produ
  try{const result=await crawl({url:`http://127.0.0.1:${fixture.address().port}/`,config:{width:393,height:760,maxStates:0,maxDurationMs:60000,allowCart:true},dir});const home=result.items.filter(item=>new URL(item.url).pathname==='/');const paths=result.items.map(item=>new URL(item.url).pathname);assert.equal(home.length,2);assert.ok(home.some(item=>item.textBlocks.some(block=>block.text==='0')));assert.ok(home.some(item=>item.textBlocks.some(block=>block.text==='1')));for(const path of ['/tea','/coffee','/tea2','/tea3','/orders/placed','/orders/ready'])assert.ok(paths.includes(path),`missing ${path}`);}
  finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
 });
+test('website collection groups different products by interface and separates cart row counts',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-ui-states-'));
+ const photo=color=>`data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220"><rect width="220" height="220" fill="${color}"/></svg>`)}`;
+ const fixture=http.createServer((req,res)=>{
+  res.setHeader('Content-Type','text/html; charset=utf-8');
+  const product=/^\/product\/(a|b)$/.exec(req.url);
+  if(product)return res.end(`<h1>${product[1]==='a'?'Чай Жасмин':'Кофе Латте'}</h1><img width="220" height="220" src="${photo(product[1]==='a'?'red':'blue')}"><button>В корзину</button>`);
+  const cart=/^\/cart\/(one-a|one-b|two)$/.exec(req.url);
+  if(cart){const names=cart[1]==='one-b'?['Кофе Латте']:cart[1]==='two'?['Чай Жасмин','Кофе Латте']:['Чай Жасмин'];return res.end(`<h1>Заказ</h1>${names.map((name,index)=>`<article><img width="70" height="70" src="${photo(index?'blue':'red')}"><span>${name}</span><span>${index?485:465} ₽</span></article>`).join('')}<h2>Оставить чаевые</h2><button>Оплатить 465 ₽</button>`);}
+  res.end('<h1>Каталог</h1><a href="/product/a">Чай Жасмин</a><a href="/product/b">Кофе Латте</a><a href="/cart/one-a">Корзина 1</a><a href="/cart/one-b">Корзина 1 другая</a><a href="/cart/two">Корзина 2</a>');
+ });
+ await new Promise(r=>fixture.listen(0,'127.0.0.1',r));
+ try{const result=await crawl({url:`http://127.0.0.1:${fixture.address().port}/`,config:{width:393,height:760,maxStates:0,maxDurationMs:60000},dir});const products=result.items.filter(item=>item.url.includes('/product/')),carts=result.items.filter(item=>item.url.includes('/cart/'));assert.equal(products.length,1);assert.deepEqual(carts.map(item=>item.images.length).sort(),[1,2]);}
+ finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
+});
+test('one saved product detail still explores another product to reach a two-item cart',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-product-paths-'));
+ const photo='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220"><rect width="220" height="220" fill="orange"/></svg>');
+ const fixture=http.createServer((req,res)=>{
+  res.setHeader('Content-Type','text/html; charset=utf-8');
+  const product=/^\/product\/(a|b)$/.exec(req.url);
+  if(product)return res.end(`<h1>${product[1]==='a'?'Чай Жасмин':'Кофе Латте'}</h1><img width="220" height="220" src="${photo}"><button onclick="let items=JSON.parse(localStorage.getItem('items')||'[]');if(!items.includes('${product[1]}'))items.push('${product[1]}');localStorage.setItem('items',JSON.stringify(items));location.href='/cart'">В корзину</button>`);
+  if(req.url==='/cart')return res.end(`<h1>Заказ</h1><div id="items"></div><h2>Оставить чаевые</h2><a href="/product/a">Чай Жасмин</a><a href="/product/b">Кофе Латте</a><script>document.querySelector('#items').innerHTML=JSON.parse(localStorage.getItem('items')||'[]').map(id=>'<article><img width="70" height="70" src="${photo}"><span>'+id+'</span></article>').join('')</script>`);
+  res.end('<h1>Каталог</h1><a href="/product/a">Чай Жасмин</a><a href="/product/b">Кофе Латте</a>');
+ });
+ await new Promise(r=>fixture.listen(0,'127.0.0.1',r));
+ try{const result=await crawl({url:`http://127.0.0.1:${fixture.address().port}/`,config:{width:393,height:760,maxStates:0,maxDurationMs:60000,allowCart:true},dir});assert.equal(result.items.filter(item=>item.url.includes('/product/')).length,1);assert.ok(result.items.some(item=>new URL(item.url).pathname==='/cart'&&item.images.length===2),'two-item cart was not reached');}
+ finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
+});
 test('repeat crawl skips saved screens and still follows links to missing states',async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-repeat-test-'));
  const fixture=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end(req.url==='/next'?'<h1>Нужный экран</h1>':'<h1>Главная</h1><a href="/next">Нужный экран</a>');});
