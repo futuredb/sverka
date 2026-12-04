@@ -286,6 +286,9 @@ main{padding-top:46px}
 .source-option[open] .source-toggle{border-bottom:1px solid #36363b}
 .source-fields{padding:17px 20px 22px}
 .source-fields p{font-size:13px;line-height:1.5}
+.source-fields .test-order-option{display:flex;align-items:flex-start;gap:11px;margin-top:15px;color:#f2f2f2;font-weight:600;line-height:1.4;cursor:pointer}
+.source-fields .test-order-option input[type=checkbox]{flex:none;width:19px;height:19px;margin:1px 0 0;padding:0;accent-color:var(--lime)}
+.test-order-option small{display:block;margin-top:4px;color:#a5aaa5;font-size:12px;font-weight:400}
 @media(max-width:650px){.source-toggle{min-height:60px;padding:11px 14px}.source-name{font-size:16px}.source-fields{padding:14px 15px 18px}}
 @media(prefers-reduced-motion:reduce){.source-chevron{transition:none}}
 .source-card select{width:100%;background:#141416;border:1px solid #38383d;color:#f6f6f6;border-radius:13px;padding:12px 14px}.source-card select:focus{border-color:var(--lime)}.crawl-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.crawl-actions .button{flex:1 1 180px}.source-fields #site-progress{display:block;margin-top:11px;color:#b8c7a0;line-height:1.5}

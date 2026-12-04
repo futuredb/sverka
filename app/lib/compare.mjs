@@ -23,7 +23,7 @@ export function options(input={}) {
     captureTop:number('captureTop',0,0,400),captureBottom:number('captureBottom',0,0,400),
     tolerance:number('tolerance',24,0,128),maxStates:number('maxStates',8,1,24),
     variableProducts:!!input.variableProducts,ignoreImages:!!input.ignoreImages,ignoreText:!!input.ignoreText,checkText:input.checkText!==false,textAllowlist:String(input.textAllowlist||'').slice(0,5000),menuDictionary:!!input.menuDictionary,fontAliases:String(input.fontAliases??defaultFontAliases).slice(0,5000),
-    adaptViewport:input.adaptViewport!==false,allowPartialHeight:!!input.allowPartialHeight,separateText:input.separateText!==false,browserEngine:input.browserEngine||'chromium',compatibleHttps:input.compatibleHttps===true,allowCart:!!input.allowCart, pageName:String(input.pageName||'').slice(0,200) };
+    adaptViewport:input.adaptViewport!==false,allowPartialHeight:!!input.allowPartialHeight,separateText:input.separateText!==false,browserEngine:input.browserEngine||'chromium',compatibleHttps:input.compatibleHttps===true,allowCart:!!input.allowCart,allowTestPayment:input.allowTestPayment===true, pageName:String(input.pageName||'').slice(0,200) };
 }
 function cleanRect(r,w,h,top=0,inset=0){
   const left=Math.max(0,Math.round(r.x+inset)), y=Math.max(0,Math.round(r.y-top+inset));

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assignPairs,textSimilarities} from '../lib/matching.mjs';
+import {assignPairs,textSimilarities,pairConfidence,screenState} from '../lib/matching.mjs';
 
 test('global assignment resolves competing screen candidates without reusing a capture',()=>{
  const matches=assignPairs(['design-a','design-b'],['capture-x','capture-y'],[
@@ -17,4 +17,24 @@ test('screen text similarity rewards shared state labels across different charac
  const scores=textSimilarities(texts);
  assert.ok(scores[0][1]>scores[0][2]);
  assert.ok(scores[0][1]<=1);
+});
+
+test('URL screenshots can become provisional pairs despite action-based names',()=>{
+ assert.equal(pairConfidence({score:86,visualScore:81,textScore:.12,source:'url',sameName:false,nameAgreement:false}),'candidate');
+ assert.equal(pairConfidence({score:100,visualScore:100,textScore:0,source:'url',sameName:false,nameAgreement:false}),null,'flat screens without shared content need evidence');
+ const matches=assignPairs(['design-a','design-b'],['shot-a','shot-b'],[
+  {referenceId:'design-a',frameId:'shot-a',score:88,confident:true},
+  {referenceId:'design-b',frameId:'shot-a',score:87,confident:true},
+  {referenceId:'design-a',frameId:'shot-b',score:86,confident:true},
+  {referenceId:'design-b',frameId:'shot-b',score:83,confident:true}
+ ]);
+ assert.equal(matches.length,2);
+});
+test('screen state keeps a store picker separate from product and cart screens',()=>{
+ assert.equal(screenState('Выберите точку Тестовые данные Смена версии'),'location');
+ assert.equal(screenState('Информация о товаре На 100 грамм ккал'),'product');
+ assert.equal(screenState('Заказ Забрать на месте через 15 минут Способ оплаты'),'cart');
+ assert.equal(screenState('Для вас Рекомендуем попробовать'),'catalog');
+ assert.equal(screenState('','Карточка товара'),'product');
+ assert.equal(screenState('Для вас','Корзина + статус заказа'),'catalog','visible content overrides a misleading frame name');
 });

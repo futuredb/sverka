@@ -92,6 +92,34 @@ test('crawler records scroll, selected product, cart and existing order state',a
   assert.ok(result.items.some(i=>new URL(i.url).pathname==='/orders/1'));
  }finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
 });
+test('crawler follows cart and creates one order through a nonpayment checkout action',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-order-flow-'));let orders=0;
+ const fixture=http.createServer((req,res)=>{
+  if(req.method==='POST'&&req.url==='/api/cart'){res.setHeader('Content-Type','application/json');return res.end('{"ok":true}');}
+  if(req.method==='POST'&&req.url==='/api/orders'){orders++;res.setHeader('Content-Type','application/json');return res.end('{"ok":true}');}
+  res.setHeader('Content-Type','text/html; charset=utf-8');
+  if(req.url==='/product')return res.end('<h1>Кофе</h1><button onclick="fetch(\'/api/cart\',{method:\'POST\'}).then(()=>location.href=\'/cart\')">Добавить в корзину</button>');
+  if(req.url==='/cart')return res.end('<h1>Корзина</h1><button onclick="fetch(\'/api/orders\',{method:\'POST\'}).then(()=>location.href=\'/status\')">Оформить заказ</button>');
+  if(req.url==='/status')return res.end('<h1>Заказ готовится</h1>');
+  res.end('<h1>Главная</h1><a href="/product">Кофе</a>');
+ });await new Promise(r=>fixture.listen(0,'127.0.0.1',r));
+ try{const result=await crawl({url:`http://127.0.0.1:${fixture.address().port}/`,config:{width:393,height:760,maxStates:8,allowCart:true},dir});assert.equal(orders,1);assert.ok(result.items.some(x=>x.textBlocks.some(t=>t.text==='Заказ готовится')));}
+ finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
+});
+test('crawler continues from checkout to a separate order confirmation',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-confirm-order-'));let orders=0;
+ const fixture=http.createServer((req,res)=>{if(req.method==='POST'&&req.url==='/api/orders'){orders++;res.setHeader('Content-Type','application/json');return res.end('{"ok":true}');}res.setHeader('Content-Type','text/html; charset=utf-8');res.end('<h1>Корзина</h1><button onclick="document.querySelector(\'#confirm\').hidden=false">Оформить заказ</button><div id="confirm" hidden><h2>Подтверждение</h2><button onclick="fetch(\'/api/orders\',{method:\'POST\'}).then(()=>document.body.innerHTML=\'<h1>Заказ создан</h1>\')">Подтвердить заказ</button></div>');});
+ await new Promise(r=>fixture.listen(0,'127.0.0.1',r));
+ try{const result=await crawl({url:`http://127.0.0.1:${fixture.address().port}/`,config:{width:393,height:760,maxStates:5,allowCart:true},dir});assert.equal(orders,1);assert.ok(result.items.some(x=>x.steps.includes('Подтвердить заказ')&&x.textBlocks.some(t=>t.text==='Заказ создан')));}
+ finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
+});
+test('payment button requires the explicit test-order option',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-test-payment-'));let orders=0;
+ const fixture=http.createServer((req,res)=>{if(req.method==='POST'&&req.url==='/api/order'){orders++;res.setHeader('Content-Type','application/json');return res.end('{"ok":true}');}res.setHeader('Content-Type','text/html; charset=utf-8');if(req.url==='/orders')return res.end('<h1>Мои заказы</h1><p>Заказ создан</p>');res.end('<h1>Корзина</h1><button onclick="fetch(\'/api/order\',{method:\'POST\'}).then(()=>document.body.innerHTML=\'<h1>Заказ принят</h1>\')">Оплатить 50 ₽</button>'+(orders?'<button onclick="location.href=\'/orders\'">Мои заказы</button>':''));});
+ await new Promise(r=>fixture.listen(0,'127.0.0.1',r));const url=`http://127.0.0.1:${fixture.address().port}/`;
+ try{await crawl({url,config:{width:393,height:760,maxStates:3,allowCart:true},dir});assert.equal(orders,0);const result=await crawl({url,config:{width:393,height:760,maxStates:3,allowCart:true,allowTestPayment:true},dir});assert.equal(orders,1);assert.ok(result.items.some(x=>x.textBlocks.some(t=>t.text==='Заказ принят')));assert.ok(result.items.some(x=>x.steps.includes('Мои заказы')&&x.textBlocks.some(t=>t.text==='Заказ создан')));}
+ finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
+});
 test('crawler scrolls an inner mobile content panel',async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-inner-scroll-'));
  const fixture=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end('<main style="height:620px;overflow-y:auto"><h1>Верх</h1><div style="height:900px"></div><h2>Нижний раздел</h2></main>');});

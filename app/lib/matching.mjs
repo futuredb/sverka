@@ -16,6 +16,33 @@ export function textSimilarities(texts){
  }));
 }
 
+export function pairConfidence({score,visualScore,textScore,source,sameName,nameAgreement}){
+ const strong=(score>=82&&((textScore>=.18&&visualScore>=74)||visualScore>=89||(sameName&&visualScore>=65)))||(score>=78&&textScore>=.5&&visualScore>=60);
+ const strict=strong&&(source!=='url'||((nameAgreement&&score>=90&&visualScore>=80)||(sameName&&visualScore>=75)||(visualScore>=96&&textScore>=.5)));
+ // A visible shared screen is useful even when a URL crawl named its action
+ // rather than the resulting state. The global assignment resolves conflicts.
+ const candidate=score>=80&&visualScore>=74&&textScore>=.01;
+ return strict?'strong':candidate?'candidate':null;
+}
+
+export function screenState(text,name=''){
+ const value=String(text||'').toLowerCase();
+ if(/выберите точку|смена версии|вариант приложения|choose (?:a )?(?:store|location)/.test(value))return 'location';
+ if(/товары в корзине|способ оплаты|забрать на месте|order total|your cart/.test(value))return 'cart';
+ if(/код получения|готов к выдаче|по вопросам оплаты заказов|order history|order status/.test(value))return 'orders';
+ if(/информация о товаре|на 100 грамм|ккал|углеводы|product information|nutrition/.test(value))return 'product';
+ if(/поиск в|подобрали для вас|начать заново|search results/.test(value))return 'search';
+ if(/для вас|рекомендуем попробовать|featured products/.test(value))return 'catalog';
+ const title=String(name||'').toLowerCase();
+ if(/выбор точки|сменить.*точк|choose (?:a )?(?:store|location)/.test(title))return 'location';
+ if(/карточка товара|product details?/.test(title))return 'product';
+ if(/экран поиска|поиск|search/.test(title))return 'search';
+ if(/корзина|checkout|cart/.test(title))return 'cart';
+ if(/мои заказы|статус заказа|orders/.test(title))return 'orders';
+ if(/главная|добавление товара|скролл|каталог|catalog/.test(title))return 'catalog';
+ return null;
+}
+
 export function assignPairs(referenceIds,frameIds,edges){
  if(!referenceIds.length||!frameIds.length)return [];
  const width=frameIds.length+referenceIds.length,rows=referenceIds.length;
