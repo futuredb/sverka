@@ -63,6 +63,13 @@ test('crawler exposes each capture before completion and keeps it when stopped',
   assert.ok((await fs.stat(path.join(dir,seen[0].filename))).size>0);
  }finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
 });
+test('unlimited website collection continues beyond 24 unique screens',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-over-24-')),controller=new AbortController(),seen=[];
+ const fixture=http.createServer((req,res)=>{const pathname=new URL(req.url,'http://localhost').pathname,depth=pathname.split('/').filter(Boolean).length;res.setHeader('Content-Type','text/html; charset=utf-8');res.end(`<h1>Экран ${pathname}</h1>${depth<3?[['a','Каталог'],['b','Мои заказы'],['c','Поиск']].map(([segment,label])=>`<a href="${pathname.replace(/\/$/,'')}/${segment}">${label}</a>`).join(''):''}`);});
+ await new Promise(r=>fixture.listen(0,'127.0.0.1',r));
+ try{const result=await crawl({url:`http://127.0.0.1:${fixture.address().port}/`,config:{width:393,height:760,maxStates:0,maxDurationMs:120000},dir,signal:controller.signal,onItem:async item=>{seen.push(item);if(seen.length===26)controller.abort();}});assert.equal(seen.length,26);assert.equal(result.items.length,26);assert.equal(result.stopped,true);}
+ finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
+});
 test('repeat crawl skips saved screens and still follows links to missing states',async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-repeat-test-'));
  const fixture=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end(req.url==='/next'?'<h1>Нужный экран</h1>':'<h1>Главная</h1><a href="/next">Нужный экран</a>');});

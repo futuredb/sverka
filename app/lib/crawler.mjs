@@ -137,7 +137,10 @@ export async function crawl({url,password,query,targetNames=[],existingHashes=ne
   context.on('request',request=>{if(activeMutation==='order'&&!['GET','HEAD','OPTIONS'].includes(request.method()))orderRequestSeen=true;});
   await context.route('**/*',async route=>{const req=route.request(),u=new URL(req.url());if(req.isNavigationRequest()&&u.origin!==origin){blocked.push('Внешний переход');return route.abort();}if(!['GET','HEAD','OPTIONS'].includes(req.method())){const paymentPath=/pay|payment|charge|transaction/i.test(u.pathname),destructive=/delete|logout|удал/i.test(u.pathname)||req.method()==='DELETE';if(u.origin!==origin||destructive||paymentPath&&!(config.allowTestPayment&&activeMutation==='payment')||!config.allowCart||!activeMutation){blocked.push('Запрос изменения данных заблокирован');return route.abort();}}return route.fallback();});
   const queue=replayScenarios?replayScenarios.map(s=>s.steps):[replayActions||[]],seen=new Set(),paths=new Set(),previousPaths=new Set(visitedPaths.filter(Array.isArray).map(steps=>JSON.stringify(steps)));let attempts=0;
-  while(queue.length&&items.length<config.maxStates&&attempts<config.maxStates*(config.deepSearch?12:6)&&!signal?.aborted){
+  // Zero means collect until traversal ends. Bound exploratory work by time and
+  // attempts so cyclic or highly dynamic sites cannot run indefinitely.
+  const unlimited=config.maxStates===0,maxScreens=unlimited?Infinity:config.maxStates,maxAttempts=unlimited?480:config.maxStates*(config.deepSearch?12:6),deadline=unlimited?Date.now()+Math.min(30*60*1000,Math.max(10000,Number(config.maxDurationMs)||12*60*1000)):Infinity;
+  while(queue.length&&items.length<maxScreens&&attempts<maxAttempts&&Date.now()<deadline&&!signal?.aborted){
    const steps=queue.shift();attempts++;stage='Съёмка экранов';onProgress(`Снято экранов: ${items.length}. Исследование: ${steps.at(-1)?.label||'начальная страница'}`);
    if(orderPlaced&&steps.some(step=>orderAction.test(step.label||'')||paymentAction.test(step.label||'')))continue;
    let captured=false;try{
@@ -158,7 +161,7 @@ export async function crawl({url,password,query,targetNames=[],existingHashes=ne
     const fresh=await captureCurrent(steps);let browseSteps=steps,followedOrder=false;
     if(placedInThisPath&&!signal?.aborted){
      try{
-      const waitMs=Math.min(180000,Math.max(0,Number(config.orderStatusWaitMs??90000))),pollMs=Math.min(15000,Math.max(100,Number(config.orderStatusPollMs??5000))),followupLimit=Math.max(config.maxStates,items.length+6);
+      const waitMs=Math.min(180000,Math.max(0,Number(config.orderStatusWaitMs??90000))),pollMs=Math.min(15000,Math.max(100,Number(config.orderStatusPollMs??5000))),followupLimit=unlimited?items.length+6:Math.max(config.maxStates,items.length+6);
       const captureHome=async()=>{await page.goto(home,{waitUntil:'domcontentloaded',timeout:30000});await ready(page);const status=homeOrderStatus(await page.locator('body').innerText()),name=status?`Главная · ${status.label}`:'Главная после заказа';onProgress(`Съёмка главной после заказа · ${status?.label||'ожидаем статус'}`);if(items.length<followupLimit)await captureCurrent([],name);return status;};
       let status=await captureHome(),lastStatus=status?.key||null;
       const openOrders=async()=>{const orders=page.getByRole('button',{name:/мои заказы|my orders|orders/i}).filter({visible:true}),links=page.getByRole('link',{name:/мои заказы|my orders|orders/i}).filter({visible:true}),role=await orders.count()?'button':'link',entry=role==='button'?orders:links;if(!await entry.count())return false;const label=(await entry.first().getAttribute('aria-label')||await entry.first().innerText()).trim();await entry.first().click();await ready(page);browseSteps=[{type:'click',role,label,index:0}];if(items.length<followupLimit)await captureCurrent(browseSteps);return true;};
@@ -176,6 +179,7 @@ export async function crawl({url,password,query,targetNames=[],existingHashes=ne
    }catch(error){if(signal?.aborted)break;if(captured)throw error;events.push({steps:steps.map(s=>s.label),message:captureError(error,'Переход').safeMessage});}
   }
   if(!items.length&&!signal?.aborted&&!existingHashes.size)throw new Error('Не удалось получить ни одного экрана');
-  return {items,events,blocked:[...new Set(blocked)],limited:queue.length>0,attempts,browserEngine:engine,transport:config.compatibleHttps?'compatible-https':'standard',stopped:!!signal?.aborted};
+  const limitReason=queue.length?(Date.now()>=deadline?'time':attempts>=maxAttempts?'attempts':items.length>=maxScreens?'screens':null):null;
+  return {items,events,blocked:[...new Set(blocked)],limited:queue.length>0,limitReason,attempts,browserEngine:engine,transport:config.compatibleHttps?'compatible-https':'standard',stopped:!!signal?.aborted};
  }catch(error){if(signal?.aborted)return {items,events,blocked:[...new Set(blocked)],limited:true,browserEngine:engine,transport:config.compatibleHttps?'compatible-https':'standard',stopped:true};if(/Авторизация|кнопку входа|ни одного экрана/.test(error.message)){error.network=network;throw error;}const failure=captureError(error,stage);failure.network=network;throw failure;}finally{signal?.removeEventListener('abort',abort);await browser.close().catch(()=>{});}
 }
