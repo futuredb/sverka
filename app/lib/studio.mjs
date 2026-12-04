@@ -42,7 +42,7 @@ async function similarDesignGroups(references,states,assets){
 
 export class StudioStore{
  constructor({dataDir,db,saveDb}){this.dataDir=dataDir;this.assets=path.join(dataDir,'assets');this.db=db;this.saveDb=saveDb;this.file=path.join(dataDir,'studio.json');this.reportsDir=path.join(dataDir,'studio-reports');this.videosDir=path.join(dataDir,'videos');this.projects=[];this.write=Promise.resolve();}
- async init(){await Promise.all([fs.mkdir(this.reportsDir,{recursive:true}),fs.mkdir(this.videosDir,{recursive:true})]);try{const saved=JSON.parse(await fs.readFile(this.file,'utf8'));this.projects=saved.projects||[];this.agentConfig=saved.agentConfig||{provider:'codex',configuredAt:null,allowTransfer:false};let upgraded=false;for(const project of this.projects)if(upgradeReviewDescriptions(project))upgraded=true;if(upgraded)await this.save();}catch(e){if(e.code!=='ENOENT')throw e;this.agentConfig={provider:'codex',configuredAt:null,allowTransfer:false};}for(const project of this.projects){if(project.matchingVersion===6||!project.referenceIds?.length||!project.frames?.length)continue;try{await this.suggest(project.id);}catch(e){console.warn(`Не удалось подобрать пары для проекта ${project.id}: ${e.message}`);}}return this;}
+ async init(){await Promise.all([fs.mkdir(this.reportsDir,{recursive:true}),fs.mkdir(this.videosDir,{recursive:true})]);try{const saved=JSON.parse(await fs.readFile(this.file,'utf8'));this.projects=saved.projects||[];this.agentConfig=saved.agentConfig||{provider:'codex',configuredAt:null,allowTransfer:false};let upgraded=false;for(const project of this.projects)if(upgradeReviewDescriptions(project))upgraded=true;if(upgraded)await this.save();}catch(e){if(e.code!=='ENOENT')throw e;this.agentConfig={provider:'codex',configuredAt:null,allowTransfer:false};}for(const project of this.projects){if(project.matchingVersion===7||!project.referenceIds?.length||!project.frames?.length)continue;try{await this.suggest(project.id);}catch(e){console.warn(`Не удалось подобрать пары для проекта ${project.id}: ${e.message}`);}}return this;}
  save(){const snapshot=JSON.stringify({version:2,projects:this.projects,agentConfig:this.agentConfig},null,2);this.write=this.write.then(()=>fs.writeFile(this.file+'.tmp',snapshot).then(()=>fs.rename(this.file+'.tmp',this.file)));return this.write;}
  get(id){const p=this.projects.find(x=>x.id===id);if(!p)throw Error('Проект не найден');return p;}
  snapshot(){return {projects:this.projects,agent:this.agentConfig};}
@@ -225,15 +225,17 @@ export class StudioStore{
   }
   for(const f of choices)if(!usedFrames.has(f.id)){f.referenceId=null;f.status=f.suggestions.length?'suggested':'unmatched';f.matchedAutomatically=false;f.matchScore=f.suggestions[0]?.score??null;}
   for(const group of similarGroups){
-   const source=p.frames.find(f=>f.status==='confirmed'&&group.includes(f.referenceId)&&!p.hiddenCaptureIds?.includes(f.captureId));
+   const source=p.frames.filter(f=>f.status==='confirmed'&&group.includes(f.referenceId)&&!p.hiddenCaptureIds?.includes(f.captureId)).sort((left,right)=>Number(!!right.agentReviewedAt||!right.matchedAutomatically)-Number(!!left.agentReviewedAt||!left.matchedAutomatically)||(right.matchScore||0)-(left.matchScore||0))[0];
    if(!source)continue;
    for(const referenceId of group){
-    if(p.frames.some(f=>f.referenceId===referenceId)||p.frames.some(f=>f.captureId===source.captureId&&f.rejectedReferenceIds?.includes(referenceId)))continue;
+    const current=p.frames.find(f=>f.referenceId===referenceId);
+    if(current){if(current.captureId===source.captureId||!current.matchedAutomatically||current.agentReviewedAt)continue;clearPair(current);}
+    if(p.frames.some(f=>f.captureId===source.captureId&&f.rejectedReferenceIds?.includes(referenceId)))continue;
     p.frames.push({id:randomUUID(),captureId:source.captureId,timecode:source.timecode||'',status:'confirmed',referenceId,suggestions:[],findings:[],agentReviewedAt:null,matchedAutomatically:true,matchScore:source.matchScore,sharedCapture:true});
    }
   }
   if(p.frames.some(f=>previousPairs.get(f.id)!==f.referenceId))p.reviewPreparedAt=null;
-  p.matchingVersion=6;p.updatedAt=stamp();await this.save();return p;
+  p.matchingVersion=7;p.updatedAt=stamp();await this.save();return p;
  }
  async uploadVideo(id,req,{filename,width}){const p=this.get(id),w=Math.round(Number(width)||393);if(w<240||w>2560)throw Error('Ширина должна быть от 240 до 2560 px');const ext=path.extname(String(filename||'')).toLowerCase();if(!['.mp4','.mov','.webm','.m4v'].includes(ext))throw Error('Поддерживаются MP4, MOV, WebM и M4V');const videoId=randomUUID(),target=path.join(this.videosDir,videoId+ext);let size=0;const handle=await fs.open(target,'w');try{for await(const chunk of req){size+=chunk.length;if(size>250*1024*1024)throw Error('Видео больше 250 МБ');await handle.write(chunk);}if(size<1024)throw Error('Видео пустое');}catch(e){await handle.close();await fs.rm(target,{force:true});throw e;}await handle.close();
   const meta=JSON.parse((await exec('ffprobe',['-v','error','-select_streams','v:0','-show_entries','stream=width,height,duration:format=duration','-of','json',target],{timeout:15000})).stdout);const duration=Number(meta.format?.duration||meta.streams?.[0]?.duration);if(!Number.isFinite(duration)||duration<=0||duration>1800)throw Error('Нужна запись длительностью до 30 минут');

@@ -35,6 +35,19 @@ test('near-identical designs share a matching capture and offer independent hidi
   assert.equal(project.frames.find(frame=>frame.referenceId==='a').status,'confirmed');
  }finally{await fs.rm(dir,{recursive:true,force:true});}
 });
+test('a duplicate design does not keep a weaker automatic capture',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-duplicate-capture-'));
+ try{
+  const assets=path.join(dir,'assets');await fs.mkdir(assets);
+  for(const file of ['a.png','b.png','good.png','other.png'])await sharp({create:{width:393,height:852,channels:3,background:'#fafafa'}}).png().toFile(path.join(assets,file));
+  const db={references:[{id:'a',name:'Статус заказа',filename:'a.png',width:393,height:852},{id:'b',name:'Статус заказа',filename:'b.png',width:393,height:852}],captures:[{id:'good',name:'Статус заказа',filename:'good.png',width:393,height:852},{id:'other',name:'Статус заказа',filename:'other.png',width:393,height:852}],reports:[]};
+  const store=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init(),project=await store.create('Дубли');
+  await store.addSources(project.id,{referenceIds:['a','b'],captureIds:['good','other']});
+  assert.equal(new Set(project.frames.filter(frame=>frame.status==='confirmed').map(frame=>frame.captureId)).size,1);
+  assert.deepEqual(new Set(project.frames.filter(frame=>frame.status==='confirmed').map(frame=>frame.referenceId)),new Set(['a','b']));
+  assert.equal(project.frames.filter(frame=>frame.status==='confirmed').length,2);
+ }finally{await fs.rm(dir,{recursive:true,force:true});}
+});
 
 test('source search scans the original video and returns ranked previews without changing pairs',async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-source-search-test-'));
