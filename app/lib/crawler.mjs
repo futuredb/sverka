@@ -50,6 +50,19 @@ async function ready(page){
  await page.waitForTimeout(700);
 }
 async function inspect(page,config){return page.evaluate(inspectDom,{diagnostics:!!config.diagnostics});}
+async function waitForPaymentResult(page,before){
+ try{
+  const result=await page.waitForFunction(previous=>{
+   const text=document.body?.innerText||'';
+   if(text===previous)return false;
+   if(/не удалось.{0,40}заказ|ошибка.{0,40}(?:заказ|оплат)|оплата отклонена|(?:payment|order) failed/i.test(text))return 'failed';
+   if(/спасибо за заказ|заказ\s+(?:создан|принят|оформлен|в\s+обработке|готовится)|готовим\s+(?:ваш\s+)?заказ|готово\s+к\s+получению|order\s+(?:placed|confirmed|received)|payment successful/i.test(text))return 'success';
+   return false;
+  },before,{timeout:20000});
+  await ready(page);
+  return result.jsonValue();
+ }catch(error){if(error.name==='TimeoutError')return 'timeout';throw error;}
+}
 export function targetScore(label,targetNames=[]){
  const words=value=>String(value||'').toLowerCase().match(/[\p{L}\p{N}]+/gu)?.filter(word=>word.length>=3&&!/^(экран|макет|состояние|страница|дизайн|кадр)$/.test(word))||[];
  const labelWords=words(label);if(!labelWords.length)return 0;
@@ -149,8 +162,14 @@ export async function crawl({url,password,query,targetNames=[],existingHashes=ne
    let captured=false;try{
     const viewport=replayScenarios?.[attempts-1]?.viewport||{width:config.width,height:config.height};await page.setViewportSize(viewport);
     if(attempts>1||page.url()!==home)await page.goto(home,{waitUntil:'domcontentloaded',timeout:30000});await ready(page);
-    let placedInThisPath=false;
-    for(const step of steps){if(paymentAction.test(step.label||'')&&!config.allowTestPayment)throw Error('Для повторения тестовой оплаты включите разрешение тестового заказа');if((orderAction.test(step.label||'')||cartAction.test(step.label||''))&&!config.allowCart)throw Error('Для повторения заказа включите сценарий корзины');activeMutation=config.allowCart&&config.allowTestPayment&&paymentAction.test(step.label||'')?'payment':config.allowCart&&orderAction.test(step.label||'')?'order':config.allowCart&&cartAction.test(step.label||'')?'cart':null;if(activeMutation==='order')orderRequestSeen=false;try{await act(page,step);if(activeMutation)await page.waitForTimeout(activeMutation==='payment'?2500:350);if(activeMutation==='payment'||activeMutation==='order'&&orderRequestSeen){orderPlaced=true;placedInThisPath=true;}}finally{activeMutation=null;}}
+    let placedInThisPath=false,paymentDisplayName=null;
+    for(const step of steps){if(paymentAction.test(step.label||'')&&!config.allowTestPayment)throw Error('Для повторения тестовой оплаты включите разрешение тестового заказа');if((orderAction.test(step.label||'')||cartAction.test(step.label||''))&&!config.allowCart)throw Error('Для повторения заказа включите сценарий корзины');activeMutation=config.allowCart&&config.allowTestPayment&&paymentAction.test(step.label||'')?'payment':config.allowCart&&orderAction.test(step.label||'')?'order':config.allowCart&&cartAction.test(step.label||'')?'cart':null;if(activeMutation==='order')orderRequestSeen=false;try{const beforePayment=activeMutation==='payment'?await page.locator('body').innerText():null;await act(page,step);if(activeMutation==='payment'){
+      const outcome=await waitForPaymentResult(page,beforePayment);
+      // A submitted payment must not be retried merely because its result is slow.
+      orderPlaced=true;placedInThisPath=outcome==='success';
+      if(outcome==='success'){const heading=await page.getByRole('heading').filter({visible:true}).first().innerText().catch(()=>'');paymentDisplayName=heading||'Результат заказа';}
+      else if(outcome==='timeout')events.push({steps:steps.map(s=>s.label),message:'Результат оплаты не появился за 20 секунд; сохранено текущее состояние без повторной оплаты.'});
+     }else if(activeMutation){await page.waitForTimeout(350);if(activeMutation==='order'&&orderRequestSeen){orderPlaced=true;placedInThisPath=true;}}}finally{activeMutation=null;}}
     const captureCurrent=async(captureSteps,displayName)=>{
      await page.addStyleTag({content:'*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}'});
      const info=await inspect(page,config),buffer=await page.screenshot({animations:'disabled'}),hash=createHash('sha256').update(buffer).digest('hex');
@@ -163,7 +182,7 @@ export async function crawl({url,password,query,targetNames=[],existingHashes=ne
      }
      return {fresh:!existingHashes.has(hash),key:identity.key,exploreKey};
     };
-    let capturedScreen=await captureCurrent(steps),browseSteps=steps,followedOrder=false;
+    let capturedScreen=await captureCurrent(steps,paymentDisplayName),browseSteps=steps,followedOrder=false;
     if(placedInThisPath&&!signal?.aborted){
      try{
       const waitMs=Math.min(180000,Math.max(0,Number(config.orderStatusWaitMs??90000))),pollMs=Math.min(15000,Math.max(100,Number(config.orderStatusPollMs??5000))),followupLimit=unlimited?items.length+6:Math.max(config.maxStates,items.length+6);

@@ -173,6 +173,21 @@ test('payment button requires the explicit test-order option',async()=>{
  try{await crawl({url,config:{width:393,height:760,maxStates:3,allowCart:true},dir});assert.equal(orders,0);const result=await crawl({url,config:{width:393,height:760,maxStates:3,allowCart:true,allowTestPayment:true,orderStatusWaitMs:0},dir});assert.equal(orders,1);assert.ok(result.items.some(x=>x.textBlocks.some(t=>t.text==='Заказ принят')));assert.ok(result.items.some(x=>x.steps.includes('Мои заказы')&&x.textBlocks.some(t=>t.text==='Заказ создан')));}
  finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
 });
+test('crawler waits for a delayed post-payment screen before returning home',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-delayed-payment-'));let orders=0;
+ const fixture=http.createServer((req,res)=>{
+  if(req.method==='POST'&&req.url==='/api/pay'){orders++;res.setHeader('Content-Type','application/json');return res.end('{"ok":true}');}
+  res.setHeader('Content-Type','text/html; charset=utf-8');
+  if(req.url==='/orders/details')return res.end('<h1>Спасибо за заказ!</h1><p>Заказ создан</p>');
+  res.end('<h1>Корзина</h1><button onclick="document.body.insertAdjacentHTML(\'beforeend\',\'<p>Оплата обрабатывается</p>\');fetch(\'/api/pay\',{method:\'POST\'}).then(()=>setTimeout(()=>location.href=\'/orders/details\',4200))">Оплатить 50 ₽</button>');
+ });
+ await new Promise(r=>fixture.listen(0,'127.0.0.1',r));
+ try{
+  const result=await crawl({url:`http://127.0.0.1:${fixture.address().port}/`,config:{width:393,height:760,maxStates:3,allowCart:true,allowTestPayment:true,orderStatusWaitMs:0},dir});
+  assert.equal(orders,1);
+  assert.ok(result.items.some(item=>new URL(item.url).pathname==='/orders/details'&&item.textBlocks.some(block=>block.text==='Спасибо за заказ!')),'the result is captured after the asynchronous transition');
+ }finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
+});
 test('crawler returns home after an order and captures changing readiness there',async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-home-order-status-'));let orders=0,homeVisitsAfterOrder=0;
  const fixture=http.createServer((req,res)=>{

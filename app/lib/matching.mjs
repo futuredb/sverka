@@ -30,17 +30,22 @@ const orderStatusPatterns=[
  ['order-preparing',/готовим\s+(?:ваш\s+)?заказ|заказ\s+готовится|(?:preparing|prepping)\s+(?:your\s+)?order/i],
  ['order-ready',/готов(?:о|ый)?\s+к\s+(?:получению|выдаче)|заказ\s+готов\s+к\s+(?:получению|выдаче)|ready\s+for\s+pickup/i],
  ['order-completed',/заказ\s+(?:выдан|получен|заверш[её]н)|order\s+completed/i],
- ['order-placed',/заказ\s+(?:создан|принят|оформлен)|order\s+(?:placed|confirmed)/i]
+ ['order-placed',/заказ\s+(?:создан|принят|оформлен|в\s+обработке)|order\s+(?:placed|confirmed|processing)/i]
 ];
 function orderStatus(value){
  if(/мои\s+заказы|история\s+заказов|my\s+orders|order\s+history/i.test(value))return 'orders';
  const states=orderStatusPatterns.filter(([,pattern])=>pattern.test(value)).map(([state])=>state);
- return states.length===1?states[0]:states.length>1?'orders':null;
+ if(states.length)return states.length===1?states[0]:'orders';
+ return /спасибо\s+за\s+заказ|thank\s+you\s+for\s+your\s+order/i.test(value)?'order-thanks':null;
 }
 
-export function screenState(text,name=''){
+export function screenState(text,name='',details={}){
  const value=String(text||'').toLowerCase();
  if(/выберите точку|смена версии|вариант приложения|choose (?:a )?(?:store|location)/.test(value))return 'location';
+ const foreground=(details.textBlocks||[]).map(block=>block.text).join(' ').toLowerCase();
+ const productDetail=content=>/на\s+100\s+грамм|информация\s+о\s+товаре|nutrition|ingredients/i.test(content)&&/в\s+корзину|добавить\s+в\s+корзину|add\s+to\s+cart/i.test(content);
+ // A product sheet can leave "Мои заказы" visible behind the dimmed overlay.
+ if(productDetail(value)||details.uiState?.dialogCount>0&&productDetail(foreground))return 'product';
  const visibleOrder=orderStatus(value);if(visibleOrder)return visibleOrder;
  if(/товары в корзине|способ оплаты|забрать на месте|order total|your cart/.test(value))return 'cart';
  if(/код получения|по вопросам оплаты заказов|order status/.test(value))return 'orders';

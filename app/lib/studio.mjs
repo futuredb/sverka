@@ -28,7 +28,7 @@ function mergeReviewItems(oldItems,proposed){const previous=new Map(oldItems.map
 
 export class StudioStore{
  constructor({dataDir,db,saveDb}){this.dataDir=dataDir;this.assets=path.join(dataDir,'assets');this.db=db;this.saveDb=saveDb;this.file=path.join(dataDir,'studio.json');this.reportsDir=path.join(dataDir,'studio-reports');this.videosDir=path.join(dataDir,'videos');this.projects=[];this.write=Promise.resolve();}
- async init(){await Promise.all([fs.mkdir(this.reportsDir,{recursive:true}),fs.mkdir(this.videosDir,{recursive:true})]);try{const saved=JSON.parse(await fs.readFile(this.file,'utf8'));this.projects=saved.projects||[];this.agentConfig=saved.agentConfig||{provider:'codex',configuredAt:null,allowTransfer:false};let upgraded=false;for(const project of this.projects)if(upgradeReviewDescriptions(project))upgraded=true;if(upgraded)await this.save();}catch(e){if(e.code!=='ENOENT')throw e;this.agentConfig={provider:'codex',configuredAt:null,allowTransfer:false};}for(const project of this.projects){if(project.matchingVersion===4||!project.referenceIds?.length||!project.frames?.length)continue;try{await this.suggest(project.id);}catch(e){console.warn(`Не удалось подобрать пары для проекта ${project.id}: ${e.message}`);}}return this;}
+ async init(){await Promise.all([fs.mkdir(this.reportsDir,{recursive:true}),fs.mkdir(this.videosDir,{recursive:true})]);try{const saved=JSON.parse(await fs.readFile(this.file,'utf8'));this.projects=saved.projects||[];this.agentConfig=saved.agentConfig||{provider:'codex',configuredAt:null,allowTransfer:false};let upgraded=false;for(const project of this.projects)if(upgradeReviewDescriptions(project))upgraded=true;if(upgraded)await this.save();}catch(e){if(e.code!=='ENOENT')throw e;this.agentConfig={provider:'codex',configuredAt:null,allowTransfer:false};}for(const project of this.projects){if(project.matchingVersion===5||!project.referenceIds?.length||!project.frames?.length)continue;try{await this.suggest(project.id);}catch(e){console.warn(`Не удалось подобрать пары для проекта ${project.id}: ${e.message}`);}}return this;}
  save(){const snapshot=JSON.stringify({version:2,projects:this.projects,agentConfig:this.agentConfig},null,2);this.write=this.write.then(()=>fs.writeFile(this.file+'.tmp',snapshot).then(()=>fs.rename(this.file+'.tmp',this.file)));return this.write;}
  get(id){const p=this.projects.find(x=>x.id===id);if(!p)throw Error('Проект не найден');return p;}
  snapshot(){return {projects:this.projects,agent:this.agentConfig};}
@@ -178,7 +178,7 @@ export class StudioStore{
   const choices=available.filter(f=>!usedFrames.has(f.id)),referenceChoices=new Map(refs.map(r=>[r.id,[]])),config=options({allowPartialHeight:true});
   const captures=choices.map(f=>db.captures.find(c=>c.id===f.captureId));
   const paths=[...refs.map(r=>path.join(this.assets,r.filename)),...captures.map(c=>path.join(this.assets,c.filename))];
-  const recognized=await recognizeScreens(paths),similarity=textSimilarities(recognized),states=recognized.map((text,index)=>screenState(text,index<refs.length?refs[index].name:captures[index-refs.length].name));
+  const recognized=await recognizeScreens(paths),similarity=textSimilarities(recognized),states=recognized.map((text,index)=>{const item=index<refs.length?refs[index]:captures[index-refs.length];return screenState(text,item.name,item);});
   const referencePaths=refs.map(r=>({...r,path:path.join(this.assets,r.filename)})),edges=[];
   for(const [captureIndex,f] of choices.entries()){
    const capture=captures[captureIndex],matches=await rank(referencePaths,{...capture,path:path.join(this.assets,capture.filename)},config,{limit:refs.length});
@@ -207,7 +207,7 @@ export class StudioStore{
   }
   for(const f of choices)if(!usedFrames.has(f.id)){f.referenceId=null;f.status=f.suggestions.length?'suggested':'unmatched';f.matchedAutomatically=false;f.matchScore=f.suggestions[0]?.score??null;}
   if(p.frames.some(f=>previousPairs.get(f.id)!==f.referenceId))p.reviewPreparedAt=null;
-  p.matchingVersion=4;p.updatedAt=stamp();await this.save();return p;
+  p.matchingVersion=5;p.updatedAt=stamp();await this.save();return p;
  }
  async uploadVideo(id,req,{filename,width}){const p=this.get(id),w=Math.round(Number(width)||393);if(w<240||w>2560)throw Error('Ширина должна быть от 240 до 2560 px');const ext=path.extname(String(filename||'')).toLowerCase();if(!['.mp4','.mov','.webm','.m4v'].includes(ext))throw Error('Поддерживаются MP4, MOV, WebM и M4V');const videoId=randomUUID(),target=path.join(this.videosDir,videoId+ext);let size=0;const handle=await fs.open(target,'w');try{for await(const chunk of req){size+=chunk.length;if(size>250*1024*1024)throw Error('Видео больше 250 МБ');await handle.write(chunk);}if(size<1024)throw Error('Видео пустое');}catch(e){await handle.close();await fs.rm(target,{force:true});throw e;}await handle.close();
   const meta=JSON.parse((await exec('ffprobe',['-v','error','-select_streams','v:0','-show_entries','stream=width,height,duration:format=duration','-of','json',target],{timeout:15000})).stdout);const duration=Number(meta.format?.duration||meta.streams?.[0]?.duration);if(!Number.isFinite(duration)||duration<=0||duration>1800)throw Error('Нужна запись длительностью до 30 минут');
@@ -231,11 +231,11 @@ export class StudioStore{
    const pool=[...saved,...result.items.map(item=>({item,path:path.join(temp,item.filename),existing:false}))];
    if(!pool.length)return {candidates:[],captureIds:[],scanned:0,attempts:result.attempts};
    onProgress(`Оцениваем ${pool.length} экранов по макету…`);
-   const files=[designPath,...pool.map(entry=>entry.path)],recognized=await recognizeScreens(files),similarity=textSimilarities(recognized),referenceState=screenState(recognized[0],design.name),source={...design,path:designPath},ranked=[];
+   const files=[designPath,...pool.map(entry=>entry.path)],recognized=await recognizeScreens(files),similarity=textSimilarities(recognized),referenceState=screenState(recognized[0],design.name,design),source={...design,path:designPath},ranked=[];
    for(const [index,entry] of pool.entries()){
     if(signal?.aborted)return {candidates:[],captureIds:[],scanned:index,stopped:true};
     const match=(await rank([source],{...entry.item,path:entry.path},options({allowPartialHeight:true}),{limit:1}))[0];
-    const textScore=similarity[0]?.[index+1]||0,captureState=screenState(recognized[index+1],entry.item.name),score=Math.min(100,Math.round((match.score+20*textScore+(referenceState&&referenceState===captureState?4:0))*10)/10);
+    const textScore=similarity[0]?.[index+1]||0,captureState=screenState(recognized[index+1],entry.item.name,entry.item),score=Math.min(100,Math.round((match.score+20*textScore+(referenceState&&referenceState===captureState?4:0))*10)/10);
     if(suitableSourceCandidate({score,visualScore:match.visualScore,textScore,referenceState,captureState}))ranked.push({...entry,score,visualScore:match.visualScore,textScore});
    }
    ranked.sort((a,b)=>b.score-a.score);const selected=ranked.slice(0,6);

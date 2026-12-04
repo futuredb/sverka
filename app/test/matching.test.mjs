@@ -51,6 +51,20 @@ test('order failure cannot be paired with preparation or a ready order',()=>{
  assert.equal(screenStatesCompatible(failed,failed),true);
  assert.equal(suitableSourceCandidate({score:99,visualScore:99,textScore:.5,referenceState:failed,captureState:preparing}),false);
 });
+test('a product dialog takes precedence over orders text visible behind it',()=>{
+ const orders=screenState('Мои заказы Сегодня Создан Код получения В работе','История заказов');
+ const product=screenState('Stars Coffee Мои заказы НОВИНКА Латте На 100 грамм ккал В корзину','Латте',{uiState:{dialogCount:1},textBlocks:[{text:'На 100 грамм'},{text:'В корзину'}]});
+ assert.equal(orders,'orders');
+ assert.equal(product,'product');
+ assert.equal(screenStatesCompatible(orders,product),false);
+});
+test('thank-you page is distinct from an order detail with a thank-you message below',()=>{
+ const page=screenState('Спасибо за заказ! Будем рады видеть вас снова Ваш заказ Оплатить','Статус заказа');
+ const detail=screenState('Заказ в обработке Покажите код Спасибо за заказ! Хотите поблагодарить команду?','Статус заказа');
+ assert.equal(page,'order-thanks');
+ assert.equal(detail,'order-placed');
+ assert.equal(screenStatesCompatible(page,detail),false);
+});
 test('source search shows only visually and semantically plausible screens',()=>{
  assert.equal(suitableSourceCandidate({score:89,visualScore:80,textScore:.2,referenceState:'orders',captureState:'orders'}),true);
  assert.equal(suitableSourceCandidate({score:89,visualScore:80,textScore:.2,referenceState:'orders',captureState:'catalog'}),false);
