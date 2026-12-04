@@ -141,7 +141,7 @@ test('crawler returns home after an order and captures changing readiness there'
 });
 test('deep source search opens existing order cards without placing another order',async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-existing-order-detail-'));
- const fixture=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');if(req.url==='/orders')return res.end('<h1>Мои заказы</h1><div style="cursor:pointer" onclick="location.href=\'/orders/ready\'"><span>Вчера, 09:45 · Готов к выдаче</span><span>8381</span></div>');if(req.url==='/orders/ready')return res.end('<h1>Готово к получению</h1><p>Код получения 8381</p>');res.end('<h1>Главная</h1><a href="/orders">Мои заказы</a>');});
+ const fixture=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');if(req.url==='/orders')return res.end('<div>Мои заказы</div><div style="cursor:pointer" onclick="location.href=\'/orders/ready\'"><span>Вчера, 09:45 · Готов к выдаче</span><span>8381</span></div>');if(req.url==='/orders/ready')return res.end('<button aria-label="Назад">←</button><script>setTimeout(()=>document.body.innerHTML+=\'<h1>Готово к получению</h1><p>Код получения 8381</p>\',1600)</script>');res.end('<h1>Главная</h1><a href="/orders">Мои заказы</a>');});
  await new Promise(r=>fixture.listen(0,'127.0.0.1',r));
  try{const result=await crawl({url:`http://127.0.0.1:${fixture.address().port}/`,config:{width:393,height:760,maxStates:4,deepSearch:true},targetNames:['Готово к получению'],dir});assert.ok(result.items.some(item=>item.url.endsWith('/orders/ready')&&item.textBlocks.some(block=>block.text==='Готово к получению')));}
  finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
