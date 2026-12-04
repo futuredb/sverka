@@ -70,6 +70,23 @@ test('unlimited website collection continues beyond 24 unique screens',async()=>
  try{const result=await crawl({url:`http://127.0.0.1:${fixture.address().port}/`,config:{width:393,height:760,maxStates:0,maxDurationMs:120000},dir,signal:controller.signal,onItem:async item=>{seen.push(item);if(seen.length===26)controller.abort();}});assert.equal(seen.length,26);assert.equal(result.items.length,26);assert.equal(result.stopped,true);}
  finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
 });
+test('unlimited collection skips quantity-only repeats but keeps different products and order statuses',async()=>{
+ const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-meaningful-screens-'));
+ const fixture=http.createServer((req,res)=>{
+  res.setHeader('Content-Type','text/html; charset=utf-8');
+  if(req.url==='/tea')return res.end('<h1>Чай Жасмин</h1><a href="/orders">Мои заказы</a>');
+  if(req.url==='/tea2')return res.end('<h1>Чай Эрл Грей</h1><a href="/orders">Мои заказы</a>');
+  if(req.url==='/tea3')return res.end('<h1>Чай Матча</h1><a href="/orders">Мои заказы</a>');
+  if(req.url==='/coffee')return res.end('<h1>Латте Крем-Брюле</h1><a href="/orders">Мои заказы</a>');
+  if(req.url==='/orders')return res.end('<h1>Мои заказы</h1><a href="/orders/placed">Заказ создан</a><a href="/orders/ready">Готов к выдаче</a>');
+  if(req.url==='/orders/placed')return res.end('<h1>Заказ создан</h1>');
+  if(req.url==='/orders/ready')return res.end('<h1>Готов к выдаче</h1>');
+  res.end('<h1>Каталог</h1><p id="count">0</p><p id="price">0 ₽</p><button onclick="let n=Number(document.querySelector(\'#count\').textContent)+1;document.querySelector(\'#count\').textContent=n;document.querySelector(\'#price\').textContent=n*100+\' ₽\'">Добавить в корзину</button><a href="/tea">Чай Жасмин</a><a href="/coffee">Латте Крем-Брюле</a><a href="/tea2">Чай Эрл Грей</a><a href="/tea3">Чай Матча</a><a href="/orders">Мои заказы</a>');
+ });
+ await new Promise(r=>fixture.listen(0,'127.0.0.1',r));
+ try{const result=await crawl({url:`http://127.0.0.1:${fixture.address().port}/`,config:{width:393,height:760,maxStates:0,maxDurationMs:60000,allowCart:true},dir});const home=result.items.filter(item=>new URL(item.url).pathname==='/');const paths=result.items.map(item=>new URL(item.url).pathname);assert.equal(home.length,2);assert.ok(home.some(item=>item.textBlocks.some(block=>block.text==='0')));assert.ok(home.some(item=>item.textBlocks.some(block=>block.text==='1')));for(const path of ['/tea','/coffee','/tea2','/tea3','/orders/placed','/orders/ready'])assert.ok(paths.includes(path),`missing ${path}`);}
+ finally{await new Promise(r=>fixture.close(r));await fs.rm(dir,{recursive:true,force:true});}
+});
 test('repeat crawl skips saved screens and still follows links to missing states',async()=>{
  const dir=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-repeat-test-'));
  const fixture=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html; charset=utf-8');res.end(req.url==='/next'?'<h1>Нужный экран</h1>':'<h1>Главная</h1><a href="/next">Нужный экран</a>');});

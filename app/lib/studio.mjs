@@ -215,14 +215,14 @@ export class StudioStore{
   if(!url)throw Error('Вставьте ссылку на реализацию');
   const designPath=path.join(this.assets,design.filename),designText=(await recognizeScreens([designPath]))[0];
   const targetNames=[design.name,String(query||'').slice(0,80),...designText.split(/\n/).map(x=>x.trim()).filter(x=>x.length>=4&&x.length<=80&&!/^\d+$/.test(x)).slice(0,12)].filter(Boolean);
-  const existingHashes=new Set();
-  for(const captureId of p.captureIds){const item=db.captures.find(x=>x.id===captureId);if(!item)continue;try{existingHashes.add(createHash('sha256').update(await fs.readFile(path.join(this.assets,item.filename))).digest('hex'));}catch{}}
+  const existingHashes=new Set(),existingScreens=[];
+  for(const captureId of p.captureIds){const item=db.captures.find(x=>x.id===captureId);if(!item)continue;const file=path.join(this.assets,item.filename);if(item.source==='url')existingScreens.push({item,path:file});try{existingHashes.add(createHash('sha256').update(await fs.readFile(file)).digest('hex'));}catch{}}
   const temp=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-url-search-'));
   try{
    const captureConfig={...options({...config,allowCart:true}),maxStates:36,deepSearch:true};
    onProgress(`Ищем не посещённые состояния для «${design.name}»…`);
    const visitedPaths=p.captureIds.map(captureId=>db.captures.find(x=>x.id===captureId)?.replayActions).filter(Array.isArray);
-   const result=await crawl({url,password,query:String(query||design.name).slice(0,80),targetNames,existingHashes,visitedPaths,config:captureConfig,dir:temp,signal,onProgress,onItem:async()=>onProgress('Просматриваем новые состояния источника…')});
+   const result=await crawl({url,password,query:String(query||design.name).slice(0,80),targetNames,existingHashes,existingScreens,visitedPaths,config:captureConfig,dir:temp,signal,onProgress,onItem:async()=>onProgress('Просматриваем новые состояния источника…')});
    if(signal?.aborted||result.stopped)return {candidates:[],captureIds:[],scanned:result.items.length,stopped:true};
    const saved=p.captureIds.map(captureId=>db.captures.find(x=>x.id===captureId)).filter(item=>item&&item.id!==excludeCaptureId&&!p.hiddenCaptureIds?.includes(item.id)&&!p.frames.some(frame=>frame.captureId===item.id&&frame.referenceId&&frame.referenceId!==referenceId)).map(item=>({item,path:path.join(this.assets,item.filename),existing:true}));
    const pool=[...saved,...result.items.map(item=>({item,path:path.join(temp,item.filename),existing:false}))];
