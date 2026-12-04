@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {assignPairs,textSimilarities,pairConfidence,screenState} from '../lib/matching.mjs';
+import {assignPairs,textSimilarities,pairConfidence,screenState,suitableSourceCandidate} from '../lib/matching.mjs';
 
 test('global assignment resolves competing screen candidates without reusing a capture',()=>{
  const matches=assignPairs(['design-a','design-b'],['capture-x','capture-y'],[
@@ -37,4 +37,11 @@ test('screen state keeps a store picker separate from product and cart screens',
  assert.equal(screenState('Для вас Рекомендуем попробовать'),'catalog');
  assert.equal(screenState('','Карточка товара'),'product');
  assert.equal(screenState('Для вас','Корзина + статус заказа'),'catalog','visible content overrides a misleading frame name');
+});
+test('source search shows only visually and semantically plausible screens',()=>{
+ assert.equal(suitableSourceCandidate({score:89,visualScore:80,textScore:.2,referenceState:'orders',captureState:'orders'}),true);
+ assert.equal(suitableSourceCandidate({score:89,visualScore:80,textScore:.2,referenceState:'orders',captureState:'catalog'}),false);
+ assert.equal(suitableSourceCandidate({score:74,visualScore:69,textScore:.01,referenceState:null,captureState:null}),false);
+ assert.equal(suitableSourceCandidate({score:95,visualScore:92,textScore:0,referenceState:null,captureState:null}),false);
+ assert.equal(suitableSourceCandidate({score:95,visualScore:92,textScore:0,referenceState:null,captureState:null,allowVisualOnly:true}),true);
 });

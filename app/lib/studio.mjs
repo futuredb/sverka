@@ -6,8 +6,9 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import sharp from 'sharp';
 import {rank,options} from './compare.mjs';
-import {assignPairs,textSimilarities,pairConfidence,screenState} from './matching.mjs';
+import {assignPairs,textSimilarities,pairConfidence,screenState,suitableSourceCandidate} from './matching.mjs';
 import {recognizeScreens} from './screen-text.mjs';
+import {crawl} from './crawler.mjs';
 import {comparisonBoard} from './comparison-board.mjs';
 import {buildStudioReport,reviewedReportFrames,reviewedManualScreens} from './studio-report.mjs';
 import {collectReviewItems,upgradeReviewDescriptions,sameReviewEvidence} from './studio-review.mjs';
@@ -208,6 +209,38 @@ export class StudioStore{
  async uploadVideo(id,req,{filename,width}){const p=this.get(id),w=Math.round(Number(width)||393);if(w<240||w>2560)throw Error('Ширина должна быть от 240 до 2560 px');const ext=path.extname(String(filename||'')).toLowerCase();if(!['.mp4','.mov','.webm','.m4v'].includes(ext))throw Error('Поддерживаются MP4, MOV, WebM и M4V');const videoId=randomUUID(),target=path.join(this.videosDir,videoId+ext);let size=0;const handle=await fs.open(target,'w');try{for await(const chunk of req){size+=chunk.length;if(size>250*1024*1024)throw Error('Видео больше 250 МБ');await handle.write(chunk);}if(size<1024)throw Error('Видео пустое');}catch(e){await handle.close();await fs.rm(target,{force:true});throw e;}await handle.close();
   const meta=JSON.parse((await exec('ffprobe',['-v','error','-select_streams','v:0','-show_entries','stream=width,height,duration:format=duration','-of','json',target],{timeout:15000})).stdout);const duration=Number(meta.format?.duration||meta.streams?.[0]?.duration);if(!Number.isFinite(duration)||duration<=0||duration>1800)throw Error('Нужна запись длительностью до 30 минут');
   const step=Math.max(1,Math.ceil(duration/90)),temp=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-frames-'));try{await exec('ffmpeg',['-hide_banner','-loglevel','error','-i',target,'-vf',`fps=1/${step},scale=${w}:-2`,'-q:v','3',path.join(temp,'frame-%04d.jpg')],{timeout:180000});const files=(await fs.readdir(temp)).filter(x=>x.endsWith('.jpg')).sort();if(!files.length)throw Error('Не удалось извлечь кадры');const candidates=[];let previous=null;for(const [index,file] of files.entries()){const source=path.join(temp,file),pixels=await sharp(source).resize(32,32).greyscale().raw().toBuffer();const diff=previous?pixels.reduce((sum,v,i)=>sum+Math.abs(v-previous[i]),0)/pixels.length:255;if(index===0||index===files.length-1||diff>=8)candidates.push({source,seconds:index*step});previous=pixels;}const selected=candidates.length<=80?candidates:candidates.filter((_,i)=>i===0||i===candidates.length-1||i%Math.ceil(candidates.length/80)===0).slice(0,80);const db=this.db(),ids=[];for(const item of selected){const captureId=randomUUID(),assetName=captureId+'.png',dest=path.join(this.assets,assetName);await sharp(item.source).png().toFile(dest);const info=await sharp(dest).metadata();db.captures.push({id:captureId,name:`${path.basename(filename)} · ${timecode(item.seconds)}`,filename:assetName,source:'video',width:info.width,height:info.height,timecode:timecode(item.seconds),videoId});ids.push(captureId);}await this.saveDb();await this.addSources(id,{captureIds:ids});p.video={id:videoId,name:path.basename(filename).slice(0,180),duration,width:meta.streams?.[0]?.width,height:meta.streams?.[0]?.height,captureWidth:w,sampleStep:step,extracted:ids.length};p.updatedAt=stamp();await this.save();return {project:p,count:ids.length};}finally{await fs.rm(temp,{recursive:true,force:true});}}
+ async searchUrl(id,{referenceId,excludeCaptureId=null,url,password='',query='',config={},onProgress=()=>{},signal}={}){
+  const p=this.get(id),db=this.db(),design=db.references.find(x=>x.id===referenceId);
+  if(!design||!p.referenceIds.includes(referenceId))throw Error('Выберите макет из проекта');
+  if(!url)throw Error('Вставьте ссылку на реализацию');
+  const designPath=path.join(this.assets,design.filename),designText=(await recognizeScreens([designPath]))[0];
+  const targetNames=[design.name,String(query||'').slice(0,80),...designText.split(/\n/).map(x=>x.trim()).filter(x=>x.length>=4&&x.length<=80&&!/^\d+$/.test(x)).slice(0,12)].filter(Boolean);
+  const existingHashes=new Set();
+  for(const captureId of p.captureIds){const item=db.captures.find(x=>x.id===captureId);if(!item)continue;try{existingHashes.add(createHash('sha256').update(await fs.readFile(path.join(this.assets,item.filename))).digest('hex'));}catch{}}
+  const temp=await fs.mkdtemp(path.join(os.tmpdir(),'sverka-url-search-'));
+  try{
+   const captureConfig={...options({...config,allowCart:true}),maxStates:36,deepSearch:true};
+   onProgress(`Ищем не посещённые состояния для «${design.name}»…`);
+   const visitedPaths=p.captureIds.map(captureId=>db.captures.find(x=>x.id===captureId)?.replayActions).filter(Array.isArray);
+   const result=await crawl({url,password,query:String(query||design.name).slice(0,80),targetNames,existingHashes,visitedPaths,config:captureConfig,dir:temp,signal,onProgress,onItem:async()=>onProgress('Просматриваем новые состояния источника…')});
+   if(signal?.aborted||result.stopped)return {candidates:[],captureIds:[],scanned:result.items.length,stopped:true};
+   const saved=p.captureIds.map(captureId=>db.captures.find(x=>x.id===captureId)).filter(item=>item&&item.id!==excludeCaptureId&&!p.hiddenCaptureIds?.includes(item.id)&&!p.frames.some(frame=>frame.captureId===item.id&&frame.referenceId&&frame.referenceId!==referenceId)).map(item=>({item,path:path.join(this.assets,item.filename),existing:true}));
+   const pool=[...saved,...result.items.map(item=>({item,path:path.join(temp,item.filename),existing:false}))];
+   if(!pool.length)return {candidates:[],captureIds:[],scanned:0,attempts:result.attempts};
+   onProgress(`Оцениваем ${pool.length} экранов по макету…`);
+   const files=[designPath,...pool.map(entry=>entry.path)],recognized=await recognizeScreens(files),similarity=textSimilarities(recognized),referenceState=screenState(recognized[0],design.name),source={...design,path:designPath},ranked=[];
+   for(const [index,entry] of pool.entries()){
+    if(signal?.aborted)return {candidates:[],captureIds:[],scanned:index,stopped:true};
+    const match=(await rank([source],{...entry.item,path:entry.path},options({allowPartialHeight:true}),{limit:1}))[0];
+    const textScore=similarity[0]?.[index+1]||0,captureState=screenState(recognized[index+1],entry.item.name),score=Math.min(100,Math.round((match.score+20*textScore+(referenceState&&referenceState===captureState?4:0))*10)/10);
+    if(suitableSourceCandidate({score,visualScore:match.visualScore,textScore,referenceState,captureState}))ranked.push({...entry,score,visualScore:match.visualScore,textScore});
+   }
+   ranked.sort((a,b)=>b.score-a.score);const selected=ranked.slice(0,6);
+   for(const candidate of selected.filter(x=>!x.existing)){await fs.copyFile(candidate.path,path.join(this.assets,candidate.item.filename));db.captures.push(candidate.item);}
+   if(selected.some(x=>!x.existing))await this.saveDb();
+   return {candidates:selected.map(({item,score})=>({id:item.id,score,image:'/assets/'+item.filename,name:item.name})),captureIds:selected.map(x=>x.item.id),scanned:result.items.length,attempts:result.attempts};
+  }finally{await fs.rm(temp,{recursive:true,force:true});}
+ }
  async searchVideo(id,{referenceId,onProgress=()=>{},signal}={}){
   const p=this.get(id),design=this.db().references.find(x=>x.id===referenceId);
   if(!design||!p.referenceIds.includes(referenceId))throw Error('Выберите макет из проекта');
@@ -224,13 +257,15 @@ export class StudioStore{
    for(const [index,file] of files.entries()){
     if(signal?.aborted)return {candidates:[],scanned:index,stopped:true};
     const match=(await rank([source],{path:path.join(temp,file)},config,{limit:1}))[0];
-    scored.push({seconds:Number(file.match(/\d+/)[0])-1,score:match.score,file});
+    scored.push({seconds:Number(file.match(/\d+/)[0])-1,score:match.score,visualScore:match.visualScore,file});
     if(index%20===19)onProgress(`Просмотрено ${index+1} из ${files.length} секунд видео…`);
    }
    scored.sort((a,b)=>b.score-a.score);
    const picked=[];
-   for(const item of scored){if(picked.every(other=>Math.abs(other.seconds-item.seconds)>=3))picked.push(item);if(picked.length===8)break;}
-   const candidates=await Promise.all(picked.map(async item=>({seconds:item.seconds,score:item.score,image:'data:image/jpeg;base64,'+(await sharp(path.join(temp,item.file)).resize({width:160}).jpeg({quality:70}).toBuffer()).toString('base64')})));
+   for(const item of scored){if(picked.every(other=>Math.abs(other.seconds-item.seconds)>=3))picked.push(item);if(picked.length===20)break;}
+   const samplePaths=[source.path,...picked.map(item=>path.join(temp,item.file))],recognized=await recognizeScreens(samplePaths),similarity=textSimilarities(recognized),referenceState=screenState(recognized[0],design.name);
+   const suitable=picked.map((item,index)=>{const textScore=similarity[0]?.[index+1]||0,captureState=screenState(recognized[index+1]);const score=Math.min(100,Math.round((item.score+20*textScore+(referenceState&&referenceState===captureState?4:0))*10)/10);return {...item,score,suitable:suitableSourceCandidate({score,visualScore:item.visualScore,textScore,referenceState,captureState,allowVisualOnly:true})};}).filter(item=>item.suitable).sort((a,b)=>b.score-a.score).slice(0,8);
+   const candidates=await Promise.all(suitable.map(async item=>({seconds:item.seconds,score:item.score,image:'data:image/jpeg;base64,'+(await sharp(path.join(temp,item.file)).resize({width:160}).jpeg({quality:70}).toBuffer()).toString('base64')})));
    return {candidates,scanned:files.length};
   }finally{await fs.rm(temp,{recursive:true,force:true});}
  }

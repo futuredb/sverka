@@ -29,7 +29,7 @@ export function screenState(text,name=''){
  const value=String(text||'').toLowerCase();
  if(/выберите точку|смена версии|вариант приложения|choose (?:a )?(?:store|location)/.test(value))return 'location';
  if(/товары в корзине|способ оплаты|забрать на месте|order total|your cart/.test(value))return 'cart';
- if(/код получения|готов к выдаче|по вопросам оплаты заказов|order history|order status/.test(value))return 'orders';
+ if(/код получения|готов к выдаче|готово к получению|по вопросам оплаты заказов|order history|order status/.test(value))return 'orders';
  if(/информация о товаре|на 100 грамм|ккал|углеводы|product information|nutrition/.test(value))return 'product';
  if(/поиск в|подобрали для вас|начать заново|search results/.test(value))return 'search';
  if(/для вас|рекомендуем попробовать|featured products/.test(value))return 'catalog';
@@ -38,9 +38,15 @@ export function screenState(text,name=''){
  if(/карточка товара|product details?/.test(title))return 'product';
  if(/экран поиска|поиск|search/.test(title))return 'search';
  if(/корзина|checkout|cart/.test(title))return 'cart';
- if(/мои заказы|статус заказа|orders/.test(title))return 'orders';
+ if(/мои заказы|статус заказа|готово к получению|готов к выдаче|orders/.test(title))return 'orders';
  if(/главная|добавление товара|скролл|каталог|catalog/.test(title))return 'catalog';
  return null;
+}
+
+export function suitableSourceCandidate({score,visualScore,textScore,referenceState,captureState,allowVisualOnly=false}){
+ if(referenceState&&captureState&&referenceState!==captureState)return false;
+ if(referenceState&&captureState&&referenceState===captureState&&score>=68&&visualScore>=60)return true;
+ return score>=77&&visualScore>=73&&textScore>=.08||allowVisualOnly&&score>=86&&visualScore>=88;
 }
 
 export function assignPairs(referenceIds,frameIds,edges){

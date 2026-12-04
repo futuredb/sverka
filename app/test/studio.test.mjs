@@ -24,7 +24,7 @@ test('source search scans the original video and returns ranked previews without
   const store=await new StudioStore({dataDir:dir,db:()=>db,saveDb:async()=>{}}).init();
   const project=await store.create('Поиск');project.referenceIds=['design'];project.video={id:'video',name:'video.mp4',duration:4,captureWidth:393};
   const result=await store.searchVideo(project.id,{referenceId:'design'});
-  assert.ok(result.scanned>=4);assert.ok(result.candidates[0].seconds>=2);assert.match(result.candidates[0].image,/^data:image\/jpeg;base64,/);
+  assert.ok(result.scanned>=4);assert.ok(result.candidates[0].seconds>=2);assert.ok(result.candidates.every(candidate=>candidate.seconds>=2));assert.match(result.candidates[0].image,/^data:image\/jpeg;base64,/);
   assert.equal(project.frames.length,0);assert.equal(db.captures.length,0);
  }finally{await fs.rm(dir,{recursive:true,force:true});}
 });

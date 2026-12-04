@@ -9,6 +9,17 @@ const danger=/payment|delete|удал|logout|выйти|sign out|book now|subscr
 const orderAction=/оформить(?:\s+заказ)?|сделать\s+заказ|заказать|подтвердить\s+заказ|отправить\s+заказ|place\s+order|checkout|order\s+now/i;
 const cartAction=/добавить.*корзин|в\s+корзину|add\s+to\s+cart|add\s+to\s+basket/i;
 const paymentAction=/^\s*(?:оплатить|pay(?:\s+now)?\b|purchase\b|buy\s+now\b)/i;
+const orderCardPatterns={ready:/готов\s+к\s+выдаче|готово\s+к\s+получению|ready\s+for\s+pickup/i,preparing:/готовим|готовится|в\s+работе|preparing|in\s+progress/i,placed:/создан|заказ\s+принят|order\s+placed/i};
+function homeOrderStatus(text){
+ const lines=String(text||'').split(/\n/).map(line=>line.trim()).filter(Boolean),states=[];
+ for(const line of lines){
+  if(/^(?:готово\s+к\s+получению|готов\s+к\s+выдаче|готово|готов|заказ\s+готов|ready(?:\s+for\s+pickup)?)$/i.test(line))states.push({key:'ready',label:'Готов к выдаче',terminal:true});
+  else if(/^(?:готовим|готовится|заказ\s+готовится|в\s+работе|preparing|in\s+progress)$/i.test(line))states.push({key:'preparing',label:'Готовим',terminal:false});
+  else if(/^(?:заказ\s+создан|заказ\s+принят|создан|order\s+placed|accepted)$/i.test(line))states.push({key:'placed',label:'Заказ создан',terminal:false});
+  else if(/^(?:заверш[её]н|выдан|completed)$/i.test(line))states.push({key:'completed',label:'Заказ завершён',terminal:true});
+ }
+ return states.at(-1)||null;
+}
 export function safeAction(label,role,allowCart=false,allowTestPayment=false){
  if(paymentAction.test(label))return allowCart&&allowTestPayment;
  if(danger.test(label))return false;
@@ -43,10 +54,10 @@ export function targetScore(label,targetNames=[]){
  const labelWords=words(label);if(!labelWords.length)return 0;
  return Math.max(0,...targetNames.map(name=>{const targetWords=words(name);return targetWords.reduce((sum,word)=>sum+(labelWords.some(value=>value===word||word.length>=5&&value.startsWith(word.slice(0,4)))?1:0),0);}));
 }
-async function actions(page,allowCart,allowTestPayment,query,targetNames=[]){
+async function actions(page,allowCart,allowTestPayment,query,targetNames=[],deepSearch=false){
  const result=[];
  for(const role of ['link','tab','button']){
-   const list=page.getByRole(role);for(let i=0,n=Math.min(await list.count(),80);i<n;i++){const el=list.nth(i);if(!await el.isVisible())continue;
+   const list=page.getByRole(role);for(let i=0,n=Math.min(await list.count(),deepSearch?160:80);i<n;i++){const el=list.nth(i);if(!await el.isVisible())continue;
      const label=(await el.getAttribute('aria-label')||await el.innerText()).trim().slice(0,160);if(!label||danger.test(label)||paymentAction.test(label)&&!(allowCart&&allowTestPayment)||!allowCart&&(orderAction.test(label)||cartAction.test(label)||/добавить|add to|уменьшить|remove/i.test(label))||!safeAction(label,role,allowCart,allowTestPayment)&&!(role==='button'&&targetScore(label,targetNames))||!await el.isEnabled())continue;
      if(role==='button'&&(await el.getAttribute('type'))==='submit')continue;
      const href=role==='link'?await el.getAttribute('href'):null;if(href){try{if(new URL(href,page.url()).origin!==new URL(page.url()).origin)continue;}catch{continue;}}
@@ -61,18 +72,19 @@ async function actions(page,allowCart,allowTestPayment,query,targetNames=[]){
  // carries the product name in its accessible label.
  const namedProducts=new Set();
  for(const el of await page.locator('button[aria-label]').all()){if(namedProducts.size>=3)break;const label=await el.getAttribute('aria-label')||'';if(!cartAction.test(label))continue;const name=label.match(/[«"]([^»"]{4,100})[»"]/)?.[1];if(!name||namedProducts.has(name)||!await page.getByText(name,{exact:true}).filter({visible:true}).count())continue;namedProducts.add(name);result.push({type:'product',label:name});}
- const status=page.getByText(/^\s*[•·]?\s*(?:создан|в работе|готовится|готовим|готов к выдаче|order placed|preparing)\s*$/i).filter({visible:true});
+ const status=page.getByText(/^\s*[•·]?\s*(?:создан|в работе|готовится|готовим|готов к выдаче|готово к получению|order placed|preparing)\s*$/i).filter({visible:true});
  if(await status.count()){const el=status.first(),clickable=await el.evaluate(node=>{for(let parent=node,depth=0;parent&&depth<4;parent=parent.parentElement,depth++)if(getComputedStyle(parent).cursor==='pointer'||parent.matches('button,a,[role="button"],[role="link"]'))return true;return false;});if(clickable)result.push({type:'status',label:(await el.innerText()).trim()});}
+ if(deepSearch&&await page.getByRole('heading',{name:/мои заказы|my orders|order history/i}).count())for(const [statusKey,label] of [['ready','Готов к выдаче'],['preparing','Готовим'],['placed','Заказ создан']])if(await page.getByText(orderCardPatterns[statusKey]).filter({visible:true}).count())result.push({type:'order-card',statusKey,label});
  const canScroll=await page.evaluate(()=>{
   if(Math.max(document.documentElement.scrollHeight,document.body?.scrollHeight||0)-scrollY-innerHeight>innerHeight*.35)return true;
   return Array.from(document.querySelectorAll('*')).some(el=>{const style=getComputedStyle(el),box=el.getBoundingClientRect();return /auto|scroll/.test(style.overflowY)&&el.scrollHeight-el.clientHeight>innerHeight*.35&&box.width>innerWidth*.5&&box.height>innerHeight*.3&&box.top<innerHeight&&box.bottom>0;});
  });
  if(canScroll)result.push({type:'scroll',label:'Скролл · прокрутка',pixels:Math.round(page.viewportSize().height*.8)});
- const group=a=>a.type==='scroll'?'scroll':a.type==='search'?'search':a.type==='product'?'product':a.type==='status'?'orders':paymentAction.test(a.label)?'payment':orderAction.test(a.label)?'checkout':cartAction.test(a.label)?'add':/^(?:открыть )?корзин|cart|basket/i.test(a.label)?'cart':/заказ|готовим|в работе|готово к выдаче/i.test(a.label)?'orders':a.type==='image'?'product':/поиск|search/i.test(a.label)?'search':/каталог|кофе|чай|для вас|категор/i.test(a.label)?'category':'other';
+ const group=a=>a.type==='scroll'?'scroll':a.type==='search'?'search':a.type==='product'?'product':a.type==='status'||a.type==='order-card'?'orders':paymentAction.test(a.label)?'payment':orderAction.test(a.label)?'checkout':cartAction.test(a.label)?'add':/^(?:открыть )?корзин|cart|basket/i.test(a.label)?'cart':/заказ|готовим|в работе|готово к выдаче/i.test(a.label)?'orders':a.type==='image'?'product':/поиск|search/i.test(a.label)?'search':/каталог|кофе|чай|для вас|категор/i.test(a.label)?'category':'other';
  const goal=a=>{const text=targetNames.join(' ').toLowerCase(),kind=group(a);return kind==='scroll'&&/скролл|прокрут|главная/.test(text)?3:kind==='orders'&&/заказ|готовим|готово/.test(text)?3:kind==='checkout'&&/заказ|готовим|готово|оплат/.test(text)?4:kind==='cart'&&/корзин|добавлен|товар/.test(text)?3:kind==='add'&&/корзин|добавлен|товар/.test(text)?2:0;};
  const priority=a=>-(targetScore(a.label,targetNames)*10+goal(a)*3)+(/подтвердить\s+заказ|confirm\s+order/i.test(a.label)?-1:group(a)==='orders'?0:group(a)==='cart'?1:group(a)==='checkout'||group(a)==='payment'?2:group(a)==='scroll'?3:group(a)==='search'?4:group(a)==='product'?5:group(a)==='add'?6:7);
- const limits={add:2,cart:2,checkout:2,payment:1,orders:2,scroll:1,search:1,product:3,category:2,other:3},counts={};
- return result.sort((a,b)=>priority(a)-priority(b)).filter(a=>{const kind=group(a);if((counts[kind]||0)>=limits[kind])return false;counts[kind]=(counts[kind]||0)+1;return true;}).slice(0,12);
+ const limits=deepSearch?{add:4,cart:3,checkout:3,payment:1,orders:6,scroll:2,search:2,product:5,category:4,other:6}:{add:2,cart:2,checkout:2,payment:1,orders:2,scroll:1,search:1,product:3,category:2,other:3},counts={};
+ return result.sort((a,b)=>priority(a)-priority(b)).filter(a=>{const kind=group(a);if((counts[kind]||0)>=limits[kind])return false;counts[kind]=(counts[kind]||0)+1;return true;}).slice(0,deepSearch?24:12);
 }
 async function act(page,a){
  if(a.type==='search'){await page.locator('input[type="search"],input[placeholder*="Поиск"],input[placeholder*="Search"]').first().fill(a.value);}
@@ -84,10 +96,11 @@ async function act(page,a){
  else if(a.type==='image')await page.getByRole('img',{name:a.label,exact:true}).first().click({timeout:4000});
  else if(a.type==='product')await page.getByText(a.label,{exact:true}).filter({visible:true}).first().click({timeout:4000});
  else if(a.type==='status')await page.getByText(a.label,{exact:true}).filter({visible:true}).first().click({timeout:4000});
+ else if(a.type==='order-card'){const pattern=orderCardPatterns[a.statusKey];if(!pattern)throw Error('Неизвестный статус заказа');await page.getByText(pattern).filter({visible:true}).first().click({timeout:4000});}
  else {const exact=page.getByRole(a.role,{name:a.label,exact:true});await exact.first().click({timeout:4000});}
  await ready(page);
 }
-export async function crawl({url,password,query,targetNames=[],existingHashes=new Set(),config,dir,onProgress=()=>{},onItem=async()=>{},signal,replayActions=null,replayScenarios=null}){
+export async function crawl({url,password,query,targetNames=[],existingHashes=new Set(),visitedPaths=[],config,dir,onProgress=()=>{},onItem=async()=>{},signal,replayActions=null,replayScenarios=null}){
  if(replayScenarios&&(!Array.isArray(replayScenarios)||!replayScenarios.length||replayScenarios.length>20||replayScenarios.some(s=>!Array.isArray(s.steps)||s.steps.length>10||s.viewport&&(!Number.isInteger(s.viewport.width)||!Number.isInteger(s.viewport.height)||s.viewport.width<240||s.viewport.width>2560||s.viewport.height<320||s.viewport.height>4000))))throw new Error('Некорректный набор сценариев съёмки');
  const target=validUrl(url);let stage='Запуск фонового браузера';const engine=config.browserEngine||'chromium';if(!['chromium','webkit','chrome'].includes(engine))throw new Error('Неизвестный движок браузера');onProgress(stage+' · '+engine);const browserType=engine==='chrome'?chromium:{chromium,webkit}[engine];let browser=await browserType.launch(browserOptions(engine));const items=[],events=[],blocked=[],network=[];
  const abort=()=>{browser.close().catch(()=>{});};signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();
@@ -123,31 +136,43 @@ export async function crawl({url,password,query,targetNames=[],existingHashes=ne
   let activeMutation=null,orderPlaced=false,orderRequestSeen=false;
   context.on('request',request=>{if(activeMutation==='order'&&!['GET','HEAD','OPTIONS'].includes(request.method()))orderRequestSeen=true;});
   await context.route('**/*',async route=>{const req=route.request(),u=new URL(req.url());if(req.isNavigationRequest()&&u.origin!==origin){blocked.push('Внешний переход');return route.abort();}if(!['GET','HEAD','OPTIONS'].includes(req.method())){const paymentPath=/pay|payment|charge|transaction/i.test(u.pathname),destructive=/delete|logout|удал/i.test(u.pathname)||req.method()==='DELETE';if(u.origin!==origin||destructive||paymentPath&&!(config.allowTestPayment&&activeMutation==='payment')||!config.allowCart||!activeMutation){blocked.push('Запрос изменения данных заблокирован');return route.abort();}}return route.fallback();});
-  const queue=replayScenarios?replayScenarios.map(s=>s.steps):[replayActions||[]],seen=new Set(),paths=new Set();let attempts=0;
-  while(queue.length&&items.length<config.maxStates&&attempts<config.maxStates*6&&!signal?.aborted){
+  const queue=replayScenarios?replayScenarios.map(s=>s.steps):[replayActions||[]],seen=new Set(),paths=new Set(),previousPaths=new Set(visitedPaths.filter(Array.isArray).map(steps=>JSON.stringify(steps)));let attempts=0;
+  while(queue.length&&items.length<config.maxStates&&attempts<config.maxStates*(config.deepSearch?12:6)&&!signal?.aborted){
    const steps=queue.shift();attempts++;stage='Съёмка экранов';onProgress(`Снято экранов: ${items.length}. Исследование: ${steps.at(-1)?.label||'начальная страница'}`);
    if(orderPlaced&&steps.some(step=>orderAction.test(step.label||'')||paymentAction.test(step.label||'')))continue;
    let captured=false;try{
     const viewport=replayScenarios?.[attempts-1]?.viewport||{width:config.width,height:config.height};await page.setViewportSize(viewport);
     if(attempts>1||page.url()!==home)await page.goto(home,{waitUntil:'domcontentloaded',timeout:30000});await ready(page);
-    for(const step of steps){if(paymentAction.test(step.label||'')&&!config.allowTestPayment)throw Error('Для повторения тестовой оплаты включите разрешение тестового заказа');if((orderAction.test(step.label||'')||cartAction.test(step.label||''))&&!config.allowCart)throw Error('Для повторения заказа включите сценарий корзины');activeMutation=config.allowCart&&config.allowTestPayment&&paymentAction.test(step.label||'')?'payment':config.allowCart&&orderAction.test(step.label||'')?'order':config.allowCart&&cartAction.test(step.label||'')?'cart':null;if(activeMutation==='order')orderRequestSeen=false;try{await act(page,step);if(activeMutation)await page.waitForTimeout(activeMutation==='payment'?2500:350);if(activeMutation==='payment'||activeMutation==='order'&&orderRequestSeen)orderPlaced=true;}finally{activeMutation=null;}}
-    const captureCurrent=async captureSteps=>{
+    let placedInThisPath=false;
+    for(const step of steps){if(paymentAction.test(step.label||'')&&!config.allowTestPayment)throw Error('Для повторения тестовой оплаты включите разрешение тестового заказа');if((orderAction.test(step.label||'')||cartAction.test(step.label||''))&&!config.allowCart)throw Error('Для повторения заказа включите сценарий корзины');activeMutation=config.allowCart&&config.allowTestPayment&&paymentAction.test(step.label||'')?'payment':config.allowCart&&orderAction.test(step.label||'')?'order':config.allowCart&&cartAction.test(step.label||'')?'cart':null;if(activeMutation==='order')orderRequestSeen=false;try{await act(page,step);if(activeMutation)await page.waitForTimeout(activeMutation==='payment'?2500:350);if(activeMutation==='payment'||activeMutation==='order'&&orderRequestSeen){orderPlaced=true;placedInThisPath=true;}}finally{activeMutation=null;}}
+    const captureCurrent=async(captureSteps,displayName)=>{
      await page.addStyleTag({content:'*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}'});
      const info=await inspect(page,config),buffer=await page.screenshot({animations:'disabled'}),hash=createHash('sha256').update(buffer).digest('hex');
      if(seen.has(hash))return false;seen.add(hash);
      if(!existingHashes.has(hash)){
       const id=randomUUID(),filename=id+'.png';await fs.writeFile(path.join(dir,filename),buffer);
-      const name=captureSteps.at(-1)?.label||info.title||'Начальная страница';const item={...info,id,filename,name,source:'url',authenticationState:loginScreen?'login-screen':'content',url:page.url(),startUrl:target.href,replayActions:captureSteps,width:viewport.width,height:viewport.height,steps:captureSteps.map(s=>s.label),browserEngine:engine,transport:config.compatibleHttps?'compatible-https':'standard',capturedAt:new Date().toISOString()};items.push(item);captured=true;await onItem(item);
+      const name=displayName||captureSteps.at(-1)?.label||info.title||'Начальная страница';const item={...info,id,filename,name,source:'url',authenticationState:loginScreen?'login-screen':'content',url:page.url(),startUrl:target.href,replayActions:captureSteps,width:viewport.width,height:viewport.height,steps:displayName?[...captureSteps.map(s=>s.label),displayName]:captureSteps.map(s=>s.label),browserEngine:engine,transport:config.compatibleHttps?'compatible-https':'standard',capturedAt:new Date().toISOString()};items.push(item);captured=true;await onItem(item);
      }
      return true;
     };
     const fresh=await captureCurrent(steps);let browseSteps=steps,followedOrder=false;
-    if(orderPlaced&&(orderAction.test(steps.at(-1)?.label||'')||paymentAction.test(steps.at(-1)?.label||''))&&items.length<config.maxStates){
-     try{await page.goto(home,{waitUntil:'domcontentloaded',timeout:30000});await ready(page);const orders=page.getByRole('button',{name:/мои заказы|my orders|orders/i}).filter({visible:true}),links=page.getByRole('link',{name:/мои заказы|my orders|orders/i}).filter({visible:true}),role=await orders.count()?'button':'link',entry=role==='button'?orders:links;if(await entry.count()){const label=(await entry.first().getAttribute('aria-label')||await entry.first().innerText()).trim();await entry.first().click();await ready(page);browseSteps=[{type:'click',role,label,index:0}];await captureCurrent(browseSteps);followedOrder=true;}}
-     catch(error){events.push({steps:steps.map(s=>s.label),message:captureError(error,'Открытие статуса заказа').safeMessage});}
+    if(placedInThisPath&&!signal?.aborted){
+     try{
+      const waitMs=Math.min(180000,Math.max(0,Number(config.orderStatusWaitMs??90000))),pollMs=Math.min(15000,Math.max(100,Number(config.orderStatusPollMs??5000))),followupLimit=Math.max(config.maxStates,items.length+6);
+      const captureHome=async()=>{await page.goto(home,{waitUntil:'domcontentloaded',timeout:30000});await ready(page);const status=homeOrderStatus(await page.locator('body').innerText()),name=status?`Главная · ${status.label}`:'Главная после заказа';onProgress(`Съёмка главной после заказа · ${status?.label||'ожидаем статус'}`);if(items.length<followupLimit)await captureCurrent([],name);return status;};
+      let status=await captureHome(),lastStatus=status?.key||null;
+      const openOrders=async()=>{const orders=page.getByRole('button',{name:/мои заказы|my orders|orders/i}).filter({visible:true}),links=page.getByRole('link',{name:/мои заказы|my orders|orders/i}).filter({visible:true}),role=await orders.count()?'button':'link',entry=role==='button'?orders:links;if(!await entry.count())return false;const label=(await entry.first().getAttribute('aria-label')||await entry.first().innerText()).trim();await entry.first().click();await ready(page);browseSteps=[{type:'click',role,label,index:0}];if(items.length<followupLimit)await captureCurrent(browseSteps);return true;};
+      const openOrderDetails=async()=>{const ordersUrl=page.url(),ordersSteps=browseSteps;for(const [statusKey,label] of [['ready','Готов к выдаче'],['preparing','Готовим'],['placed','Заказ создан']]){if(signal?.aborted||items.length>=followupLimit)break;const match=page.getByText(orderCardPatterns[statusKey]).filter({visible:true});if(!await match.count())continue;const beforeUrl=page.url(),beforeText=await page.locator('body').innerText(),action={type:'order-card',statusKey,label};try{await act(page,action);const detailText=await page.locator('body').innerText();if(page.url()!==beforeUrl||detailText!==beforeText){const detailStatus=homeOrderStatus(detailText),name=`Статус заказа · ${detailStatus?.label||label}`;onProgress(`Съёмка карточки заказа · ${detailStatus?.label||label}`);await captureCurrent([...ordersSteps,action],name);}}catch(error){events.push({steps:[...ordersSteps.map(s=>s.label),label],message:captureError(error,'Открытие карточки заказа').safeMessage});}finally{if(page.url()!==ordersUrl||await page.locator('body').innerText()!==beforeText){await page.goto(ordersUrl,{waitUntil:'domcontentloaded',timeout:30000});await ready(page);}}}};
+      followedOrder=await openOrders();
+      if(followedOrder)await openOrderDetails();
+      const deadline=Date.now()+waitMs;
+      while(!status?.terminal&&Date.now()<deadline&&items.length<followupLimit&&!signal?.aborted){await page.waitForTimeout(Math.max(0,Math.min(pollMs,deadline-Date.now())));if(signal?.aborted)break;await page.goto(home,{waitUntil:'domcontentloaded',timeout:30000});await ready(page);status=homeOrderStatus(await page.locator('body').innerText());if(status?.key!==lastStatus){lastStatus=status?.key||null;const name=status?`Главная · ${status.label}`:'Главная после заказа';onProgress(`Статус заказа на главной · ${status?.label||'обновляется'}`);await captureCurrent([],name);}}
+      if(!status?.terminal&&waitMs>0&&!signal?.aborted){const message=Date.now()>=deadline?`Заказ ещё не готов. Сохранены найденные состояния; ожидание на главной ограничено ${Math.round(waitMs/1000)} секундами.`:'Сохранены найденные состояния заказа. Достигнут лимит снимков для этой сборки.';onProgress(message);events.push({steps:['Статус заказа'],message});}
+      if(followedOrder&&!signal?.aborted){await page.goto(home,{waitUntil:'domcontentloaded',timeout:30000});await ready(page);await openOrders();if(items.length<followupLimit)await openOrderDetails();}
+     }catch(error){events.push({steps:steps.map(s=>s.label),message:captureError(error,'Съёмка статуса заказа').safeMessage});}
     }
     if(!fresh&&!followedOrder)continue;
-    if(!replayActions&&!replayScenarios&&browseSteps.length<4){const nextSteps=[],prioritySteps=[];for(const action of await actions(page,config.allowCart,config.allowTestPayment,query,targetNames)){const next=[...browseSteps,action],key=JSON.stringify(next);if(paths.has(key))continue;paths.add(key);if(config.allowCart&&(paymentAction.test(action.label)||orderAction.test(action.label)||cartAction.test(action.label)||/^(?:открыть\s+)?корзин|cart|basket/i.test(action.label)))prioritySteps.push(next);else nextSteps.push(next);}prioritySteps.sort((a,b)=>{const order=a=>paymentAction.test(a.label)?0:/подтвердить\s+заказ|confirm\s+order/i.test(a.label)?1:orderAction.test(a.label)?2:/^(?:открыть\s+)?корзин|cart|basket/i.test(a.label)?3:cartAction.test(a.label)?4:5;return order(a.at(-1))-order(b.at(-1));});queue.unshift(...prioritySteps);queue.push(...nextSteps);}
+    if(!replayActions&&!replayScenarios&&browseSteps.length<(config.deepSearch?6:4)){const nextSteps=[],prioritySteps=[],orderTarget=/заказ|готов|order|status/i.test(targetNames.join(' '));for(const action of await actions(page,config.allowCart,config.allowTestPayment,query,targetNames,config.deepSearch)){const next=[...browseSteps,action],key=JSON.stringify(next);if(paths.has(key))continue;paths.add(key);const visited=config.deepSearch&&previousPaths.has(key);if(!visited&&(config.allowCart&&(paymentAction.test(action.label)||orderAction.test(action.label)||cartAction.test(action.label)||/^(?:открыть\s+)?корзин|cart|basket/i.test(action.label))||config.deepSearch&&(targetScore(action.label,targetNames)>0||orderTarget&&/мои заказы|my orders|order history/i.test(action.label))))prioritySteps.push(next);else nextSteps.push(next);}prioritySteps.sort((a,b)=>{const order=a=>paymentAction.test(a.label)?0:/подтвердить\s+заказ|confirm\s+order/i.test(a.label)?1:orderAction.test(a.label)?2:/^(?:открыть\s+)?корзин|cart|basket/i.test(a.label)?3:cartAction.test(a.label)?4:5;return order(a.at(-1))-order(b.at(-1))||targetScore(b.at(-1).label,targetNames)-targetScore(a.at(-1).label,targetNames);});queue.unshift(...prioritySteps);queue.push(...nextSteps);}
    }catch(error){if(signal?.aborted)break;if(captured)throw error;events.push({steps:steps.map(s=>s.label),message:captureError(error,'Переход').safeMessage});}
   }
   if(!items.length&&!signal?.aborted&&!existingHashes.size)throw new Error('Не удалось получить ни одного экрана');

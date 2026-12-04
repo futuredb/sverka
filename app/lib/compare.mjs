@@ -21,7 +21,7 @@ export function options(input={}) {
   return { width:number('width',393,240,2560),height:number('height',812,320,2400),
     designTop:number('designTop',0,0,400), designBottom:number('designBottom',0,0,400),
     captureTop:number('captureTop',0,0,400),captureBottom:number('captureBottom',0,0,400),
-    tolerance:number('tolerance',24,0,128),maxStates:number('maxStates',8,1,24),
+    tolerance:number('tolerance',24,0,128),maxStates:number('maxStates',8,1,24),orderStatusWaitMs:number('orderStatusWaitMs',90000,0,180000),
     variableProducts:!!input.variableProducts,ignoreImages:!!input.ignoreImages,ignoreText:!!input.ignoreText,checkText:input.checkText!==false,textAllowlist:String(input.textAllowlist||'').slice(0,5000),menuDictionary:!!input.menuDictionary,fontAliases:String(input.fontAliases??defaultFontAliases).slice(0,5000),
     adaptViewport:input.adaptViewport!==false,allowPartialHeight:!!input.allowPartialHeight,separateText:input.separateText!==false,browserEngine:input.browserEngine||'chromium',compatibleHttps:input.compatibleHttps===true,allowCart:!!input.allowCart,allowTestPayment:input.allowTestPayment===true, pageName:String(input.pageName||'').slice(0,200) };
 }

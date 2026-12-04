@@ -129,7 +129,7 @@ const server=http.createServer(async(req,res)=>{
  if(u.pathname==='/api/figma/token/clear'){await oauth.clearPersonalToken(sid);return send(200,{saved:false});}
  if(u.pathname==='/api/studio/agent'){if(b.provider==='codex'&&!(await codexStatus()).available)throw Error('Codex не подключён. Выполните codex login и проверьте подключение.');return send(200,{agent:await studio.configureAgent(b)});}
  if(u.pathname==='/api/studio/projects')return send(200,{project:await studio.create(b.name)});
- const studioAction=/^\/api\/studio\/projects\/([a-f0-9-]{36})\/(sources|remove-source|reference-visibility|capture-visibility|frame|replace-frame-image|assign-capture|replace-reference-source|replace-unpaired-capture|accept-candidates|findings|suggest|audit|audit-frame|frame-at|search-video|agent-findings|prepare-review|manual-finding|review-item|finalize|delete)$/.exec(u.pathname);
+ const studioAction=/^\/api\/studio\/projects\/([a-f0-9-]{36})\/(sources|remove-source|reference-visibility|capture-visibility|frame|replace-frame-image|assign-capture|replace-reference-source|replace-unpaired-capture|accept-candidates|findings|suggest|audit|audit-frame|frame-at|search-video|search-url|agent-findings|prepare-review|manual-finding|review-item|finalize|delete)$/.exec(u.pathname);
  if(studioAction){const [,projectId,action]=studioAction;
   if(action==='delete')return send(200,{project:await studio.deleteProject(projectId)});
   if(action==='sources')return send(200,{project:await studio.addSources(projectId,b)});
@@ -145,6 +145,7 @@ const server=http.createServer(async(req,res)=>{
   if(action==='findings'){const frame=studio.get(projectId).frames.find(f=>f.id===b.frameId);if(!frame?.agentReviewedAt)throw Error('Сначала получите результат проверки агента');return send(200,{frame:await studio.setFindings(projectId,b.frameId,b.findings)});}
   if(action==='frame-at')return send(200,{capture:await studio.frameAt(projectId,b.seconds,{attach:b.attach!==false})});
   if(action==='search-video')return send(202,job((progress,signal)=>studio.searchVideo(projectId,{referenceId:b.referenceId,onProgress:progress,signal}),{cancellable:true,projectId,kind:'source-search'}));
+  if(action==='search-url')return send(202,job((progress,signal)=>studio.searchUrl(projectId,{referenceId:b.referenceId,excludeCaptureId:b.excludeCaptureId||null,url:b.url,password:b.password||'',query:b.query||'',config:b.config||{},onProgress:progress,signal}),{cancellable:true,projectId,kind:'source-search'}));
   if(action==='agent-findings')return send(200,{project:await studio.importAgent(projectId,b)});
   if(action==='manual-finding')return send(200,{item:await studio.addManualFinding(projectId,b)});
   if(action==='review-item')return send(200,{item:await studio.updateReviewItem(projectId,b.itemId,b)});
